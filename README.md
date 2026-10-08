@@ -13,16 +13,50 @@ Thành viên:
   <li>Nguyễn Tuấn Duy</li>
 </ol>
 <hr>
+
 Trước khi bắt đầu công việc: luôn cập nhật main<br>
 Đây là thói quen rất quan trọng.
 <code>
 git switch main
 git pull origin main
 </code>
+
 Sau đó mới tạo branch:
 <code>
-git switch -c feature/ten-file
+git switch -c type/ten-file
 </code>
+
+Một số <code>type</code> thường gặp:
+<table>
+    <thead>
+        <tr>
+            <th>Prefix</th>
+            <th>Dùng khi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><span class="tag">feature/</span></td>
+            <td>Thêm chức năng/thay đổi mới</td>
+        </tr>
+        <tr>
+            <td><span class="tag">data/</span></td>
+            <td>Thêm/sửa dữ liệu</td>
+        </tr>
+        <tr>
+            <td><span class="tag">fix/</span></td>
+            <td>Sửa lỗi</td>
+        </tr>
+        <tr>
+            <td><span class="tag">docs/</span></td>
+            <td>Tài liệu</td>
+        </tr>
+        <tr>
+            <td><span class="tag">refactor/</span></td>
+            <td>Tổ chức lại code, không đổi chức năng</td>
+        </tr>
+    </tbody>
+</table>
 
 Ví dụ:
 <code>
@@ -31,6 +65,7 @@ Ví dụ:
   git switch -c add-silver-data
 </code>
 Như vậy branch của thành viên bắt đầu từ phiên bản mới nhất.
+
 <hr>
 <!-- ===== BẮT ĐẦU: dán đoạn này vào README.md (GitHub hiển thị được; không dùng style/script) ===== -->
 <!-- Lưu ý: giữ nguyên, KHÔNG chèn dòng trống bên trong khối này để GitHub không cắt khối HTML -->
