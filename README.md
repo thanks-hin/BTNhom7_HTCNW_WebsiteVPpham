@@ -13,6 +13,25 @@ Thành viên:
   <li>Nguyễn Tuấn Duy</li>
 </ol>
 <hr>
+Trước khi bắt đầu công việc: luôn cập nhật main<br>
+Đây là thói quen rất quan trọng.
+<code>
+git switch main
+git pull origin main
+</code>
+Sau đó mới tạo branch:
+<code>
+git switch -c ten-cong-viec
+</code>
+
+Ví dụ:
+<code>
+  git switch main
+  git pull origin main
+  git switch -c add-silver-data
+</code>
+Như vậy branch của thành viên bắt đầu từ phiên bản mới nhất.
+<hr>
 <!-- ===== BẮT ĐẦU: dán đoạn này vào README.md (GitHub hiển thị được; không dùng style/script) ===== -->
 <!-- Lưu ý: giữ nguyên, KHÔNG chèn dòng trống bên trong khối này để GitHub không cắt khối HTML -->
 <h2 id="phan-cong">2. Ai giữ nhóm file nào (cố định cả dự án)</h2>
@@ -39,7 +58,7 @@ Thành viên:
 <li>Sao chép <code>_template.html</code> (nếu là trang) hoặc tạo file JS/CSS đúng chỗ theo <code>README</code>.</li>
 <li>Mở bằng <b>Live Server</b> trong VS Code, bấm F12 xem Console: không có chữ đỏ.</li>
 <li>Tự đối chiếu cột <b>Yêu cầu đầu ra</b>; đạt hết thì mới đi tiếp.</li>
-<li>Đẩy lên GitHub, tạo Pull Request, gắn Hiền review. Xong thì kéo thẻ trên Kanban sang "Review".</li>
+<li>Đẩy lên GitHub, tạo Pull Request, gắn Hiền review.</li>
 </ol>
 <p><b>Quy ước code cho người mới:</b> mỗi module là một biến toàn cục (ví dụ <code>const Cart = {...}</code>), nạp bằng thẻ <code>&lt;script&gt;</code>, không dùng công cụ phức tạp. Đọc JSON bắt buộc phải mở bằng Live Server, mở file trực tiếp sẽ lỗi.</p>
 
@@ -51,7 +70,7 @@ Thành viên:
 <table>
 <thead><tr><th>GĐ</th><th>File / việc</th><th>Mô tả công việc</th><th>Yêu cầu đầu ra</th><th>Cần có trước</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Repo, <code>README.md</code>, bảng Kanban</td><td>Tạo repo GitHub, mời 7 bạn, bảo vệ nhánh <code>main</code>. Viết <code>README</code>: cách chạy, cấu trúc thư mục, quy tắc đặt tên, cấu trúc dữ liệu sản phẩm/giỏ/đơn, danh sách hàm của từng module</td><td>Mọi người clone và chạy được; <code>README</code> không quá 2 trang; mỗi module có bảng tên hàm và dữ liệu vào/ra</td><td>—</td></tr>
+<tr><td>1</td><td>Repo, <code>README.md</code></td><td>Tạo repo GitHub, mời 7 bạn, bảo vệ nhánh <code>main</code>. Viết <code>README</code>: cách chạy, cấu trúc thư mục, quy tắc đặt tên, cấu trúc dữ liệu sản phẩm/giỏ/đơn, danh sách hàm của từng module</td><td>Mọi người clone và chạy được; <code>README</code> không quá 2 trang; mỗi module có bảng tên hàm và dữ liệu vào/ra</td><td>—</td></tr>
 <tr><td>1</td><td><code>css/tokens.css</code></td><td>Khai báo biến CSS: màu chính/phụ, màu nền sáng và tối, font, cỡ chữ, khoảng cách, bo góc, đổ bóng</td><td>1 file, mỗi biến có chú thích; có sẵn bản <code>[data-theme="dark"]</code></td><td>—</td></tr>
 <tr><td>1</td><td><code>js/core/stubs.js</code></td><td>Viết bản giả của <code>Products</code>, <code>Cart</code>, <code>Auth</code>, <code>Wishlist</code>, <code>Orders</code>: đúng tên hàm trong <code>README</code>, trả dữ liệu mẫu cố định. Chỉ gán khi module thật chưa có (<code>window.Cart = window.Cart || {...}</code>)</td><td>Mọi hàm trong <code>README</code> đều gọi được, không báo lỗi</td><td><code>README</code></td></tr>
 <tr><td>1</td><td>Buổi hướng dẫn 30 phút</td><td>Chỉ cách cài VS Code, Git, Live Server; clone, tạo nhánh, commit, Pull Request; mở Console</td><td>Mỗi thành viên tạo thành công 1 Pull Request thử</td><td>Repo</td></tr>
