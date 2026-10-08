@@ -1,6 +1,7 @@
 <!-- Lưu ý: KHÔNG chèn dòng trống bên trong khối HTML này để GitHub không cắt khối -->
 <h1>Phân công công việc</h1>
 <p><a href="../README.md">← Về README</a> | <a href="HUONG-DAN-KY-THUAT.md">Hướng dẫn kỹ thuật →</a></p>
+<p>VẪN CÒN ĐANG DEMO, PHÂN CÔNG SẼ CÓ CHỈNH SỬA, chờ tui xong cái wireframe nha hihi</p>
 <p>Tài liệu này cho biết ai làm file nào, làm vào giai đoạn nào, cần có gì trước khi làm, và thế nào là xong. Các tên hàm, cấu trúc dữ liệu, quy tắc đặt tên nằm ở <a href="HUONG-DAN-KY-THUAT.md">Hướng dẫn kỹ thuật</a>.</p>
 <ol>
 <li><a href="#tong-quan">Tổng quan 5 giai đoạn và mốc nghiệm thu</a></li>
