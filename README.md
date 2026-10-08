@@ -21,7 +21,7 @@ git pull origin main
 </code>
 Sau đó mới tạo branch:
 <code>
-git switch -c ten-cong-viec
+git switch -c feature/ten-file
 </code>
 
 Ví dụ:
