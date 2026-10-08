@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra màu sắc và thành phần (tokens.css)</title>
+
+<!-- Font: Playfair Display (tiêu đề) và Inter (nội dung) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Bộ biến thiết kế. Đặt file này cùng cấp với thư mục css/ -->
+<link rel="stylesheet" href="../css/tokens.css">
+
+<style>
+  /* CSS của trang thử này chỉ dùng biến trong tokens.css */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    letter-spacing: var(--tracking-heading);
+    line-height: var(--leading-tight);
+    margin: 0 0 var(--space-3);
+  }
+  h1 { font-size: var(--text-h1); }
+  h2 { font-size: var(--text-h2); }
+  h3 { font-size: var(--text-h3); line-height: var(--leading-snug); }
+  p  { margin: 0 0 var(--space-3); max-width: var(--measure); }
+  a  { color: var(--color-link); }
+  a:hover { color: var(--color-link-hover); }
+  code { font-family: var(--font-mono); font-size: 0.9em; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: var(--z-sticky);
+    background: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .topbar__inner, .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+  }
+  .topbar__inner {
+    min-height: var(--header-height);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  }
+  .topbar__title { font-family: var(--font-heading); font-size: var(--text-xl); font-weight: var(--font-weight-bold); }
+
+  section { padding: var(--space-10) 0; border-bottom: var(--border-width) solid var(--color-border); }
+  section:nth-of-type(even) { background: var(--color-bg-alt); }
+  .note { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+  /* Ô màu */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
+  .swatch {
+    border-radius: var(--radius-lg);
+    border: var(--border-width) solid var(--color-border);
+    overflow: hidden; background: var(--color-surface);
+  }
+  .swatch__color { height: 56px; }
+  .swatch__info { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); line-height: 1.4; }
+  .swatch__name { font-weight: var(--font-weight-semibold); word-break: break-all; }
+  .swatch__value { color: var(--color-text-muted); font-family: var(--font-mono); word-break: break-all; }
+  .group-title { font-size: var(--text-lg); font-family: var(--font-body); font-weight: var(--font-weight-semibold); margin: var(--space-6) 0 var(--space-3); }
+
+  /* Bảng độ tương phản */
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--color-surface); border-radius: var(--radius-lg); }
+  th, td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: var(--border-width) solid var(--color-border); font-size: var(--text-sm); }
+  th { font-weight: var(--font-weight-semibold); color: var(--color-text-muted); }
+  .sample { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); font-weight: var(--font-weight-semibold); }
+  .pass { color: var(--color-success); font-weight: var(--font-weight-semibold); }
+  .fail { color: var(--color-danger);  font-weight: var(--font-weight-semibold); }
+
+  /* Nút */
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
+  .btn {
+    font: inherit; font-weight: var(--font-weight-semibold); font-size: var(--text-sm);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-md);
+    border: var(--border-width) solid transparent;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  }
+  .btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  .btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
+  .btn--primary:hover { background: var(--color-primary-hover); }
+  .btn--primary:active { background: var(--color-primary-active); }
+  .btn--accent { background: var(--color-accent); color: var(--color-on-accent); }
+  .btn--accent:hover { background: var(--color-accent-hover); }
+  .btn--accent:active { background: var(--color-accent-active); }
+  .btn--outline { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+  .btn--outline:hover { background: var(--color-primary-soft); }
+  .btn--ghost { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
+  .btn--ghost:hover { background: var(--color-bg-alt); }
+  .btn--danger { background: var(--color-danger); color: var(--color-text-inverse); }
+  .btn:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+  /* Nhãn */
+  .badge { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: var(--font-weight-semibold); border: var(--border-width) solid transparent; }
+  .badge--sale    { background: var(--color-accent); color: var(--color-on-accent); }
+  .badge--primary { background: var(--color-primary-soft); color: var(--color-primary); border-color: var(--color-primary-soft-border); }
+  .badge--accent  { background: var(--color-accent-soft); color: var(--color-accent-text); border-color: var(--color-accent-soft-border); }
+  .badge--success { background: var(--color-success-soft); color: var(--color-success); }
+  .badge--warning { background: var(--color-warning-soft); color: var(--color-warning); }
+  .badge--danger  { background: var(--color-danger-soft);  color: var(--color-danger); }
+
+  /* Ô nhập */
+  .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-5); max-width: 760px; }
+  .field label { display: block; font-size: var(--text-sm); font-weight: var(--font-weight-medium); margin-bottom: var(--space-1); }
+  .field input {
+    width: 100%; font: inherit; color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .field input::placeholder { color: var(--color-text-subtle); }
+  .field input:focus { outline: none; border-color: var(--color-primary); box-shadow: var(--shadow-focus); }
+  .field--error input { border-color: var(--color-danger); }
+  .field__error { color: var(--color-danger); font-size: var(--text-xs); margin-top: var(--space-1); }
+
+  /* Hộp thông báo */
+  .alerts { display: grid; gap: var(--space-3); max-width: 760px; }
+  .alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-sm); border-left: 4px solid; }
+  .alert--info    { background: var(--color-primary-soft); border-color: var(--color-primary); }
+  .alert--success { background: var(--color-success-soft); border-color: var(--color-success); }
+  .alert--warning { background: var(--color-warning-soft); border-color: var(--color-warning); }
+  .alert--danger  { background: var(--color-danger-soft);  border-color: var(--color-danger); }
+
+  /* Thẻ sản phẩm mẫu */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-5); }
+  .card {
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow var(--transition-base), border-color var(--transition-base);
+  }
+  .card:hover { box-shadow: var(--shadow-md); border-color: var(--color-border-strong); }
+  .card__img { position: relative; aspect-ratio: 4 / 3; background: var(--color-primary-soft); display: grid; place-items: center; color: var(--color-primary); font-size: var(--text-sm); }
+  .card__img .badge { position: absolute; top: var(--space-3); left: var(--space-3); }
+  .card__body { padding: var(--space-4); }
+  .card__brand { font-size: var(--text-xs); color: var(--color-text-subtle); }
+  .card__title { font-size: var(--text-base); font-weight: var(--font-weight-semibold); line-height: var(--leading-snug); margin: var(--space-1) 0 var(--space-2); }
+  .card__stars { color: var(--color-star); font-size: var(--text-sm); letter-spacing: 1px; }
+  .card__stars span { color: var(--color-text-subtle); letter-spacing: 0; margin-left: var(--space-1); }
+  .card__price { margin: var(--space-2) 0 var(--space-4); display: flex; gap: var(--space-2); align-items: baseline; }
+  .price-sale { font-weight: var(--font-weight-bold); font-size: var(--text-lg); color: var(--color-accent-text); }
+  .price-old  { color: var(--color-text-subtle); text-decoration: line-through; font-size: var(--text-sm); }
+  .card .btn { width: 100%; }
+  .card--soldout { opacity: 0.85; }
+
+  /* Bo góc, bóng, khoảng cách */
+  .demo-box { width: 110px; height: 80px; background: var(--color-surface); border: var(--border-width) solid var(--color-border); display: grid; place-items: center; font-size: var(--text-xs); text-align: center; }
+  .space-row { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); font-size: var(--text-xs); }
+  .space-row i { display: block; height: 12px; background: var(--color-primary); border-radius: var(--radius-sm); }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <span class="topbar__title">Kiểm tra giao diện</span>
+    <button class="btn btn--ghost" id="themeToggle" type="button">Chế độ: sáng</button>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <div class="container">
+      <h1>Văn phòng phẩm thanh lịch</h1>
+      <p>Trang này đọc trực tiếp <code>css/tokens.css</code>. Bấm nút phía trên để chuyển giữa chế độ sáng và tối, rồi xem mọi màu, chữ và thành phần có còn rõ ràng không. Đổi giá trị trong <code>tokens.css</code> và tải lại trang để thấy kết quả.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>1. Thang màu gốc</h2>
+      <p class="note">Các thang này không tự đổi theo chế độ tối. Chỉ dùng khi thật cần.</p>
+      <h3 class="group-title">Xanh dương (màu chính)</h3>
+      <div class="swatches" data-vars="--blue-50,--blue-100,--blue-200,--blue-300,--blue-400,--blue-500,--blue-600,--blue-700,--blue-800,--blue-900"></div>
+      <h3 class="group-title">Vàng mật ong (màu nhấn)</h3>
+      <div class="swatches" data-vars="--honey-50,--honey-100,--honey-200,--honey-300,--honey-400,--honey-500,--honey-600,--honey-700"></div>
+      <h3 class="group-title">Xám</h3>
+      <div class="swatches" data-vars="--gray-50,--gray-100,--gray-200,--gray-300,--gray-400,--gray-500,--gray-600,--gray-700,--gray-800,--gray-900"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>2. Màu ngữ nghĩa</h2>
+      <p class="note">Các màu này tự đổi theo chế độ sáng và tối. Thành phần của website nên dùng nhóm này.</p>
+      <h3 class="group-title">Nền, chữ, viền</h3>
+      <div class="swatches" data-vars="--color-bg,--color-bg-alt,--color-surface,--color-surface-raised,--color-text,--color-text-muted,--color-text-subtle,--color-border,--color-border-strong"></div>
+      <h3 class="group-title">Màu chính và liên kết</h3>
+      <div class="swatches" data-vars="--color-primary,--color-primary-hover,--color-primary-active,--color-primary-soft,--color-on-primary,--color-link,--color-link-hover"></div>
+      <h3 class="group-title">Màu nhấn</h3>
+      <div class="swatches" data-vars="--color-accent,--color-accent-hover,--color-accent-active,--color-accent-soft,--color-on-accent,--color-accent-text,--color-star"></div>
+      <h3 class="group-title">Trạng thái</h3>
+      <div class="swatches" data-vars="--color-success,--color-success-soft,--color-warning,--color-warning-soft,--color-danger,--color-danger-soft"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>3. Độ tương phản chữ và nền</h2>
+      <p class="note">Tính tự động theo chế độ đang bật. Chữ thường cần từ 4.5 trở lên (chuẩn WCAG AA). Chữ lớn từ 3 trở lên.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cặp màu</th><th>Xem thử</th><th>Tỉ lệ</th><th>Kết quả</th></tr></thead>
+          <tbody id="contrastBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>4. Chữ</h2>
+      <h1>Tiêu đề cấp 1: Sổ tay và bút viết</h1>
+      <h2>Tiêu đề cấp 2: Dụng cụ học tập</h2>
+      <h3>Tiêu đề cấp 3: Bộ bút gel mực xanh</h3>
+      <p>Đoạn nội dung dùng font Inter. Văn phòng phẩm chất lượng giúp công việc và học tập gọn gàng hơn mỗi ngày, từ cây bút đầu tiên đến chiếc cặp tài liệu cuối cùng.</p>
+      <p style="color: var(--color-text-muted)">Chữ phụ (muted): mô tả ngắn, thông tin bổ sung dưới tên sản phẩm.</p>
+      <p style="color: var(--color-text-subtle); font-size: var(--text-sm)">Chữ chú thích (subtle): ghi chú nhỏ, placeholder.</p>
+      <p>Đây là một <a href="#">liên kết trong đoạn văn</a>. Mã giảm giá: <code>WELCOME10</code>. Mã đơn: <code>DH-20261007-001</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>5. Nút và nhãn</h2>
+      <p class="note">Rê chuột để xem màu hover, bấm giữ để xem màu active, bấm phím Tab để xem vòng focus.</p>
+      <div class="row">
+        <button class="btn btn--primary" type="button">Thêm vào giỏ</button>
+        <button class="btn btn--accent" type="button">Mua ngay</button>
+        <button class="btn btn--outline" type="button">Xem chi tiết</button>
+        <button class="btn btn--ghost" type="button">Hủy</button>
+        <button class="btn btn--danger" type="button">Xóa</button>
+        <button class="btn btn--primary" type="button" disabled>Hết hàng</button>
+      </div>
+      <div class="row">
+        <span class="badge badge--sale">-20%</span>
+        <span class="badge badge--primary">Mới</span>
+        <span class="badge badge--accent">Bán chạy</span>
+        <span class="badge badge--success">Còn hàng</span>
+        <span class="badge badge--warning">Sắp hết</span>
+        <span class="badge badge--danger">Hết hàng</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>6. Ô nhập và thông báo</h2>
+      <div class="form">
+        <div class="field">
+          <label for="t1">Họ và tên</label>
+          <input id="t1" type="text" placeholder="Nguyễn Văn A">
+        </div>
+        <div class="field">
+          <label for="t2">Ô đang chọn (bấm vào để thấy viền xanh)</label>
+          <input id="t2" type="text" value="Giá trị đã nhập">
+        </div>
+        <div class="field field--error">
+          <label for="t3">Số điện thoại</label>
+          <input id="t3" type="text" value="09123">
+          <div class="field__error">Số điện thoại phải có 10 chữ số.</div>
+        </div>
+      </div>
+      <h3 class="group-title">Hộp thông báo</h3>
+      <div class="alerts">
+        <div class="alert alert--info">Thông tin: đơn từ 300.000đ được miễn phí giao hàng.</div>
+        <div class="alert alert--success">Đặt hàng thành công. Mã đơn của bạn là DH-20261007-001.</div>
+        <div class="alert alert--warning">Sản phẩm này chỉ còn 3 cái trong kho.</div>
+        <div class="alert alert--danger">Mã giảm giá đã hết hạn.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>7. Thẻ sản phẩm mẫu</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card__img"><span class="badge badge--sale">-20%</span>Ảnh sản phẩm</div>
+          <div class="card__body">
+            <div class="card__brand">Thiên Long</div>
+            <h3 class="card__title">Bút bi Thiên Long TL-027 (hộp 20 cây)</h3>
+            <div class="card__stars">★★★★★<span>(32)</span></div>
+            <div class="card__price"><span class="price-sale">76.000đ</span><span class="price-old">95.000đ</span></div>
+            <button class="btn btn--primary" type="button">Thêm vào giỏ</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__img"><span class="badge badge--primary">Mới</span>Ảnh sản phẩm</div>
+          <div class="card__body">
+            <div class="card__brand">Campus</div>
+            <h3 class="card__title">Vở kẻ ngang 200 trang</h3>
+            <div class="card__stars">★★★★☆<span>(18)</span></div>
+            <div class="card__price"><span style="font-weight: var(--font-weight-bold); font-size: var(--text-lg)">28.000đ</span></div>
+            <button class="btn btn--primary" type="button">Thêm vào giỏ</button>
+          </div>
+        </article>
+        <article class="card card--soldout">
+          <div class="card__img"><span class="badge badge--danger">Hết hàng</span>Ảnh sản phẩm</div>
+          <div class="card__body">
+            <div class="card__brand">Deli</div>
+            <h3 class="card__title">Bìa còng A4 bản rộng 7cm</h3>
+            <div class="card__stars">★★★★☆<span>(9)</span></div>
+            <div class="card__price"><span style="font-weight: var(--font-weight-bold); font-size: var(--text-lg)">62.000đ</span></div>
+            <button class="btn btn--primary" type="button" disabled>Hết hàng</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>8. Bo góc, đổ bóng, khoảng cách</h2>
+      <h3 class="group-title">Bo góc</h3>
+      <div class="row">
+        <div class="demo-box" style="border-radius: var(--radius-sm)">sm 4px</div>
+        <div class="demo-box" style="border-radius: var(--radius-md)">md 6px<br>nút, ô nhập</div>
+        <div class="demo-box" style="border-radius: var(--radius-lg)">lg 8px<br>thẻ, ảnh</div>
+        <div class="demo-box" style="border-radius: var(--radius-pill)">pill</div>
+        <div class="demo-box" style="border-radius: var(--radius-circle); width: 80px">circle</div>
+      </div>
+      <h3 class="group-title">Đổ bóng</h3>
+      <div class="row" style="gap: var(--space-6)">
+        <div class="demo-box" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-xs)">xs</div>
+        <div class="demo-box" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-sm)">sm</div>
+        <div class="demo-box" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md)">md</div>
+        <div class="demo-box" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg)">lg</div>
+      </div>
+      <h3 class="group-title">Khoảng cách</h3>
+      <div id="spaceDemo"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  var root = document.documentElement;
+  var probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+
+  // Lấy màu thật (dạng [r, g, b, a]) của một biến CSS
+  function resolveColor(varName) {
+    probe.style.color = 'var(' + varName + ')';
+    var m = getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0];
+    return [Number(m[0]), Number(m[1]), Number(m[2]), m[3] === undefined ? 1 : Number(m[3])];
+  }
+
+  function toHex(c) {
+    var hex = '#' + [c[0], c[1], c[2]].map(function (n) {
+      return Math.round(n).toString(16).padStart(2, '0');
+    }).join('');
+    return c[3] < 1 ? hex + ' (trong suốt ' + Math.round(c[3] * 100) + '%)' : hex;
+  }
+
+  function luminance(c) {
+    var v = [c[0], c[1], c[2]].map(function (n) {
+      n = n / 255;
+      return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+
+  function contrast(a, b) {
+    var l1 = luminance(a), l2 = luminance(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  // Vẽ các ô màu
+  function renderSwatches() {
+    document.querySelectorAll('.swatches').forEach(function (box) {
+      box.innerHTML = box.dataset.vars.split(',').map(function (name) {
+        var c = resolveColor(name);
+        return '<div class="swatch">' +
+          '<div class="swatch__color" style="background: var(' + name + ')"></div>' +
+          '<div class="swatch__info"><div class="swatch__name">' + name + '</div>' +
+          '<div class="swatch__value">' + toHex(c) + '</div></div></div>';
+      }).join('');
+    });
+  }
+
+  // Bảng độ tương phản: [mô tả, màu chữ, màu nền, là chữ lớn?]
+  var pairs = [
+    ['Chữ chính trên nền trang', '--color-text', '--color-bg', false],
+    ['Chữ chính trên thẻ', '--color-text', '--color-surface', false],
+    ['Chữ phụ (muted) trên nền trang', '--color-text-muted', '--color-bg', false],
+    ['Chữ chú thích (subtle) trên nền trang', '--color-text-subtle', '--color-bg', false],
+    ['Chữ trên nút chính', '--color-on-primary', '--color-primary', false],
+    ['Chữ trên nút vàng', '--color-on-accent', '--color-accent', false],
+    ['Chữ vàng (giá sale) trên nền trang', '--color-accent-text', '--color-bg', false],
+    ['Liên kết trên nền trang', '--color-link', '--color-bg', false],
+    ['Chữ lỗi (đỏ) trên nền trang', '--color-danger', '--color-bg', false],
+    ['Chữ thành công (xanh lá) trên nền trang', '--color-success', '--color-bg', false],
+    ['Chữ cảnh báo (cam) trên nền trang', '--color-warning', '--color-bg', false],
+    ['Viền ô nhập trên nền trang', '--color-border-strong', '--color-bg', true]
+  ];
+
+  function renderContrast() {
+    document.getElementById('contrastBody').innerHTML = pairs.map(function (p) {
+      var ratio = contrast(resolveColor(p[1]), resolveColor(p[2]));
+      var need = p[3] ? 3 : 4.5;
+      var ok = ratio >= need;
+      return '<tr><td>' + p[0] + '</td>' +
+        '<td><span class="sample" style="color: var(' + p[1] + '); background: var(' + p[2] + '); border: 1px solid var(--color-border)">Văn phòng phẩm</span></td>' +
+        '<td>' + ratio.toFixed(2) + ' : 1</td>' +
+        '<td class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? 'Đạt' : 'Chưa đạt') + ' (cần ' + need + ')</td></tr>';
+    }).join('');
+  }
+
+  // Khoảng cách
+  function renderSpacing() {
+    var steps = ['1', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24'];
+    document.getElementById('spaceDemo').innerHTML = steps.map(function (n) {
+      return '<div class="space-row"><code style="width: 90px">--space-' + n + '</code>' +
+        '<i style="width: var(--space-' + n + ')"></i></div>';
+    }).join('');
+  }
+
+  // Chuyển chế độ sáng và tối
+  var toggle = document.getElementById('themeToggle');
+  function applyTheme(theme) {
+    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    toggle.textContent = 'Chế độ: ' + (theme === 'dark' ? 'tối' : 'sáng');
+    try { localStorage.setItem('sv_theme', theme); } catch (e) {}
+    renderSwatches();
+    renderContrast();
+  }
+  toggle.addEventListener('click', function () {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  var saved = 'light';
+  try { saved = localStorage.getItem('sv_theme') || 'light'; } catch (e) {}
+  renderSpacing();
+  applyTheme(saved);
+</script>
+</body>
+</html>

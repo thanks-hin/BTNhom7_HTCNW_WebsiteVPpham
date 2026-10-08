@@ -1,0 +1,292 @@
+/* ==========================================================================
+   tokens.css  |  Bộ biến thiết kế (design tokens) của website văn phòng phẩm
+   Người phụ trách: Hiền. Muốn đổi giá trị trong file này: mở GitHub Issue.
+   --------------------------------------------------------------------------
+   Phong cách: thanh lịch, hiện đại, nhiều khoảng trắng, bo góc nhẹ (6 đến 8px)
+   Màu chủ đạo: xanh dương | Màu nhấn: vàng mật ong | Chế độ tối: đen than
+   Font: Playfair Display (tiêu đề) + Inter (nội dung), đều hỗ trợ tiếng Việt
+
+   CÁCH DÙNG
+   - Mọi file CSS khác chỉ dùng biến, KHÔNG viết thẳng mã màu hay số px lặp lại.
+       đúng:  color: var(--color-text);   padding: var(--space-4);
+       sai:   color: #151a22;             padding: 16px;
+   - Ưu tiên dùng biến "ngữ nghĩa" (--color-text, --color-primary...) vì chúng
+     tự đổi khi bật chế độ tối. Biến "thang màu" (--blue-600...) chỉ dùng khi
+     thật cần, và sẽ KHÔNG tự đổi theo chế độ tối.
+   - Chế độ tối: header.js gắn thuộc tính data-theme="dark" lên thẻ <html>.
+
+   FONT: phải nạp bằng thẻ <link> trong <head> (đã có sẵn trong _template.html):
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+   MỤC LỤC
+   1. Thang màu gốc          5. Bo góc
+   2. Màu ngữ nghĩa (sáng)   6. Đổ bóng
+   3. Font và cỡ chữ         7. Bố cục, chuyển động, lớp chồng
+   4. Khoảng cách            8. Chế độ tối [data-theme="dark"]
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     1. THANG MÀU GỐC (không tự đổi theo chế độ tối)
+     ------------------------------------------------------------------------ */
+
+  /* Xanh dương: màu thương hiệu. Bậc 600 là màu chính. */
+  --blue-50:  #eef4fc;
+  --blue-100: #d9e7f8;
+  --blue-200: #b3cff1;
+  --blue-300: #86b1e6;
+  --blue-400: #4f8ad6;
+  --blue-500: #2a6bc4;
+  --blue-600: #1f56a5;   /* màu chính; chữ trắng trên nền này đạt độ tương phản 7:1 */
+  --blue-700: #194686;
+  --blue-800: #153968;
+  --blue-900: #102a4d;
+
+  /* Vàng mật ong: màu nhấn cho nhãn giảm giá, nút mua ngay, ngôi sao. */
+  --honey-50:  #fff8e6;
+  --honey-100: #ffefc2;
+  --honey-200: #ffdf85;
+  --honey-300: #f7c948;
+  --honey-400: #e8b02a;  /* màu nhấn chính; PHẢI dùng chữ tối (--color-on-accent) trên nền này */
+  --honey-500: #d99a12;
+  --honey-600: #b57a0c;
+  --honey-700: #8f5d0b;  /* dùng làm màu CHỮ vàng trên nền sáng (đạt tương phản 5.6:1) */
+
+  /* Xám có pha chút xanh, dùng cho chữ, viền, nền phụ. */
+  --gray-50:  #f5f7fa;
+  --gray-100: #eceff4;
+  --gray-200: #dde2ea;
+  --gray-300: #c3cad6;
+  --gray-400: #98a2b3;
+  --gray-500: #6b7585;
+  --gray-600: #4d5767;
+  --gray-700: #38414f;
+  --gray-800: #232a35;
+  --gray-900: #151a22;
+
+  /* ------------------------------------------------------------------------
+     2. MÀU NGỮ NGHĨA, GIAO DIỆN SÁNG (mặc định)
+     ------------------------------------------------------------------------ */
+
+  /* Nền */
+  --color-bg:             #ffffff;          /* nền trang */
+  --color-bg-alt:         var(--gray-50);   /* khối nền phụ để tách các phần của trang */
+  --color-surface:        #ffffff;          /* nền thẻ, ô nhập, bảng */
+  --color-surface-raised: #ffffff;          /* nền hộp thoại, menu thả xuống (nổi lên trên) */
+
+  /* Chữ */
+  --color-text:           var(--gray-900);  /* chữ chính */
+  --color-text-muted:     var(--gray-600);  /* chữ phụ, mô tả */
+  --color-text-subtle:    var(--gray-500);  /* chú thích, placeholder */
+  --color-text-inverse:   #ffffff;          /* chữ trên nền màu đậm */
+
+  /* Viền */
+  --color-border:         var(--gray-200);  /* viền thường */
+  --color-border-strong:  var(--gray-300);  /* viền ô nhập, viền nhấn */
+
+  /* Màu chính (xanh dương): nút chính, liên kết, mục đang chọn */
+  --color-primary:        var(--blue-600);
+  --color-primary-hover:  var(--blue-700);
+  --color-primary-active: var(--blue-800);
+  --color-primary-soft:   var(--blue-50);   /* nền nhạt cho nhãn, mục được chọn */
+  --color-primary-soft-border: var(--blue-200);
+  --color-on-primary:     #ffffff;          /* chữ trên nền màu chính */
+
+  /* Liên kết */
+  --color-link:           var(--blue-600);
+  --color-link-hover:     var(--blue-800);
+
+  /* Màu nhấn (vàng mật ong): giảm giá, mua ngay, huy hiệu, sao đánh giá */
+  --color-accent:         var(--honey-400);
+  --color-accent-hover:   var(--honey-500);
+  --color-accent-active:  var(--honey-600);
+  --color-accent-soft:    var(--honey-50);
+  --color-accent-soft-border: var(--honey-200);
+  --color-on-accent:      #2b1d00;          /* chữ trên nền vàng (nâu đen, dễ đọc) */
+  --color-accent-text:    var(--honey-700); /* chữ màu vàng trên nền sáng, ví dụ giá khuyến mãi */
+  --color-star:           var(--honey-400); /* ngôi sao đánh giá */
+
+  /* Trạng thái */
+  --color-success:        #1b7f4b;
+  --color-success-soft:   #e7f6ee;
+  --color-warning:        #b45309;
+  --color-warning-soft:   #fff3e0;
+  --color-danger:         #c62d2d;          /* lỗi form, nút xóa, hết hàng */
+  --color-danger-soft:    #fdecec;
+
+  /* Khác */
+  --color-focus-ring:     rgba(31, 86, 165, 0.40);  /* vòng sáng khi bấm Tab vào phần tử */
+  --color-overlay:        rgba(16, 26, 40, 0.55);   /* lớp phủ tối phía sau hộp thoại */
+
+  /* ------------------------------------------------------------------------
+     3. FONT VÀ CỠ CHỮ
+     ------------------------------------------------------------------------ */
+
+  /* Họ font (có font dự phòng nếu mạng chậm chưa tải được font chính) */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;       /* tiêu đề */
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* nội dung */
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;    /* mã giảm giá, mã đơn */
+
+  /* Độ đậm */
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* Cỡ chữ nội dung (1rem = 16px) */
+  --text-xs:   0.75rem;    /* 12px: chú thích nhỏ, nhãn */
+  --text-sm:   0.875rem;   /* 14px: chữ phụ, nút nhỏ */
+  --text-base: 1rem;       /* 16px: nội dung chính */
+  --text-lg:   1.125rem;   /* 18px: đoạn mở đầu */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+
+  /* Cỡ chữ tiêu đề: tự co giãn theo chiều rộng màn hình (điện thoại nhỏ, máy tính lớn) */
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20 đến 24px */
+  --text-h2: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);  /* 26 đến 36px */
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);      /* 32 đến 52px */
+
+  /* Chiều cao dòng */
+  --leading-tight:   1.2;    /* tiêu đề lớn */
+  --leading-snug:    1.35;   /* tiêu đề nhỏ, tên sản phẩm */
+  --leading-normal:  1.6;    /* nội dung */
+  --leading-relaxed: 1.75;   /* đoạn văn dài (blog, chính sách) */
+
+  /* Khoảng cách giữa các chữ */
+  --tracking-heading: -0.01em;  /* tiêu đề Playfair khít hơn một chút cho thanh lịch */
+  --tracking-normal:  0;
+
+  /* Độ rộng tối đa của đoạn văn để dễ đọc (dưới 80 ký tự một dòng) */
+  --measure: 68ch;
+
+  /* ------------------------------------------------------------------------
+     4. KHOẢNG CÁCH (bước nhảy 4px)
+     ------------------------------------------------------------------------ */
+  --space-1:  0.25rem;   /*  4px */
+  --space-2:  0.5rem;    /*  8px */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px */
+  --space-8:  2rem;      /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+
+  /* Khoảng trắng phía trên và dưới mỗi khối lớn của trang (tự co giãn) */
+  --section-y: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  /* ------------------------------------------------------------------------
+     5. BO GÓC (bo nhẹ, 6 đến 8px cho phần lớn thành phần)
+     ------------------------------------------------------------------------ */
+  --radius-sm:     4px;      /* nhãn nhỏ, ô tick */
+  --radius-md:     6px;      /* nút, ô nhập */
+  --radius-lg:     8px;      /* thẻ sản phẩm, hộp thoại, ảnh */
+  --radius-pill:   999px;    /* huy hiệu dạng viên thuốc, nút lọc */
+  --radius-circle: 50%;      /* ảnh đại diện, nút tròn (tim, đóng) */
+
+  /* ------------------------------------------------------------------------
+     6. ĐỔ BÓNG (mảnh, pha màu xanh đậm của thương hiệu thay vì đen thuần)
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(16, 42, 77, 0.06);
+  --shadow-sm: 0 1px 3px rgba(16, 42, 77, 0.08), 0 1px 2px rgba(16, 42, 77, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 42, 77, 0.08);    /* thẻ khi rê chuột */
+  --shadow-lg: 0 12px 32px rgba(16, 42, 77, 0.12);   /* hộp thoại, menu thả xuống */
+  --shadow-focus: 0 0 0 3px var(--color-focus-ring); /* vòng sáng khi focus */
+
+  /* ------------------------------------------------------------------------
+     7. BỐ CỤC, CHUYỂN ĐỘNG, LỚP CHỒNG
+     ------------------------------------------------------------------------ */
+
+  /* Điểm ngắt responsive (ghi chú: biến CSS không dùng được trong @media,
+     nên khi viết media query hãy gõ thẳng các số này):
+       điện thoại: 375px | máy tính bảng: 768px | máy tính: 1280px
+       dùng:  @media (min-width: 768px) { ... }  và  @media (min-width: 1280px) { ... } */
+  --container-max:  1200px;                       /* độ rộng tối đa của nội dung */
+  --container-pad:  clamp(1rem, 0.5rem + 2.5vw, 2rem); /* lề trái phải */
+  --header-height:  64px;                         /* chiều cao thanh đầu trang */
+
+  --border-width: 1px;
+  --opacity-disabled: 0.5;                        /* nút hoặc ô bị khóa */
+
+  /* Chuyển động (người dùng bật "giảm chuyển động" thì xử lý ở base.css) */
+  --transition-fast: 150ms ease;                  /* đổi màu nút, viền */
+  --transition-base: 250ms ease;                  /* mở menu, hộp thoại */
+
+  /* Thứ tự lớp chồng: số lớn nằm trên */
+  --z-base:     1;
+  --z-sticky:   100;    /* header dính trên cùng */
+  --z-dropdown: 200;    /* menu thả xuống, gợi ý tìm kiếm */
+  --z-drawer:   800;    /* giỏ hàng mini trượt từ phải */
+  --z-modal:    1000;   /* hộp thoại */
+  --z-toast:    1100;   /* thông báo nổi */
+}
+
+/* ==========================================================================
+   8. CHẾ ĐỘ TỐI (đen than trung tính)
+   Chỉ ghi đè các biến "ngữ nghĩa" và đổ bóng. Mọi thành phần dùng biến nên
+   tự đổi theo, không cần viết lại CSS cho chế độ tối.
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Nền: lớp càng nổi càng sáng hơn một chút */
+  --color-bg:             #121212;
+  --color-bg-alt:         #181818;
+  --color-surface:        #1e1e1e;
+  --color-surface-raised: #262626;
+
+  /* Chữ */
+  --color-text:           #ececec;
+  --color-text-muted:     #b0b0b0;
+  --color-text-subtle:    #8a8a8a;
+  --color-text-inverse:   #121212;
+
+  /* Viền */
+  --color-border:         #2f2f2f;
+  --color-border-strong:  #424242;
+
+  /* Màu chính: xanh sáng hơn để nổi trên nền tối, chữ trên nền xanh chuyển sang tối */
+  --color-primary:        #5fa0f0;
+  --color-primary-hover:  #86b9f6;
+  --color-primary-active: #a9ccf8;
+  --color-primary-soft:   rgba(95, 160, 240, 0.14);
+  --color-primary-soft-border: rgba(95, 160, 240, 0.35);
+  --color-on-primary:     #0a1626;
+
+  --color-link:           #8fbaf5;
+  --color-link-hover:     #b4d2f8;
+
+  /* Màu nhấn vàng mật ong */
+  --color-accent:         #f0bf4a;
+  --color-accent-hover:   #f5cf73;
+  --color-accent-active:  #f9dd9c;
+  --color-accent-soft:    rgba(240, 191, 74, 0.14);
+  --color-accent-soft-border: rgba(240, 191, 74, 0.35);
+  --color-on-accent:      #2b1d00;
+  --color-accent-text:    #f0bf4a;
+  --color-star:           #f0bf4a;
+
+  /* Trạng thái */
+  --color-success:        #4cc38a;
+  --color-success-soft:   rgba(76, 195, 138, 0.14);
+  --color-warning:        #f0a04b;
+  --color-warning-soft:   rgba(240, 160, 75, 0.14);
+  --color-danger:         #f07575;
+  --color-danger-soft:    rgba(240, 117, 117, 0.14);
+
+  --color-focus-ring:     rgba(95, 160, 240, 0.50);
+  --color-overlay:        rgba(0, 0, 0, 0.65);
+
+  /* Bóng trên nền tối cần đậm hơn mới thấy */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.50);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.60);
+}
