@@ -10,16 +10,17 @@
 <li><a href="#khoa-su-kien">Khóa localStorage và sự kiện</a></li>
 <li><a href="#ham">Danh sách hàm của từng module</a></li>
 <li><a href="#thu-tu-script">Thứ tự nạp script trong mỗi trang</a></li>
+<li><a href="#bootstrap">Dùng Bootstrap cùng theme của nhóm</a></li>
 </ol>
 <h2 id="cach-chay">1. Cách chạy dự án</h2>
 <ol>
 <li>Cài <b>VS Code</b>, <b>Git</b>, và tiện ích <b>Live Server</b> (trong VS Code: mục Extensions, tìm "Live Server").</li>
-<li>Tải code về: <code>git clone https://github.com/&lt;tên-tổ-chức-hoặc-tài-khoản&gt;/HTCNW_WebsiteVPpham.git</code></li>
+<li>Tải code về: <code>git clone https://github.com/thanks-hin/BTNhom7_HTCNW_WebsiteVPpham.git</code></li>
 <li>Mở thư mục vừa tải bằng VS Code (File → Open Folder).</li>
 <li>Bấm chuột phải vào <code>index.html</code>, chọn <b>Open with Live Server</b>. Trình duyệt mở địa chỉ dạng <code>http://127.0.0.1:5500</code>.</li>
 <li>Bấm <b>F12</b>, chọn tab <b>Console</b> để xem lỗi. Console không có chữ đỏ là đạt.</li>
 </ol>
-<p><b>Quan trọng:</b> không mở file bằng cách bấm đúp (địa chỉ bắt đầu bằng <code>file://</code>). Cách đó làm trình duyệt chặn việc đọc file <code>.json</code>, trang sẽ lỗi. Luôn dùng Live Server. Quy trình tạo nhánh và Pull Request xem trong <a href="../README.md#quy-trình-làm-việc-với-git">README</a>.</p>
+<p><b>Quan trọng:</b> không mở file bằng cách bấm đúp (địa chỉ bắt đầu bằng <code>file://</code>). Cách đó làm trình duyệt chặn việc đọc file <code>.json</code>, trang sẽ lỗi. Luôn dùng Live Server. Máy cũng cần có Internet, vì Bootstrap và font chữ được nạp từ mạng. Quy trình tạo nhánh và Pull Request xem trong <a href="../README.md#quy-trình-làm-việc-với-git">README</a>.</p>
 <h2 id="cau-truc">2. Cấu trúc thư mục</h2>
 <pre>
 HTCNW_WebsiteVPpham/
@@ -27,14 +28,15 @@ HTCNW_WebsiteVPpham/
 ├─ index.html  products.html  product-detail.html  cart.html
 ├─ checkout.html  login.html  account.html  promotions.html
 ├─ about.html  blog.html  contact.html  policy.html
-├─ _template.html            (trang mẫu: sao chép ra để làm trang mới)
+├─ _template.html            (trang mẫu, đã nạp sẵn Bootstrap: sao chép ra để làm trang mới)
 ├─ components-demo.html      (trang xem thử nút, ô nhập, thẻ...)
 ├─ sitemap.xml  robots.txt
 ├─ docs/                     (HUONG-DAN-KY-THUAT.md, PHAN-CONG.md)
 ├─ css/
 │  ├─ tokens.css             (màu, font, khoảng cách)
-│  ├─ base.css               (reset, lưới, responsive)
-│  ├─ components.css         (nút, ô nhập, hộp thoại...)
+│  ├─ bootstrap-override.css (nối Bootstrap với màu, font của nhóm)
+│  ├─ base.css               (phần Bootstrap không có: cuộn mượt, giảm chuyển động...)
+│  ├─ components.css         (thành phần riêng của nhóm, class sv-...)
 │  ├─ product-card.css
 │  └─ pages/                 (mỗi trang 1 file: cart.css, login.css...)
 ├─ js/
@@ -47,15 +49,15 @@ HTCNW_WebsiteVPpham/
 │  ├─ logo.svg  favicon.ico
 │  ├─ icons/                 (icon SVG)
 │  └─ images/                (products/, banners/, blog/, team/)
-└─ design/                   (ảnh mockup xuất từ Figma)
+└─ design/                   (ảnh wireframe 12 trang)
 </pre>
-<p><b>Nguyên tắc:</b> mỗi file chỉ do một người phụ trách (xem <a href="PHAN-CONG.md#ai-giu-file">bảng phân công</a>). File dùng chung (<code>tokens.css</code>, <code>base.css</code>, <code>components.css</code>, <code>header.js</code>, <code>footer.js</code>) chỉ chủ file được sửa; người khác muốn đổi thì mở GitHub Issue.</p>
+<p><b>Nguyên tắc:</b> mỗi file chỉ do một người phụ trách (xem <a href="PHAN-CONG.md#ai-giu-file">bảng phân công</a>). File dùng chung (<code>tokens.css</code>, <code>bootstrap-override.css</code>, <code>base.css</code>, <code>components.css</code>, <code>_template.html</code>, <code>header.js</code>, <code>footer.js</code>) chỉ chủ file được sửa; người khác muốn đổi thì mở GitHub Issue.</p>
 <h2 id="dat-ten">3. Quy tắc đặt tên</h2>
 <table>
 <thead><tr><th>Đối tượng</th><th>Quy tắc</th><th>Ví dụ</th></tr></thead>
 <tbody>
 <tr><td>Tên file và thư mục</td><td>Chữ thường, không dấu, nối bằng dấu gạch ngang</td><td><code>product-detail.html</code>, <code>cart-page.js</code></td></tr>
-<tr><td>Class CSS</td><td>Kiểu BEM: <code>khối__phần</code>, <code>khối--biến-thể</code></td><td><code>product-card__title</code>, <code>btn--primary</code></td></tr>
+<tr><td>Class CSS</td><td>Thứ gì Bootstrap có rồi thì dùng nguyên của Bootstrap (<code>btn</code>, <code>card</code>...). Class tự viết thêm: tiền tố <code>sv-</code> và kiểu BEM <code>khối__phần</code>, <code>khối--biến-thể</code></td><td><code>btn btn-primary</code> (Bootstrap), <code>sv-product-card__title</code>, <code>sv-btn-accent</code></td></tr>
 <tr><td>Biến, hàm JS</td><td>camelCase</td><td><code>formatPrice</code>, <code>cartItems</code></td></tr>
 <tr><td>Module JS (biến toàn cục)</td><td>Viết hoa chữ đầu</td><td><code>Cart</code>, <code>Products</code>, <code>Auth</code>, <code>Store</code></td></tr>
 <tr><td>Khóa trong JSON</td><td>camelCase</td><td><code>salePrice</code>, <code>createdAt</code></td></tr>
@@ -149,7 +151,7 @@ HTCNW_WebsiteVPpham/
 </tbody>
 </table>
 <h2 id="ham">6. Danh sách hàm của từng module</h2>
-<p><b>Cột "Kiểu":</b> <b>sync</b> là gọi xong có kết quả ngay. <b>async</b> là hàm không chờ được ngay (đọc file JSON hoặc mã hóa), phải gọi bằng <code>await</code> trong hàm có chữ <code>async</code>, ví dụ <code>const p = await Products.getById("SP001");</code>. Trước khi các module thật hoàn thành, mọi hàm đã có bản giả trong <code>stubs.js</code> với đúng tên và kết quả trả về như dưới đây.</p>
+<p><b>Cột "Kiểu":</b> <b>sync</b> là gọi xong có kết quả ngay. <b>async</b> là hàm không chờ được ngay (đọc file JSON hoặc mã hóa), phải gọi bằng <code>await</code> trong hàm có chữ <code>async</code>, ví dụ <code>const p = await Products.getById("SP001");</code>. Trước khi các file thật hoàn thành, mọi hàm và module dưới đây (kể cả hàm tiện ích, kiểm tra form và <code>renderProductCard</code>) đã có bản giả trong <code>stubs.js</code> với đúng tên và kết quả trả về, nên không ai phải chờ ai. Khi viết file thật, khai báo hàm toàn cục dạng <code>function tên() {...}</code> hoặc <code>window.Tên = {...}</code> để bản giả tự nhường chỗ.</p>
 <h3>Tiện ích dùng chung (Tín)</h3>
 <table>
 <thead><tr><th>File</th><th>Hàm</th><th>Kiểu</th><th>Làm gì</th><th>Trả về</th></tr></thead>
@@ -161,7 +163,7 @@ HTCNW_WebsiteVPpham/
 <tr><td><code>storage.js</code></td><td><code>Store.get(key, mặcĐịnh)</code></td><td>sync</td><td>Đọc dữ liệu từ localStorage; hỏng hoặc chưa có thì trả giá trị mặc định</td><td>Dữ liệu đã giải mã</td></tr>
 <tr><td><code>storage.js</code></td><td><code>Store.set(key, value)</code></td><td>sync</td><td>Ghi dữ liệu</td><td><code>true</code> nếu ghi được</td></tr>
 <tr><td><code>storage.js</code></td><td><code>Store.remove(key)</code></td><td>sync</td><td>Xóa một khóa</td><td>Không có</td></tr>
-<tr><td><code>toast.js</code></td><td><code>showToast(nộiDung, loại)</code></td><td>sync</td><td>Hiện thông báo góc phải 3 giây; <code>loại</code> là <code>"success"</code>, <code>"error"</code> hoặc <code>"info"</code></td><td>Không có</td></tr>
+<tr><td><code>toast.js</code></td><td><code>showToast(nộiDung, loại)</code></td><td>sync</td><td>Hiện thông báo góc phải 3 giây (dựng trên Toast của Bootstrap); <code>loại</code> là <code>"success"</code>, <code>"error"</code> hoặc <code>"info"</code></td><td>Không có</td></tr>
 </tbody>
 </table>
 <h3>Kiểm tra dữ liệu nhập (Thiên)</h3>
@@ -247,11 +249,11 @@ HTCNW_WebsiteVPpham/
 <thead><tr><th>File (người phụ trách)</th><th>Hàm</th><th>Làm gì</th><th>Trả về</th></tr></thead>
 <tbody>
 <tr><td><code>product-card.js</code> (Duy)</td><td><code>renderProductCard(product)</code></td><td>Tạo HTML của một thẻ sản phẩm (ảnh, tên, giá, sao, nút Thêm giỏ, nút tim); dùng ở Trang chủ, Danh mục, Chi tiết, Yêu thích</td><td>Chuỗi HTML</td></tr>
-<tr><td><code>header.js</code>, <code>footer.js</code> (Tín)</td><td>Tự chạy khi nạp</td><td>Chèn đầu trang và chân trang vào thẻ <code>&lt;header id="site-header"&gt;</code> và <code>&lt;footer id="site-footer"&gt;</code> của trang</td><td>Không có</td></tr>
+<tr><td><code>header.js</code> (Tín), <code>footer.js</code> (Duy)</td><td>Tự chạy khi nạp</td><td>Chèn đầu trang và chân trang vào thẻ <code>&lt;header id="site-header"&gt;</code> và <code>&lt;footer id="site-footer"&gt;</code> của trang</td><td>Không có</td></tr>
 </tbody>
 </table>
 <h2 id="thu-tu-script">7. Thứ tự nạp script trong mỗi trang</h2>
-<p>Dùng <code>_template.html</code> thì thứ tự này đã có sẵn. Nạp sai thứ tự thì Console báo lỗi "... is not defined".</p>
+<p>Dùng <code>_template.html</code> thì thứ tự này đã có sẵn. Nạp sai thứ tự thì Console báo lỗi "... is not defined". Ngoài 5 bước dưới đây, mỗi trang còn nạp <code>bootstrap.bundle.min.js</code> (từ mạng) ngay trước bước 1; thứ tự nạp file CSS xem <a href="#bootstrap">mục 8</a>.</p>
 <ol>
 <li><code>js/core/utils.js</code>, <code>storage.js</code>, <code>validate.js</code>, <code>toast.js</code></li>
 <li><code>js/modules/products.js</code>, <code>cart.js</code>, <code>coupons.js</code>, <code>orders.js</code>, <code>auth.js</code>, <code>wishlist.js</code></li>
@@ -259,3 +261,42 @@ HTCNW_WebsiteVPpham/
 <li><code>js/components/product-card.js</code>, <code>header.js</code>, <code>footer.js</code></li>
 <li><code>js/pages/tên-trang.js</code> (nạp cuối cùng)</li>
 </ol>
+<h2 id="bootstrap">8. Dùng Bootstrap cùng theme của nhóm</h2>
+<p>Dự án dùng <b>Bootstrap 5.3.3</b> (CSS và JS nạp từ mạng bằng CDN, không cài đặt, không dùng jQuery) cùng bộ màu và font riêng trong <code>tokens.css</code>. File <code>css/bootstrap-override.css</code> nối hai bên: Bootstrap lấy màu, font, bo góc từ <code>tokens.css</code>, nên đổi màu ở <code>tokens.css</code> thì cả trang đổi theo.</p>
+<h3>Thứ tự nạp CSS (file nạp sau thì thắng)</h3>
+<ol>
+<li>Bootstrap (<code>bootstrap.min.css</code> từ CDN)</li>
+<li><code>css/tokens.css</code></li>
+<li><code>css/bootstrap-override.css</code></li>
+<li><code>css/base.css</code></li>
+<li><code>css/components.css</code></li>
+<li><code>css/product-card.css</code> (chỉ trang có thẻ sản phẩm)</li>
+<li><code>css/pages/tên-trang.css</code></li>
+</ol>
+<p>Dùng <code>_template.html</code> thì thứ tự này đã có sẵn.</p>
+<h3>Quy tắc dùng chung</h3>
+<ul>
+<li><b>Thứ gì Bootstrap đã có thì dùng của Bootstrap, không viết lại</b> (<code>.btn</code>, <code>.card</code>, <code>.modal</code>, <code>.badge</code>, <code>.container</code>, lưới <code>.row</code> và <code>.col-*</code>...). Viết lại cùng tên sẽ đè lên Bootstrap và gây lỗi khó hiểu.</li>
+<li><b>Class tự viết thêm</b> đặt tiền tố <code>sv-</code>, ví dụ <code>sv-product-card__title</code>, <code>sv-btn-accent</code> (nút vàng của thương hiệu).</li>
+<li><b>Màu</b>: luôn dùng biến trong <code>tokens.css</code> (ví dụ <code>var(--color-primary)</code>), không gõ thẳng mã màu.</li>
+<li><b>Mốc responsive:</b> điện thoại (dưới 768px) không cần tiền tố; máy tính bảng dùng <code>md</code> (768px); máy tính dùng <code>xl</code> (1200px). Ví dụ lưới sản phẩm 2 cột trên điện thoại, 4 cột trên máy tính: <code>row-cols-2 row-cols-xl-4</code>.</li>
+<li><b>Chế độ tối:</b> <code>header.js</code> phải gắn <b>cả hai</b> thuộc tính lên thẻ <code>&lt;html&gt;</code>: <code>data-theme</code> (cho biến của nhóm) và <code>data-bs-theme</code> (cho biểu tượng của Bootstrap).</li>
+<li><b>Đổi màu trong <code>tokens.css</code></b> thì phải đổi các số RGB ở mục 2 của <code>bootstrap-override.css</code> cho khớp (biến CSS không tự đổi mã hex sang RGB được). Hiền giữ cả hai file nên sửa cùng lúc.</li>
+</ul>
+<h3>Việc nào dùng thành phần Bootstrap nào</h3>
+<table>
+<thead><tr><th>Việc</th><th>Thành phần Bootstrap</th></tr></thead>
+<tbody>
+<tr><td>Đầu trang, menu điện thoại</td><td>Navbar, Collapse hoặc Offcanvas</td></tr>
+<tr><td>Banner trượt ở Trang chủ</td><td>Carousel</td></tr>
+<tr><td><code>showToast</code> (thông báo góc phải)</td><td>Toast</td></tr>
+<tr><td>Hộp thoại (mở bài Blog, phóng to ảnh)</td><td>Modal</td></tr>
+<tr><td>FAQ, mục chính sách bấm mở/đóng</td><td>Accordion</td></tr>
+<tr><td>Phân trang (Danh mục, Blog)</td><td>Pagination</td></tr>
+<tr><td>Tab (Chi tiết sản phẩm, Tài khoản, Đăng nhập/Đăng ký)</td><td>Nav tabs hoặc Nav pills</td></tr>
+<tr><td>Mini-cart trượt từ phải</td><td>Offcanvas</td></tr>
+<tr><td>Thanh miễn phí ship, độ mạnh mật khẩu</td><td>Progress</td></tr>
+<tr><td>Báo lỗi dưới ô nhập (<code>validate.js</code>)</td><td><code>.is-invalid</code> và <code>.invalid-feedback</code></td></tr>
+<tr><td>Nhãn giảm giá, hết hàng</td><td>Badge</td></tr>
+</tbody>
+</table>
