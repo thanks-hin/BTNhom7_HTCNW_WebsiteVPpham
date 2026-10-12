@@ -39,7 +39,7 @@ Website giới thiệu, bán văn phòng phẩm trực tuyến (12 trang), xây 
 
 3. Mở thư mục bằng VS Code, bấm chuột phải vào `index.html`, chọn **Open with Live Server**.
 
-> Không mở file bằng cách bấm đúp (địa chỉ bắt đầu bằng `file://`). Trình duyệt sẽ chặn việc đọc file `.json` và trang bị lỗi. Chi tiết xem mục 1 của [Hướng dẫn kỹ thuật](docs/HUONG-DAN-KY-THUAT.md#cach-chay).
+> Nên chạy bằng Live Server để mọi người thấy kết quả giống nhau. Dữ liệu sản phẩm nằm trong các file `.js` ở `js/data/` (không dùng file `.json`, không dùng `fetch`). Chi tiết xem mục 1 và mục 4 của [Hướng dẫn kỹ thuật](docs/HUONG-DAN-KY-THUAT.md#cach-chay).
 >
 > Máy cũng cần có Internet, vì Bootstrap và font chữ được nạp từ mạng.
 
@@ -47,7 +47,7 @@ Website giới thiệu, bán văn phòng phẩm trực tuyến (12 trang), xây 
 
 ## Quy trình làm việc với Git
 
-Nhánh `main` là bản chính thức, đã được **bảo vệ**: không ai push thẳng vào `main`. Mọi thay đổi phải đi qua nhánh riêng, Pull Request (PR) và được 1 bạn khác duyệt theo vòng duyệt chéo (xem [Phân công, mục 3](docs/PHAN-CONG.md#quy-trinh)).
+Nhánh `main` là bản chính thức, đã được **bảo vệ**: không ai push thẳng vào `main`. Mọi thay đổi phải đi qua nhánh riêng, Pull Request (PR) và được duyệt: **Hiền duyệt PR của cả nhóm, Ngà duyệt PR của Hiền** (xem [Phân công, mục 3](docs/PHAN-CONG.md#quy-trinh)).
 
 ### Trước khi bắt đầu công việc: luôn cập nhật `main`
 
@@ -95,8 +95,8 @@ Quy ước câu commit: `loại(phạm vi): nội dung`, viết rõ nghĩa. Các
 ### Tạo Pull Request
 
 1. Lên GitHub, bấm **Compare & pull request** cho nhánh vừa đẩy.
-2. Chọn nhánh đích là `main`, gắn người duyệt (theo vòng duyệt chéo) vào mục Reviewers.
+2. Chọn nhánh đích là `main`, gắn **Hiền** vào mục Reviewers (riêng PR của Hiền thì gắn **Ngà**).
 3. Mô tả ngắn đã làm gì và tự đối chiếu với cột **Yêu cầu đầu ra** trong [Phân công công việc](docs/PHAN-CONG.md).
-4. Người duyệt xem và chạy thử trong vòng 4 giờ làm việc. Đạt thì người duyệt bấm **Merge**; chưa đạt thì sửa theo góp ý rồi đẩy lại lên cùng nhánh. Không ai tự duyệt PR của mình.
+4. Người duyệt xem và chạy thử trong vòng 4 giờ làm việc (Hiền duyệt theo thứ tự ưu tiên: dữ liệu và module trước, trang sau). Đạt thì người duyệt bấm **Merge**; chưa đạt thì sửa theo góp ý rồi đẩy lại lên cùng nhánh. Không ai tự duyệt PR của mình.
 
 Sau khi PR được merge, quay lại bước "cập nhật `main`" rồi mới tạo nhánh cho việc tiếp theo.

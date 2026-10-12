@@ -20,7 +20,7 @@
 <li>Bấm chuột phải vào <code>index.html</code>, chọn <b>Open with Live Server</b>. Trình duyệt mở địa chỉ dạng <code>http://127.0.0.1:5500</code>.</li>
 <li>Bấm <b>F12</b>, chọn tab <b>Console</b> để xem lỗi. Console không có chữ đỏ là đạt.</li>
 </ol>
-<p><b>Quan trọng:</b> không mở file bằng cách bấm đúp (địa chỉ bắt đầu bằng <code>file://</code>). Cách đó làm trình duyệt chặn việc đọc file <code>.json</code>, trang sẽ lỗi. Luôn dùng Live Server. Máy cũng cần có Internet, vì Bootstrap và font chữ được nạp từ mạng. Quy trình tạo nhánh và Pull Request xem trong <a href="../README.md#quy-trình-làm-việc-với-git">README</a>.</p>
+<p><b>Lưu ý:</b> dữ liệu sản phẩm, danh mục, mã giảm giá... nằm trong các file <code>.js</code> ở <code>js/data/</code> (nạp bằng thẻ <code>&lt;script&gt;</code>, không dùng <code>fetch</code>), nên mở trang bằng cách bấm đúp (<code>file://</code>) vẫn đọc được dữ liệu. Dù vậy cả nhóm vẫn dùng <b>Live Server</b> làm cách chạy chuẩn để mọi người thấy kết quả giống nhau (kể cả giỏ hàng, tài khoản lưu trong localStorage). Máy cần có Internet, vì Bootstrap và font chữ được nạp từ mạng. Quy trình tạo nhánh và Pull Request xem trong <a href="../README.md#quy-trình-làm-việc-với-git">README</a>.</p>
 <h2 id="cau-truc">2. Cấu trúc thư mục</h2>
 <pre>
 HTCNW_WebsiteVPpham/
@@ -40,11 +40,11 @@ HTCNW_WebsiteVPpham/
 │  ├─ product-card.css
 │  └─ pages/                 (mỗi trang 1 file: cart.css, login.css...)
 ├─ js/
+│  ├─ data/                  (products.data.js, categories.data.js, coupons.data.js, shipping.data.js, faqs.data.js, posts.data.js)
 │  ├─ core/                  (utils.js, storage.js, validate.js, toast.js, stubs.js)
 │  ├─ modules/               (products.js, cart.js, coupons.js, orders.js, auth.js, wishlist.js)
 │  ├─ components/            (header.js, footer.js, product-card.js, mini-cart.js)
 │  └─ pages/                 (mỗi trang 1 file: cart-page.js, login-page.js...)
-├─ data/                     (products.json, categories.json, coupons.json, shipping.json, faqs.json, posts.json)
 ├─ assets/
 │  ├─ logo.svg  favicon.ico
 │  ├─ icons/                 (icon SVG)
@@ -60,7 +60,7 @@ HTCNW_WebsiteVPpham/
 <tr><td>Class CSS</td><td>Thứ gì Bootstrap có rồi thì dùng nguyên của Bootstrap (<code>btn</code>, <code>card</code>...). Class tự viết thêm: tiền tố <code>sv-</code> và kiểu BEM <code>khối__phần</code>, <code>khối--biến-thể</code></td><td><code>btn btn-primary</code> (Bootstrap), <code>sv-product-card__title</code>, <code>sv-btn-accent</code></td></tr>
 <tr><td>Biến, hàm JS</td><td>camelCase</td><td><code>formatPrice</code>, <code>cartItems</code></td></tr>
 <tr><td>Module JS (biến toàn cục)</td><td>Viết hoa chữ đầu</td><td><code>Cart</code>, <code>Products</code>, <code>Auth</code>, <code>Store</code></td></tr>
-<tr><td>Khóa trong JSON</td><td>camelCase</td><td><code>salePrice</code>, <code>createdAt</code></td></tr>
+<tr><td>Khóa trong đối tượng dữ liệu</td><td>camelCase</td><td><code>salePrice</code>, <code>createdAt</code></td></tr>
 <tr><td>Khóa localStorage</td><td>Bắt đầu bằng <code>sv_</code></td><td><code>sv_cart</code>, <code>sv_user</code></td></tr>
 <tr><td>Tên sự kiện</td><td><code>nhóm:hành-động</code>, chữ thường</td><td><code>cart:changed</code></td></tr>
 <tr><td>Mã sản phẩm</td><td><code>SP</code> và 3 chữ số</td><td><code>SP001</code>, <code>SP040</code></td></tr>
@@ -72,14 +72,23 @@ HTCNW_WebsiteVPpham/
 </tbody>
 </table>
 <h2 id="du-lieu">4. Cấu trúc dữ liệu</h2>
-<h3>Sản phẩm (<code>data/products.json</code>, là một mảng)</h3>
+<p><b>Cách chứa dữ liệu:</b> mỗi bộ dữ liệu là một file <code>.js</code> trong <code>js/data/</code>, gán vào đối tượng toàn cục <code>window.SV_DATA</code>. Cấu trúc từng phần tử giữ nguyên như các bảng dưới đây. Ví dụ file <code>js/data/products.data.js</code>:</p>
+<pre>
+window.SV_DATA = window.SV_DATA || {};
+window.SV_DATA.products = [
+  { id: "SP001", slug: "but-bi-thien-long-tl027", name: "Bút bi Thiên Long TL-027", category: "but-viet", /* ... đủ các trường */ },
+  { id: "SP002", /* ... */ }
+];
+</pre>
+<p>Tên khóa trong <code>SV_DATA</code> trùng tên file: <code>products</code>, <code>categories</code>, <code>coupons</code>, <code>shipping</code>, <code>faqs</code>, <code>posts</code>. Mỗi file chỉ do một người phụ trách (Vỹ: <code>products</code>, <code>categories</code>; Ngà: <code>coupons</code>, <code>shipping</code>, <code>posts</code>; Thiên: <code>faqs</code>). Chỉ ghi dữ liệu vào file, <b>không viết logic</b> trong file dữ liệu; logic nằm ở <code>js/modules/</code>. Trang nào dùng bộ dữ liệu nào thì nạp file đó trước các module (xem <a href="#thu-tu-script">mục 7</a>).</p>
+<h3>Sản phẩm (<code>js/data/products.data.js</code>, là một mảng)</h3>
 <table>
 <thead><tr><th>Trường</th><th>Kiểu</th><th>Ý nghĩa</th><th>Ví dụ</th></tr></thead>
 <tbody>
 <tr><td><code>id</code></td><td>chuỗi</td><td>Mã duy nhất</td><td><code>"SP001"</code></td></tr>
 <tr><td><code>slug</code></td><td>chuỗi</td><td>Tên không dấu, duy nhất, dùng trên URL</td><td><code>"but-bi-thien-long-tl027"</code></td></tr>
 <tr><td><code>name</code></td><td>chuỗi</td><td>Tên hiển thị</td><td><code>"Bút bi Thiên Long TL-027"</code></td></tr>
-<tr><td><code>category</code></td><td>chuỗi</td><td><code>id</code> của danh mục trong <code>categories.json</code></td><td><code>"but-viet"</code></td></tr>
+<tr><td><code>category</code></td><td>chuỗi</td><td><code>id</code> của danh mục trong <code>categories.data.js</code></td><td><code>"but-viet"</code></td></tr>
 <tr><td><code>brand</code></td><td>chuỗi</td><td>Thương hiệu</td><td><code>"Thiên Long"</code></td></tr>
 <tr><td><code>price</code></td><td>số</td><td>Giá gốc (đồng)</td><td><code>5000</code></td></tr>
 <tr><td><code>salePrice</code></td><td>số hoặc <code>null</code></td><td>Giá khuyến mãi; <code>null</code> nếu không giảm</td><td><code>4000</code></td></tr>
@@ -94,15 +103,15 @@ HTCNW_WebsiteVPpham/
 </tbody>
 </table>
 <p>Quy ước: giá bán thực tế là <code>salePrice</code> nếu khác <code>null</code>, ngược lại là <code>price</code>. Khi <code>colors</code> là mảng rỗng, lưu <code>color</code> trong giỏ là chuỗi rỗng <code>""</code>.</p>
-<h3>Danh mục (<code>data/categories.json</code>, là một mảng)</h3>
+<h3>Danh mục (<code>js/data/categories.data.js</code>, là một mảng)</h3>
 <p><code>{ "id": "but-viet", "name": "Bút viết", "slug": "but-viet", "icon": "assets/icons/pen.svg" }</code></p>
 <h3>Món trong giỏ hàng (lưu ở khóa <code>sv_cart</code>, là một mảng)</h3>
 <p><code>{ "id": "SP001", "qty": 2, "color": "xanh" }</code></p>
-<p>Giỏ hàng chỉ lưu mã, số lượng, màu. Tên và giá luôn lấy lại từ <code>products.json</code> theo <code>id</code>, nên đổi giá ở đó thì giỏ tự cập nhật. Hai món cùng <code>id</code> và cùng <code>color</code> là một món (cộng dồn số lượng).</p>
-<h3>Mã giảm giá (<code>data/coupons.json</code>, là một mảng)</h3>
+<p>Giỏ hàng chỉ lưu mã, số lượng, màu. Tên và giá luôn lấy lại từ <code>products.data.js</code> theo <code>id</code>, nên đổi giá ở đó thì giỏ tự cập nhật. Hai món cùng <code>id</code> và cùng <code>color</code> là một món (cộng dồn số lượng).</p>
+<h3>Mã giảm giá (<code>js/data/coupons.data.js</code>, là một mảng)</h3>
 <p><code>{ "code": "WELCOME10", "type": "percent", "value": 10, "minOrder": 0, "expires": "2026-12-31", "description": "Giảm 10% cho đơn đầu" }</code></p>
 <p><code>type</code> nhận một trong ba giá trị: <code>"percent"</code> (giảm theo %), <code>"fixed"</code> (giảm số tiền cố định, ví dụ <code>VPP50</code> có <code>value</code> là 50000), <code>"freeship"</code> (miễn phí vận chuyển, <code>value</code> là 0).</p>
-<h3>Phí vận chuyển (<code>data/shipping.json</code>)</h3>
+<h3>Phí vận chuyển (<code>js/data/shipping.data.js</code>)</h3>
 <p><code>{ "freeShippingFrom": 300000, "provinces": [ { "name": "TP. Hồ Chí Minh", "fee": 20000 } ] }</code></p>
 <h3>Người dùng</h3>
 <p>Danh sách tài khoản lưu ở <code>sv_users</code> (mảng): <code>{ "id": "U001", "name": "", "email": "", "passwordHash": "", "phone": "", "addresses": [], "createdAt": "" }</code></p>
@@ -125,7 +134,7 @@ HTCNW_WebsiteVPpham/
 <tr><td><code>createdAt</code></td><td>chuỗi</td><td>Thời điểm đặt, dạng ISO (ví dụ <code>"2026-10-07T09:30:00"</code>)</td></tr>
 </tbody>
 </table>
-<h3>Bài viết blog (<code>data/posts.json</code>) và câu hỏi thường gặp (<code>data/faqs.json</code>)</h3>
+<h3>Bài viết blog (<code>js/data/posts.data.js</code>) và câu hỏi thường gặp (<code>js/data/faqs.data.js</code>)</h3>
 <p>Bài viết: <code>{ "id", "slug", "title", "image", "summary", "content", "topic", "date" }</code>. Câu hỏi: <code>{ "id", "question", "answer", "group" }</code>.</p>
 <h2 id="khoa-su-kien">5. Khóa localStorage và sự kiện</h2>
 <table>
@@ -151,7 +160,7 @@ HTCNW_WebsiteVPpham/
 </tbody>
 </table>
 <h2 id="ham">6. Danh sách hàm của từng module</h2>
-<p><b>Cột "Kiểu":</b> <b>sync</b> là gọi xong có kết quả ngay. <b>async</b> là hàm không chờ được ngay (đọc file JSON hoặc mã hóa), phải gọi bằng <code>await</code> trong hàm có chữ <code>async</code>, ví dụ <code>const p = await Products.getById("SP001");</code>. Trước khi các file thật hoàn thành, mọi hàm và module dưới đây (kể cả hàm tiện ích, kiểm tra form và <code>renderProductCard</code>) đã có bản giả trong <code>stubs.js</code> với đúng tên và kết quả trả về, nên không ai phải chờ ai. Khi viết file thật, khai báo hàm toàn cục dạng <code>function tên() {...}</code> hoặc <code>window.Tên = {...}</code> để bản giả tự nhường chỗ.</p>
+<p><b>Cột "Kiểu":</b> <b>sync</b> là gọi xong có kết quả ngay. <b>async</b> là hàm trả về <code>Promise</code> (tra dữ liệu sản phẩm, mã giảm giá hoặc mã hóa mật khẩu), phải gọi bằng <code>await</code> trong hàm có chữ <code>async</code>, ví dụ <code>const p = await Products.getById("SP001");</code>. Dữ liệu nay đọc thẳng từ <code>window.SV_DATA</code> nên rất nhanh, nhưng các hàm vẫn giữ kiểu async để mọi đoạn code đã viết theo tài liệu không phải sửa. Trước khi các file thật hoàn thành, mọi hàm và module dưới đây (kể cả hàm tiện ích, kiểm tra form và <code>renderProductCard</code>) đã có bản giả trong <code>stubs.js</code> với đúng tên và kết quả trả về, nên không ai phải chờ ai. Khi viết file thật, khai báo hàm toàn cục dạng <code>function tên() {...}</code> hoặc <code>window.Tên = {...}</code> để bản giả tự nhường chỗ.</p>
 <h3>Tiện ích dùng chung (Tín)</h3>
 <table>
 <thead><tr><th>File</th><th>Hàm</th><th>Kiểu</th><th>Làm gì</th><th>Trả về</th></tr></thead>
@@ -182,13 +191,13 @@ HTCNW_WebsiteVPpham/
 <table>
 <thead><tr><th>Hàm</th><th>Kiểu</th><th>Làm gì</th><th>Trả về</th></tr></thead>
 <tbody>
-<tr><td><code>Products.load()</code></td><td>async</td><td>Tải <code>products.json</code> (chỉ tải một lần, các lần sau dùng bản đã nhớ)</td><td>Mảng sản phẩm</td></tr>
+<tr><td><code>Products.load()</code></td><td>async</td><td>Lấy mảng từ <code>window.SV_DATA.products</code> (không tải qua mạng). Nếu thiếu file dữ liệu thì báo lỗi rõ trong Console</td><td>Mảng sản phẩm</td></tr>
 <tr><td><code>Products.getById(id)</code></td><td>async</td><td>Tìm theo mã</td><td>Sản phẩm hoặc <code>null</code></td></tr>
 <tr><td><code>Products.getBySlug(slug)</code></td><td>async</td><td>Tìm theo slug</td><td>Sản phẩm hoặc <code>null</code></td></tr>
 <tr><td><code>Products.getByCategory(categoryId)</code></td><td>async</td><td>Lọc theo danh mục</td><td>Mảng sản phẩm</td></tr>
 <tr><td><code>Products.search(q)</code></td><td>async</td><td>Tìm theo tên, thương hiệu, nhãn (không phân biệt hoa thường)</td><td>Mảng sản phẩm</td></tr>
 <tr><td><code>Products.related(id, limit)</code></td><td>async</td><td>Sản phẩm cùng danh mục, trừ chính nó; <code>limit</code> mặc định 4</td><td>Mảng sản phẩm</td></tr>
-<tr><td><code>Products.getCategories()</code></td><td>async</td><td>Tải <code>categories.json</code></td><td>Mảng danh mục</td></tr>
+<tr><td><code>Products.getCategories()</code></td><td>async</td><td>Lấy mảng từ <code>window.SV_DATA.categories</code></td><td>Mảng danh mục</td></tr>
 </tbody>
 </table>
 <h3>Giỏ hàng: <code>Cart</code> (Ngà, <code>js/modules/cart.js</code>)</h3>
@@ -253,9 +262,10 @@ HTCNW_WebsiteVPpham/
 </tbody>
 </table>
 <h2 id="thu-tu-script">7. Thứ tự nạp script trong mỗi trang</h2>
-<p>Dùng <code>_template.html</code> thì thứ tự này đã có sẵn. Nạp sai thứ tự thì Console báo lỗi "... is not defined". Ngoài 5 bước dưới đây, mỗi trang còn nạp <code>bootstrap.bundle.min.js</code> (từ mạng) ngay trước bước 1; thứ tự nạp file CSS xem <a href="#bootstrap">mục 8</a>.</p>
+<p>Dùng <code>_template.html</code> thì thứ tự này đã có sẵn. Nạp sai thứ tự thì Console báo lỗi "... is not defined". Ngoài 6 bước dưới đây, mỗi trang còn nạp <code>bootstrap.bundle.min.js</code> (từ mạng) ngay trước bước 1; thứ tự nạp file CSS xem <a href="#bootstrap">mục 8</a>.</p>
 <ol>
 <li><code>js/core/utils.js</code>, <code>storage.js</code>, <code>validate.js</code>, <code>toast.js</code></li>
+<li><b>File dữ liệu</b> trong <code>js/data/</code> (phải nạp <b>trước</b> các module vì module đọc <code>SV_DATA</code> ngay khi chạy): <code>products.data.js</code>, <code>categories.data.js</code> (mọi trang đều nạp, vì ô tìm kiếm ở đầu trang dùng <code>Products</code>); <code>coupons.data.js</code> và <code>shipping.data.js</code> (Giỏ hàng, Thanh toán, Khuyến mãi); <code>posts.data.js</code> (Blog); <code>faqs.data.js</code> (Chính sách, Liên hệ)</li>
 <li><code>js/modules/products.js</code>, <code>cart.js</code>, <code>coupons.js</code>, <code>orders.js</code>, <code>auth.js</code>, <code>wishlist.js</code></li>
 <li><code>js/core/stubs.js</code> (chỉ bù những module chưa có, nên luôn nạp sau các module thật)</li>
 <li><code>js/components/product-card.js</code>, <code>header.js</code>, <code>footer.js</code></li>
