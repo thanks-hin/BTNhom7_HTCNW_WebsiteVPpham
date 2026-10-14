@@ -1,0 +1,18 @@
+/* Bổ sung những khả năng Bootstrap chưa cung cấp; không ghi đè .container, .row, .btn... */
+html { scroll-behavior: smooth; }
+
+/* Dùng cho các section đặc trưng ở nhiều trang. */
+.sv-section { padding-block: var(--section-y); }
+
+/* Cho phép liên kết bỏ qua điều hướng tới đúng vùng nội dung. */
+#main-content { scroll-margin-top: calc(var(--header-height, 4rem) + 1rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

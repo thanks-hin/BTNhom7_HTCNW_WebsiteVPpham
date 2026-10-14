@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f56a5" />
+    <title>Trang chủ | NÉT Stationery – Văn phòng phẩm SV</title>
+    <meta
+      name="description"
+      content="Khám phá sổ tay, bút viết, dụng cụ học tập và văn phòng phẩm NÉT Stationery. Xem danh mục, tìm sản phẩm, theo dõi ưu đãi và mua sắm thuận tiện."
+    />
+    <meta name="robots" content="index, follow" />
+    <!-- Khi nhóm xác định tên miền chính thức mới thêm canonical, og:url và og:image. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="NÉT Stationery" />
+    <meta property="og:title" content="Trang chủ | NÉT Stationery" />
+    <meta
+      property="og:description"
+      content="Văn phòng phẩm cho góc học tập đầy cảm hứng."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Dùng bản Bootstrap 5.3.x đi kèm repository để trang chạy cả khi không có mạng. -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/bootstrap-override.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+    <!-- Khi Duy cung cấp css/product-card.css, có thể nạp thêm sau components.css. -->
+    <link rel="stylesheet" href="css/pages/home.css" />
+  </head>
+  <body>
+    <a
+      class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body"
+      href="#main-content"
+      >Bỏ qua điều hướng, đến nội dung chính</a
+    >
+    <header id="site-header"></header>
+    <main id="main-content" class="sv-home">
+      <!-- Banner (Carousel Bootstrap), thiết kế theo wireframe Trang 1 -->
+      <section class="container pt-4 pt-lg-5" aria-label="Banner trang chủ">
+        <div
+          id="homeCarousel"
+          class="carousel slide"
+          data-bs-ride="carousel"
+          data-bs-interval="5000"
+        >
+          <div class="carousel-indicators">
+            <button
+              class="active"
+              type="button"
+              data-bs-target="#homeCarousel"
+              data-bs-slide-to="0"
+              aria-current="true"
+              aria-label="Banner 1"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#homeCarousel"
+              data-bs-slide-to="1"
+              aria-label="Banner 2"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#homeCarousel"
+              data-bs-slide-to="2"
+              aria-label="Banner 3"
+            ></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div
+                class="sv-hero d-flex align-items-center justify-content-between"
+              >
+                <div class="sv-hero__copy">
+                  <span class="sv-home__badge">Khám phá mỗi ngày</span>
+                  <p class="sv-home__kicker mt-4 mb-2">
+                    Mọi ý tưởng bắt đầu từ một nét
+                  </p>
+                  <h1 class="sv-hero__title">
+                    Góc học tập mới.<br />Cảm hứng mới.
+                  </h1>
+                  <p class="lead sv-home__muted mb-4">
+                    Chọn sổ tay, bút viết và dụng cụ yêu thích để bắt đầu hành
+                    trình của bạn.
+                  </p>
+                  <a href="products.html" class="btn btn-primary btn-lg"
+                    >Khám phá bộ sưu tập →</a
+                  >
+                </div>
+                <div class="sv-hero__art d-none d-md-block" aria-hidden="true">
+                  <div class="sv-hero__paper"></div>
+                  <div class="sv-hero__pen"></div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div
+                class="sv-hero sv-hero--warm d-flex align-items-center justify-content-between"
+              >
+                <div class="sv-hero__copy">
+                  <span class="sv-home__badge">Danh mục nổi bật</span>
+                  <p class="sv-home__kicker mt-4 mb-2">Sẵn sàng cho ngày mới</p>
+                  <h2 class="sv-hero__title">
+                    Từng trang giấy.<br />Một câu chuyện.
+                  </h2>
+                  <p class="lead sv-home__muted mb-4">
+                    Khám phá các lựa chọn sổ, vở và giấy dành cho học tập.
+                  </p>
+                  <a href="products.html" class="btn btn-primary btn-lg"
+                    >Xem sản phẩm →</a
+                  >
+                </div>
+                <div class="sv-hero__art d-none d-md-block" aria-hidden="true">
+                  <div class="sv-hero__paper"></div>
+                  <div class="sv-hero__pen"></div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div
+                class="sv-hero sv-hero--neutral d-flex align-items-center justify-content-between"
+              >
+                <div class="sv-hero__copy">
+                  <span class="sv-home__badge">Ưu đãi</span>
+                  <p class="sv-home__kicker mt-4 mb-2">Gợi ý tiết kiệm</p>
+                  <h2 class="sv-hero__title">
+                    Thêm cảm hứng.<br />Bớt băn khoăn.
+                  </h2>
+                  <p class="lead sv-home__muted mb-4">
+                    Xem các chương trình và sản phẩm đang giảm giá.
+                  </p>
+                  <a href="promotions.html" class="btn btn-primary btn-lg"
+                    >Xem khuyến mãi →</a
+                  >
+                </div>
+                <div class="sv-hero__art d-none d-md-block" aria-hidden="true">
+                  <div class="sv-hero__paper"></div>
+                  <div class="sv-hero__pen"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="carousel-control-prev sv-hero__nav"
+            data-bs-target="#homeCarousel"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span
+            ><span class="visually-hidden">Trước</span>
+          </button>
+          <button
+            type="button"
+            class="carousel-control-next sv-hero__nav"
+            data-bs-target="#homeCarousel"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span
+            ><span class="visually-hidden">Tiếp</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Danh mục: 1 ô lớn trái và tối đa 4 ô bên phải -->
+      <section
+        class="container sv-section"
+        aria-labelledby="home-category-title"
+      >
+        <p class="sv-home__kicker mb-2">Khám phá</p>
+        <div
+          class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4"
+        >
+          <div>
+            <h2 id="home-category-title" class="sv-home__heading mb-1">
+              Tìm cảm hứng theo danh mục
+            </h2>
+            <p class="sv-home__muted mb-0">
+              Chọn điều bạn cần cho góc học tập của mình.
+            </p>
+          </div>
+          <a href="products.html" class="btn btn-outline-primary"
+            >Tất cả danh mục →</a
+          >
+        </div>
+        <div id="home-categories" class="sv-category-grid" aria-live="polite">
+          <p>Đang tải danh mục...</p>
+        </div>
+      </section>
+
+      <section
+        class="sv-home__soft sv-section"
+        aria-labelledby="home-products-title"
+      >
+        <div class="container">
+          <p class="sv-home__kicker mb-2">Được quan tâm</p>
+          <div
+            class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4"
+          >
+            <div>
+              <h2 class="sv-home__heading mb-1" id="home-products-title">
+                Sản phẩm bán chạy
+              </h2>
+              <p class="sv-home__muted mb-0" id="home-products-caption">
+                Các sản phẩm được giới thiệu từ danh mục.
+              </p>
+            </div>
+            <a href="products.html" class="btn btn-outline-primary"
+              >Xem tất cả →</a
+            >
+          </div>
+          <div
+            id="home-products"
+            class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4"
+            aria-live="polite"
+          >
+            <div class="col-12">Đang tải sản phẩm...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container sv-section" aria-labelledby="home-sale-title">
+        <p class="sv-home__kicker mb-2">Gợi ý tiết kiệm</p>
+        <div
+          class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4"
+        >
+          <div>
+            <h2 class="sv-home__heading mb-1" id="home-sale-title">
+              Flash sale · Sản phẩm giảm giá
+            </h2>
+            <p class="sv-home__muted mb-0">
+              Những sản phẩm có giá khuyến mãi trong dữ liệu hiện tại.
+            </p>
+          </div>
+          <a href="promotions.html" class="btn btn-outline-primary"
+            >Xem ưu đãi →</a
+          >
+        </div>
+        <div
+          id="home-sale-products"
+          class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4"
+          aria-live="polite"
+        >
+          <div class="col-12">Đang tải ưu đãi...</div>
+        </div>
+        <!-- Không tạo đồng hồ đếm ngược khi chưa có thời điểm kết thúc sale được xác nhận. -->
+      </section>
+
+      <section
+        class="sv-home__soft sv-section"
+        aria-labelledby="home-benefits-title"
+      >
+        <div class="container">
+          <p class="sv-home__kicker mb-2">Khám phá NÉT</p>
+          <h2 id="home-benefits-title" class="sv-home__heading mb-4">
+            Vì sao chọn NÉT?
+          </h2>
+          <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4">
+            <div class="col">
+              <article class="sv-benefit">
+                <span class="sv-benefit__symbol" aria-hidden="true">✎</span>
+                <h3 class="h5">Dễ tìm sản phẩm</h3>
+                <p class="sv-home__muted mb-0 small">
+                  Lọc và khám phá sản phẩm theo danh mục.
+                </p>
+              </article>
+            </div>
+            <div class="col">
+              <article class="sv-benefit">
+                <span class="sv-benefit__symbol" aria-hidden="true">▣</span>
+                <h3 class="h5">Giỏ hàng tiện lợi</h3>
+                <p class="sv-home__muted mb-0 small">
+                  Chọn những món cần mua trong cùng một giỏ.
+                </p>
+              </article>
+            </div>
+            <div class="col">
+              <article class="sv-benefit">
+                <span class="sv-benefit__symbol" aria-hidden="true">☷</span>
+                <h3 class="h5">Quản lý đơn hàng</h3>
+                <p class="sv-home__muted mb-0 small">
+                  Theo dõi đơn hàng tại khu vực tài khoản.
+                </p>
+              </article>
+            </div>
+            <div class="col">
+              <article class="sv-benefit">
+                <span class="sv-benefit__symbol" aria-hidden="true">☼</span>
+                <h3 class="h5">Sáng và tối</h3>
+                <p class="sv-home__muted mb-0 small">
+                  Đổi giao diện để đọc thoải mái hơn.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="container sv-section"
+        aria-labelledby="home-reviews-title"
+      >
+        <p class="sv-home__kicker mb-2">Cảm nhận của khách hàng</p>
+        <h2 id="home-reviews-title" class="sv-home__heading mb-4">
+          Khách hàng kể chuyện
+        </h2>
+        <div class="row row-cols-1 row-cols-md-3 g-3 g-lg-4">
+          <div class="col">
+            <article class="sv-review">
+              <div class="sv-review__line"></div>
+              <div class="sv-review__line" style="width: 85%"></div>
+              <p class="small sv-home__muted mb-0 mt-3">
+                Đang chờ đánh giá được xác nhận.
+              </p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="sv-review">
+              <div class="sv-review__line"></div>
+              <div class="sv-review__line" style="width: 75%"></div>
+              <p class="small sv-home__muted mb-0 mt-3">
+                Đang chờ nội dung từ nhóm.
+              </p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="sv-review">
+              <div class="sv-review__line"></div>
+              <div class="sv-review__line" style="width: 90%"></div>
+              <p class="small sv-home__muted mb-0 mt-3">
+                Chưa có đánh giá thực tế để hiển thị.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="container pb-5" aria-labelledby="home-newsletter-title">
+        <div class="sv-newsletter">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <p class="sv-home__kicker mb-2">Cùng NÉT mỗi ngày</p>
+              <h2 id="home-newsletter-title" class="sv-home__heading">
+                Một chút cảm hứng trong hộp thư
+              </h2>
+              <p class="sv-home__muted mb-0">
+                Theo dõi tin tức và các chương trình của cửa hàng.
+              </p>
+            </div>
+            <div class="col-lg-6">
+              <form
+                id="home-newsletter-form"
+                class="d-flex flex-column flex-sm-row gap-2"
+              >
+                <label class="visually-hidden" for="home-newsletter-email"
+                  >Địa chỉ email</label
+                ><input
+                  id="home-newsletter-email"
+                  type="email"
+                  class="form-control"
+                  placeholder="Email của bạn"
+                  autocomplete="email"
+                  required
+                /><button class="btn btn-primary text-nowrap" type="submit">
+                  Đăng ký nhận tin →
+                </button>
+              </form>
+              <div
+                id="home-newsletter-status"
+                class="form-text"
+                aria-live="polite"
+              >
+                Biểu mẫu minh họa; hiện chưa kết nối dịch vụ gửi email.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer tạm trên Trang chủ. Duy sẽ thay nội dung này bằng footer.js chung khi hoàn thành. -->
+    <footer id="site-footer" class="sv-home-footer">
+      <div class="container">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          <div class="col">
+            <h2 class="sv-home-footer__brand">NÉT · Stationery</h2>
+            <p class="small sv-home__muted">
+              Văn phòng phẩm cho những ý tưởng mới.
+            </p>
+          </div>
+          <div class="col">
+            <h3 class="h6">Khám phá</h3>
+            <ul class="list-unstyled d-grid gap-2 small">
+              <li><a href="products.html">Sản phẩm</a></li>
+              <li><a href="promotions.html">Khuyến mãi</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="h6">Hỗ trợ</h3>
+            <ul class="list-unstyled d-grid gap-2 small">
+              <li><a href="contact.html">Liên hệ</a></li>
+              <li><a href="policy.html">Chính sách và hỏi đáp</a></li>
+              <li><a href="account.html">Theo dõi đơn hàng</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="h6">Kết nối cùng NÉT</h3>
+            <p class="small sv-home__muted">
+              Các kênh liên hệ chính thức sẽ được nhóm cập nhật.
+            </p>
+          </div>
+        </div>
+        <hr />
+        <p class="small sv-home__muted mb-0">
+          © NÉT Stationery · Dự án học tập.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/core/bootstrap.bundle.min.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <!-- Thiên sẽ thêm validate.js khi có. -->
+    <script src="js/core/toast.js"></script>
+    <!-- Khi các module thật của thành viên khác hoàn thành, thêm script data và modules ngay TRƯỚC stubs.js theo mục 7 tài liệu kỹ thuật.
+       Ví dụ: js/data/products.data.js, js/data/categories.data.js,
+               js/modules/products.js, js/modules/cart.js, js/modules/auth.js, js/modules/wishlist.js. -->
+    <script src="js/core/stubs.js"></script>
+    <!-- Khi Duy hoàn thành product-card.js và footer.js, thêm hai file tại đây (sau stubs.js). -->
+    <script src="js/components/header.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const categoryHost = document.getElementById("home-categories");
+        const productsHost = document.getElementById("home-products");
+        const salesHost = document.getElementById("home-sale-products");
+        let products = [];
+
+        function showEmpty(host, message) {
+          host.replaceChildren();
+          const p = document.createElement("p");
+          p.className = "sv-home__muted m-0";
+          p.textContent = message;
+          host.appendChild(p);
+        }
+
+        async function showCategories() {
+          let categories = window.SV_DATA && window.SV_DATA.categories;
+          if (
+            !Array.isArray(categories) &&
+            typeof window.Products?.getCategories === "function"
+          ) {
+            try {
+              categories = await window.Products.getCategories();
+            } catch (error) {
+              console.warn("[Trang chủ] Không tải được danh mục:", error);
+            }
+          }
+          categoryHost.replaceChildren();
+          if (!Array.isArray(categories) || categories.length === 0)
+            return showEmpty(categoryHost, "Danh mục đang được cập nhật.");
+          const symbols = {
+            "but-viet": "✒",
+            "so-vo": "▤",
+            "dung-cu": "✂",
+            "my-thuat": "◈",
+            "dung-cu-hoc-tap": "✎",
+          };
+          categories
+            .filter((c) => c && c.id && c.name)
+            .slice(0, 5)
+            .forEach((c, index) => {
+              const link = document.createElement("a");
+              link.href = "products.html?category=" + encodeURIComponent(c.id);
+              link.className =
+                "sv-category-card" +
+                (index === 0 ? " sv-category-card--feature" : "");
+              const body = document.createElement("div");
+              body.className = "sv-category-card__body";
+              const label = document.createElement("div");
+              label.className = "sv-category-card__eyebrow";
+              label.textContent = "Danh mục";
+              const name = document.createElement("h3");
+              name.className = "sv-category-card__title";
+              name.textContent = String(c.name);
+              const cta = document.createElement("span");
+              cta.className = "sv-category-card__cta";
+              cta.textContent = "Khám phá →";
+              const art = document.createElement("div");
+              art.className = "sv-category-card__art";
+              art.setAttribute("aria-hidden", "true");
+              art.textContent = symbols[c.id] || "✎";
+              body.append(label, name, cta);
+              link.append(body, art);
+              categoryHost.appendChild(link);
+            });
+        }
+
+        function safePrice(p) {
+          return typeof p.salePrice === "number" && p.salePrice >= 0
+            ? p.salePrice
+            : Number(p.price) || 0;
+        }
+        function createFallbackCard(p) {
+          const card = document.createElement("article");
+          card.className = "sv-product-card";
+          const image = document.createElement("div");
+          image.className = "sv-product-card__thumb";
+          image.setAttribute("aria-hidden", "true");
+          image.textContent = "✎";
+          const fav = document.createElement("button");
+          fav.type = "button";
+          fav.className = "sv-product-card__fav";
+          fav.title = "Yêu thích";
+          fav.setAttribute("aria-label", "Thêm vào yêu thích");
+          fav.textContent = "♡";
+          fav.addEventListener("click", () => {
+            if (typeof window.Wishlist?.toggle === "function") {
+              const added = window.Wishlist.toggle(p.id);
+              fav.textContent = added ? "♥" : "♡";
+            }
+          });
+          image.appendChild(fav);
+          const body = document.createElement("div");
+          body.className = "sv-product-card__body";
+          const tag = document.createElement("div");
+          tag.className = "sv-product-card__tag mb-2";
+          tag.textContent = p.brand || "Văn phòng phẩm";
+          const name = document.createElement("a");
+          name.href =
+            "product-detail.html?slug=" + encodeURIComponent(p.slug || "");
+          name.className = "sv-product-card__name";
+          name.textContent = String(p.name);
+          const stars = document.createElement("div");
+          stars.className = "sv-rating small mb-2";
+          stars.textContent =
+            typeof p.rating === "number"
+              ? `★ ${p.rating.toFixed(1)} (${Number(p.reviews) || 0})`
+              : "Chưa có đánh giá";
+          const price = document.createElement("div");
+          price.className = "sv-price mb-3";
+          const now = document.createElement("span");
+          now.className = "sv-price__sale";
+          now.textContent =
+            typeof window.formatPrice === "function"
+              ? window.formatPrice(safePrice(p))
+              : `${safePrice(p)}đ`;
+          price.appendChild(now);
+          if (
+            typeof p.salePrice === "number" &&
+            p.salePrice < Number(p.price)
+          ) {
+            const old = document.createElement("del");
+            old.className = "sv-price__old";
+            old.textContent = window.formatPrice(p.price);
+            price.appendChild(old);
+          }
+          const add = document.createElement("button");
+          add.type = "button";
+          add.className = "btn btn-primary sv-product-card__btn";
+          add.textContent = Number(p.stock) > 0 ? "Thêm vào giỏ" : "Hết hàng";
+          add.disabled = !(Number(p.stock) > 0);
+          add.addEventListener("click", async () => {
+            if (typeof window.Cart?.add !== "function") return;
+            add.disabled = true;
+            try {
+              const response = await window.Cart.add(
+                p.id,
+                1,
+                Array.isArray(p.colors) && p.colors.length ? p.colors[0] : "",
+              );
+              if (typeof window.showToast === "function")
+                window.showToast(
+                  response?.message || "Đã gửi yêu cầu thêm vào giỏ",
+                  response?.ok ? "success" : "error",
+                );
+            } catch (error) {
+              if (typeof window.showToast === "function")
+                window.showToast("Không thể thêm vào giỏ", "error");
+            } finally {
+              add.disabled = false;
+            }
+          });
+          body.append(tag, name, stars, price, add);
+          card.append(image, body);
+          return card;
+        }
+        function renderCards(host, items) {
+          host.replaceChildren();
+          if (!items.length) {
+            const col = document.createElement("div");
+            col.className = "col-12";
+            col.textContent = "Chưa có sản phẩm phù hợp.";
+            host.appendChild(col);
+            return;
+          }
+          items.slice(0, 4).forEach((p) => {
+            if (!p || !p.id || !p.name) return;
+            const col = document.createElement("div");
+            col.className = "col";
+            if (typeof window.renderProductCard === "function") {
+              try {
+                col.innerHTML = window.renderProductCard(p);
+              } catch (error) {
+                console.warn("[Trang chủ] Lỗi thẻ sản phẩm:", error);
+                col.appendChild(createFallbackCard(p));
+              }
+            } else col.appendChild(createFallbackCard(p));
+            host.appendChild(col);
+          });
+        }
+        async function showProducts() {
+          try {
+            products =
+              typeof window.Products?.load === "function"
+                ? await window.Products.load()
+                : window.SV_DATA?.products || [];
+          } catch (error) {
+            console.warn("[Trang chủ] Không tải được sản phẩm:", error);
+          }
+          if (!Array.isArray(products)) products = [];
+          // Dataset chưa chứa doanh số: chỉ hiển thị gợi ý, không khẳng định thứ hạng thực tế.
+          document.getElementById("home-products-caption").textContent =
+            "Sản phẩm gợi ý (dữ liệu chưa có số lượt bán để xếp hạng).";
+          renderCards(productsHost, products);
+          renderCards(
+            salesHost,
+            products.filter(
+              (p) =>
+                typeof p.salePrice === "number" &&
+                p.salePrice >= 0 &&
+                p.salePrice < Number(p.price),
+            ),
+          );
+        }
+        document
+          .getElementById("home-newsletter-form")
+          ?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const message =
+              "Đăng ký nhận tin đang là giao diện thử, chưa có hệ thống gửi email.";
+            document.getElementById("home-newsletter-status").textContent =
+              message;
+            if (typeof window.showToast === "function")
+              window.showToast(message, "info");
+          });
+        showCategories();
+        showProducts();
+      })();
+    </script>
+  </body>
+</html>
