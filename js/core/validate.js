@@ -110,6 +110,17 @@
         feedback.textContent = "";
         }
     }
+    window.SV = window.SV || {};
+    window.SV.validate = {
+        isRequired: isRequired,
+        minLength: minLength,
+        isEmail: isEmail,
+        isPhoneVN: isPhoneVN,
+        showFieldError: showFieldError,
+        clearFieldError: clearFieldError
+    };
+
+    
     window.isRequired = isRequired;
     window.minLength = minLength;
     window.isEmail = isEmail;

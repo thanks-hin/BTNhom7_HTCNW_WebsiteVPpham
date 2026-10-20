@@ -58,8 +58,16 @@
             }
         });
 
-        var nextNumber = String(maxNumber + 1).padStart(3, "0");
-        return prefix + nextNumber;
+        var nextNumber = maxNumber + 1;
+        var candidate = prefix + String(nextNumber).padStart(3, "0");
+        var existingIds = new Set(orders.map(function (order) { return order.id; }));
+
+
+        while (existingIds.has(candidate)) {
+            nextNumber += 1;
+            candidate = prefix + String(nextNumber).padStart(3, "0");
+        }
+        return candidate;
     }
 
     // 1. Tạo và lưu đơn hàng mới.
@@ -162,10 +170,14 @@
     }
 
     // Công khai API để các file khác sử dụng.
-    window.Orders = {
+    window.SV = window.SV || {};
+    window.SV.Orders = {
         create: create,
         listByUser: listByUser,
         getById: getById,
         updateStatus: updateStatus
     };
+
+    // Giữ alias cũ để tương thích với các trang/module hiện có.
+    window.Orders = window.SV.Orders;
 })();
