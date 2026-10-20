@@ -109,10 +109,11 @@ window.SV_DATA.products = [
 <p><code>{ "id": "SP001", "qty": 2, "color": "xanh" }</code></p>
 <p>Giỏ hàng chỉ lưu mã, số lượng, màu. Tên và giá luôn lấy lại từ <code>products.data.js</code> theo <code>id</code>, nên đổi giá ở đó thì giỏ tự cập nhật. Hai món cùng <code>id</code> và cùng <code>color</code> là một món (cộng dồn số lượng).</p>
 <h3>Mã giảm giá (<code>js/data/coupons.data.js</code>, là một mảng)</h3>
-<p><code>{ "code": "WELCOME10", "type": "percent", "value": 10, "minOrder": 0, "expires": "2026-12-31", "description": "Giảm 10% cho đơn đầu" }</code></p>
+<p><code>{ "code": "WELCOME10", "type": "percent", "value": 10, "minOrder": 0, "expires": "2026-12-31", "active":"true", "description": "Giảm 10% cho đơn đầu" }</code></p>
 <p><code>type</code> nhận một trong ba giá trị: <code>"percent"</code> (giảm theo %), <code>"fixed"</code> (giảm số tiền cố định, ví dụ <code>VPP50</code> có <code>value</code> là 50000), <code>"freeship"</code> (miễn phí vận chuyển, <code>value</code> là 0).</p>
+<p><code>active</code> nhận một trong 2 giá trị: <code>"true"</code> (coupon có thể được kích hoạt) và <code>"false"</code></p>
 <h3>Phí vận chuyển (<code>js/data/shipping.data.js</code>)</h3>
-<p><code>{ "freeShippingFrom": 300000, "provinces": [ { "name": "TP. Hồ Chí Minh", "fee": 20000 } ] }</code></p>
+<p><code>{ "freeShippingFrom": 300000, "provinces": [ { "id": "VN-HCM", "name": "TP. Hồ Chí Minh", "fee": 20000 } ] }</code></p>
 <h3>Người dùng</h3>
 <p>Danh sách tài khoản lưu ở <code>sv_users</code> (mảng): <code>{ "id": "U001", "name": "", "email": "", "passwordHash": "", "phone": "", "addresses": [], "createdAt": "" }</code></p>
 <p>Người đang đăng nhập lưu ở <code>sv_user</code>, chỉ gồm <code>{ "id", "name", "email" }</code> (không bao giờ lưu mật khẩu). Chưa đăng nhập thì khóa này không tồn tại.</p>
