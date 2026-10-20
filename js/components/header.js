@@ -1,42 +1,58 @@
 /* Header dùng chung — Tín. Chỉ thay nội dung bên trong #site-header. */
 (function () {
-  'use strict';
+  "use strict";
   const root = document.documentElement;
   const navLinks = [
-    ['index.html', 'Trang chủ'],
-    ['products.html', 'Sản phẩm'],
-    ['promotions.html', 'Khuyến mãi'],
-    ['about.html', 'Về chúng tôi'],
-    ['blog.html', 'Blog'],
-    ['contact.html', 'Liên hệ']
+    ["index.html", "Trang chủ"],
+    ["products.html", "Sản phẩm"],
+    ["promotions.html", "Khuyến mãi"],
+    ["about.html", "Về chúng tôi"],
+    ["blog.html", "Blog"],
+    ["contact.html", "Liên hệ"],
   ];
 
   function stored(key, fallback) {
-    if (window.Store && typeof Store.get === 'function') return Store.get(key, fallback);
-    try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); }
-    catch (_) { return fallback; }
-  }
-  function readTheme() {
-    const t = stored('sv_theme', null);
-    if (t === 'dark' || t === 'light') return t;
-    try { return localStorage.getItem('sv_theme') === 'dark' ? 'dark' : 'light'; }
-    catch (_) { return 'light'; }
-  }
-  function applyTheme(theme) {
-    const chosen = theme === 'dark' ? 'dark' : 'light';
-    root.dataset.theme = chosen;
-    root.dataset.bsTheme = chosen;
-    const button = document.getElementById('sv-theme-toggle');
-    if (button) {
-      button.textContent = chosen === 'dark' ? '☀' : '☾';
-      button.setAttribute('aria-label', chosen === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối');
-      button.setAttribute('title', chosen === 'dark' ? 'Chế độ sáng' : 'Chế độ tối');
-      button.setAttribute('aria-pressed', String(chosen === 'dark'));
+    if (window.Store && typeof Store.get === "function")
+      return Store.get(key, fallback);
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (_) {
+        return raw;
+      }
+    } catch (_) {
+      return fallback;
     }
   }
+
+  function readTheme() {
+    const t = stored("sv_theme", null);
+    if (t === "dark" || t === "light") return t;
+    try {
+      return localStorage.getItem("sv_theme") === "dark" ? "dark" : "light";
+    } catch (_) {
+      return "light";
+    }
+  }
+  function applyTheme(theme) {
+    const chosen = theme === "dark" ? "dark" : "light";
+    // set both attributes for tokens.css and for Bootstrap's data-bs-theme
+    document.documentElement.setAttribute("data-theme", chosen);
+    document.documentElement.setAttribute("data-bs-theme", chosen);
+
+    const button = document.getElementById("sv-theme-toggle");
+    if (button) {
+      button.textContent = chosen === "dark" ? "☀" : "☾";
+      button.setAttribute("aria-pressed", String(chosen === "dark"));
+      // other label/title updates...
+    }
+  }
+
   applyTheme(readTheme());
   function getCount() {
-    const cart = stored('sv_cart', []);
+    const cart = stored("sv_cart", []);
     if (!Array.isArray(cart)) return 0;
     return cart.reduce((sum, item) => {
       const n = Number(item && item.qty);
@@ -44,54 +60,77 @@
     }, 0);
   }
   function refreshCart() {
-    document.querySelectorAll('[data-sv-cart-count]').forEach(el => { el.textContent = String(getCount()); });
+    document.querySelectorAll("[data-sv-cart-count]").forEach((el) => {
+      el.textContent = String(getCount());
+    });
   }
   function refreshUser() {
-    const user = stored('sv_user', null);
-    const loggedIn = Boolean(user && typeof user === 'object' && user.id);
-    document.querySelectorAll('[data-sv-account-link]').forEach(el => {
-      el.setAttribute('href', loggedIn ? 'account.html' : 'login.html');
+    const user = stored("sv_user", null);
+    const loggedIn = Boolean(user && typeof user === "object" && user.id);
+    document.querySelectorAll("[data-sv-account-link]").forEach((el) => {
+      el.setAttribute("href", loggedIn ? "account.html" : "login.html");
     });
-    const label = document.getElementById('sv-account-label');
-    if (label) label.textContent = loggedIn ? (user.name || 'Tài khoản') : 'Tài khoản';
+    const label = document.getElementById("sv-account-label");
+    if (label)
+      label.textContent = loggedIn ? user.name || "Tài khoản" : "Tài khoản";
   }
 
   function initSearch() {
-    const input = document.getElementById('sv-search-input');
-    const results = document.getElementById('sv-search-suggestions');
+    const input = document.getElementById("sv-search-input");
+    const results = document.getElementById("sv-search-suggestions");
     if (!input || !results) return;
     let serial = 0;
     const search = async () => {
       const q = input.value.trim();
       const token = ++serial;
       results.replaceChildren();
-      if (q.length < 2 || typeof window.Products?.search !== 'function') return;
+      if (q.length < 2 || typeof window.Products?.search !== "function") return;
       try {
         const products = await window.Products.search(q);
         if (token !== serial || q !== input.value.trim()) return;
         if (!Array.isArray(products)) return;
-        products.filter(p => p && p.name && p.slug).slice(0, 5).forEach(p => {
-          const a = document.createElement('a');
-          a.className = 'list-group-item list-group-item-action';
-          a.href = 'product-detail.html?slug=' + encodeURIComponent(p.slug);
-          a.textContent = String(p.name);
-          results.appendChild(a);
-        });
-      } catch (error) { console.warn('[Header] Không thể tìm sản phẩm:', error); }
+        products
+          .filter((p) => p && p.name && p.slug)
+          .slice(0, 5)
+          .forEach((p) => {
+            const a = document.createElement("a");
+            a.className = "list-group-item list-group-item-action";
+            a.href = "product-detail.html?slug=" + encodeURIComponent(p.slug);
+            a.textContent = String(p.name);
+            results.appendChild(a);
+          });
+      } catch (error) {
+        console.warn("[Header] Không thể tìm sản phẩm:", error);
+      }
     };
-    input.addEventListener('input', typeof window.debounce === 'function' ? window.debounce(search, 280) : search);
-    input.addEventListener('keydown', e => { if (e.key === 'Escape') { results.replaceChildren(); input.blur(); } });
-    document.addEventListener('click', e => {
-      if (!e.target.closest('.sv-header__search')) results.replaceChildren();
+    input.addEventListener(
+      "input",
+      typeof window.debounce === "function"
+        ? window.debounce(search, 280)
+        : search,
+    );
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        results.replaceChildren();
+        input.blur();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".sv-header__search")) results.replaceChildren();
     });
   }
 
   function init() {
-    const host = document.getElementById('site-header');
+    const host = document.getElementById("site-header");
     if (!host) return;
-    const page = location.pathname.split('/').pop() || 'index.html';
-    const menu = navLinks.map(([href, text]) => `<li class="nav-item"><a class="nav-link${href === page ? ' active' : ''}" href="${href}"${href === page ? ' aria-current="page"' : ''}>${text}</a></li>`).join('');
-    host.classList.add('sv-header');
+    const page = location.pathname.split("/").pop() || "index.html";
+    const menu = navLinks
+      .map(
+        ([href, text]) =>
+          `<li class="nav-item"><a class="nav-link${href === page ? " active" : ""}" href="${href}"${href === page ? ' aria-current="page"' : ""}>${text}</a></li>`,
+      )
+      .join("");
+    host.classList.add("sv-header");
     host.innerHTML = `
       <div class="sv-header__main py-3">
         <div class="container d-flex flex-wrap align-items-center gap-3">
@@ -113,24 +152,31 @@
       <nav class="sv-header__nav navbar navbar-expand-lg" aria-label="Menu chính">
         <div class="container"><div class="collapse navbar-collapse" id="sv-nav-content"><ul class="navbar-nav w-100 sv-header__links">${menu}</ul></div></div>
       </nav>`;
-    document.getElementById('sv-theme-toggle')?.addEventListener('click', () => {
-      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      applyTheme(theme);
-      if (window.Store) window.Store.set('sv_theme', theme);
-      else { try { localStorage.setItem('sv_theme', JSON.stringify(theme)); } catch (_) {} }
-    });
+    document
+      .getElementById("sv-theme-toggle")
+      ?.addEventListener("click", () => {
+        const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(theme);
+        if (window.Store) window.Store.set("sv_theme", theme);
+        else {
+          try {
+            localStorage.setItem("sv_theme", JSON.stringify(theme));
+          } catch (_) {}
+        }
+      });
     applyTheme(readTheme());
     refreshCart();
     refreshUser();
     initSearch();
   }
-  document.addEventListener('cart:changed', refreshCart);
-  document.addEventListener('auth:changed', refreshUser);
-  window.addEventListener('storage', event => {
-    if (event.key === 'sv_cart') refreshCart();
-    if (event.key === 'sv_user') refreshUser();
-    if (event.key === 'sv_theme') applyTheme(readTheme());
+  document.addEventListener("cart:changed", refreshCart);
+  document.addEventListener("auth:changed", refreshUser);
+  window.addEventListener("storage", (event) => {
+    if (event.key === "sv_cart") refreshCart();
+    if (event.key === "sv_user") refreshUser();
+    if (event.key === "sv_theme") applyTheme(readTheme());
   });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

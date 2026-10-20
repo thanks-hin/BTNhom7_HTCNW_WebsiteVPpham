@@ -607,12 +607,22 @@
             col.className = "col";
             if (typeof window.renderProductCard === "function") {
               try {
-                col.innerHTML = window.renderProductCard(p);
+                const html = window.renderProductCard(p);
+                // minimal hardening: parse into a template and strip <script>
+                const tpl = document.createElement("template");
+                tpl.innerHTML = String(html);
+                // remove any script tags
+                tpl.content
+                  .querySelectorAll("script")
+                  .forEach((s) => s.remove());
+                col.appendChild(tpl.content);
               } catch (error) {
-                console.warn("[Trang chủ] Lỗi thẻ sản phẩm:", error);
+                console.warn("[Trang chủ] renderProductCard lỗi:", error);
                 col.appendChild(createFallbackCard(p));
               }
-            } else col.appendChild(createFallbackCard(p));
+            } else {
+              col.appendChild(createFallbackCard(p));
+            }
             host.appendChild(col);
           });
         }
