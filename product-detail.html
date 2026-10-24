@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f56a5">
+
+  <!-- SEO: tự động cập nhật thêm theo sản phẩm đang mở bằng product-detail.js -->
+  <title>Chi tiết sản phẩm | NÉT Stationery – Văn phòng phẩm SV</title>
+  <meta name="description" content="Xem hình ảnh, thông số kỹ thuật, màu sắc, tồn kho và đánh giá chi tiết sản phẩm văn phòng phẩm chính hãng tại NÉT Stationery.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="product-detail.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="product">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="NÉT Stationery – Văn phòng phẩm SV">
+  <meta property="og:title" content="Chi tiết sản phẩm | NÉT Stationery">
+  <meta property="og:description" content="Khám phá sổ tay, bút viết và dụng cụ học tập chất lượng tại NÉT Stationery.">
+  <meta property="og:url" content="product-detail.html">
+  <meta property="og:image" content="assets/images/banners/og-default.jpg">
+  <meta property="og:image:alt" content="Sản phẩm văn phòng phẩm NÉT Stationery">
+
+  <!-- Font chữ của nhóm -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS: giữ đúng thứ tự theo mục 8 Hướng dẫn kỹ thuật -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/tokens.css" rel="stylesheet">
+  <link href="css/bootstrap-override.css" rel="stylesheet">
+  <link href="css/base.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/pages/product-detail.css" rel="stylesheet">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+</head>
+<body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body" href="#main-content">Bỏ qua điều hướng, đến nội dung chính</a>
+
+  <!-- header.js tự chèn nội dung đầu trang vào đây -->
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container py-4 py-lg-5 sv-pdp">
+    <!-- Đường dẫn Breadcrumb -->
+    <nav aria-label="Đường dẫn trang" class="sv-pdp__breadcrumb mb-4">
+      <ol class="breadcrumb" id="pdp-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="products.html">Sản phẩm</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Đang tải...</li>
+      </ol>
+    </nav>
+
+    <!-- Trạng thái không tìm thấy sản phẩm (ẩn mặc định) -->
+    <section id="pdp-not-found" class="sv-pdp-panel text-center py-5 mb-4 d-none" aria-live="polite">
+      <p class="text-uppercase small fw-semibold text-secondary mb-2">Lỗi tra cứu sản phẩm</p>
+      <h1 class="h2 mb-3">Không tìm thấy sản phẩm</h1>
+      <p class="text-secondary mx-auto mb-4" style="max-width: 34rem;" id="pdp-not-found-msg">
+        Sản phẩm bạn đang tìm kiếm không tồn tại hoặc đường dẫn không hợp lệ.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="products.html" class="btn btn-primary">Xem tất cả sản phẩm →</a>
+        <a href="index.html" class="btn btn-outline-secondary">Về trang chủ</a>
+      </div>
+    </section>
+
+    <!-- Nội dung chính Chi tiết sản phẩm (theo wireframe design/03 chi tiet san pham.png) -->
+    <div id="pdp-content">
+      <!-- Hàng 1: Thư viện ảnh bên trái (6 cột) + Thông tin sản phẩm bên phải (6 cột) -->
+      <section aria-labelledby="pdp-title" class="mb-4">
+        <div class="row g-4 align-items-start">
+          <!-- Cột trái: Thư viện sản phẩm -->
+          <div class="col-12 col-lg-6">
+            <div class="sv-pdp-panel">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h2 class="h5 mb-0">Thư viện sản phẩm</h2>
+                <span class="small text-secondary" id="pdp-gallery-caption">Ảnh chính • đang chọn</span>
+              </div>
+
+              <div
+                id="pdp-main-stage"
+                class="sv-pdp-gallery__stage"
+                role="button"
+                tabindex="0"
+                aria-label="Phóng to ảnh sản phẩm"
+              >
+                <span id="pdp-discount-badge" class="badge text-bg-warning sv-pdp-gallery__badge d-none"></span>
+                <div id="pdp-main-media" class="w-100 h-100 d-flex align-items-center justify-content-center">
+                  <div class="sv-pdp-gallery__placeholder">
+                    <span class="sv-pdp-gallery__placeholder-icon" aria-hidden="true">✎</span>
+                    <span class="sv-pdp-gallery__placeholder-title">Đang tải ảnh sản phẩm...</span>
+                  </div>
+                </div>
+                <span class="sv-pdp-gallery__zoom-btn" aria-hidden="true">🔍 Phóng to</span>
+              </div>
+
+              <div
+                id="pdp-thumbnails"
+                class="sv-pdp-gallery__thumbs"
+                role="listbox"
+                aria-label="Chọn góc xem sản phẩm"
+              ></div>
+
+              <p class="small text-secondary mb-0 mt-3">
+                Carousel / thumbnails • Bấm vào ảnh chính để phóng to xem chi tiết.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cột phải: Thông tin đặt hàng -->
+          <div class="col-12 col-lg-6">
+            <div class="sv-pdp-panel">
+              <h1 id="pdp-title" class="sv-pdp-info__title">Đang tải sản phẩm...</h1>
+
+              <div class="sv-pdp-info__meta">
+                <span id="pdp-brand">NÉT Originals</span>
+                <span aria-hidden="true">•</span>
+                <span>SKU: <strong id="pdp-sku">---</strong></span>
+                <span aria-hidden="true">•</span>
+                <a id="pdp-category-link" href="products.html" class="text-decoration-none">Danh mục</a>
+              </div>
+
+              <div class="sv-pdp-info__rating-row">
+                <span id="pdp-stars" class="sv-pdp-info__stars" aria-hidden="true">★★★★★</span>
+                <strong id="pdp-rating-num">0.0</strong>
+                <span aria-hidden="true">•</span>
+                <a href="#pdp-tabs-section" id="pdp-reviews-jump" class="text-secondary text-decoration-none">
+                  <span id="pdp-reviews-count">0</span> đánh giá
+                </a>
+                <span aria-hidden="true">•</span>
+                <span class="text-secondary" id="pdp-sold-note">Chính hãng 100%</span>
+              </div>
+
+              <div class="sv-pdp-info__price-box">
+                <div id="pdp-price-current" class="sv-pdp-info__price-current">0đ</div>
+                <div id="pdp-price-sub" class="sv-pdp-info__price-sub d-none">
+                  <span>Giá gốc: <del id="pdp-price-old">0đ</del></span>
+                  <span aria-hidden="true">•</span>
+                  <span id="pdp-price-save" class="fw-semibold sv-text-accent">Tiết kiệm 0%</span>
+                </div>
+              </div>
+
+              <p id="pdp-short-desc" class="sv-pdp-info__desc"></p>
+
+              <!-- Chọn màu sắc -->
+              <div class="mb-3" id="pdp-color-group">
+                <label class="sv-pdp-info__field-label" id="pdp-color-label">
+                  Màu sắc: <span id="pdp-selected-color" class="text-secondary fw-normal">Mặc định</span>
+                </label>
+                <div id="pdp-color-options" class="sv-pdp-colors" role="radiogroup" aria-labelledby="pdp-color-label"></div>
+              </div>
+
+              <!-- Thông số nhanh & Tồn kho -->
+              <div class="mb-3">
+                <p id="pdp-quick-spec" class="small fw-semibold mb-2"></p>
+                <div id="pdp-stock-badge" class="sv-pdp-stock-pill">
+                  ✓ Còn hàng
+                </div>
+              </div>
+
+              <!-- Số lượng + Yêu thích -->
+              <div class="sv-pdp-actions__row">
+                <div class="sv-qty" role="group" aria-label="Chọn số lượng mua">
+                  <button
+                    id="pdp-qty-minus"
+                    class="btn btn-outline-secondary sv-qty__minus"
+                    type="button"
+                    aria-label="Giảm số lượng"
+                  >−</button>
+                  <input
+                    id="pdp-qty-input"
+                    class="form-control sv-qty__value"
+                    type="number"
+                    value="1"
+                    min="1"
+                    max="99"
+                    aria-label="Số lượng sản phẩm"
+                  >
+                  <button
+                    id="pdp-qty-plus"
+                    class="btn btn-outline-secondary sv-qty__plus"
+                    type="button"
+                    aria-label="Tăng số lượng"
+                  >+</button>
+                </div>
+
+                <button
+                  id="pdp-wishlist-btn"
+                  type="button"
+                  class="btn btn-outline-secondary sv-pdp-fav-btn"
+                  aria-pressed="false"
+                >
+                  <span id="pdp-wishlist-icon" aria-hidden="true">♡</span>
+                  <span id="pdp-wishlist-text">Lưu</span>
+                </button>
+              </div>
+
+              <!-- Nút Thêm vào giỏ hàng & Mua ngay -->
+              <div class="d-grid gap-2">
+                <button id="pdp-add-cart-btn" type="button" class="btn btn-primary btn-lg">
+                  Thêm vào giỏ hàng
+                </button>
+                <button id="pdp-buy-now-btn" type="button" class="btn sv-btn-accent btn-lg">
+                  Mua ngay
+                </button>
+              </div>
+
+              <!-- Cam kết mua sắm -->
+              <section class="sv-pdp-commit" aria-labelledby="pdp-commit-heading">
+                <h2 id="pdp-commit-heading" class="sv-pdp-commit__title">Cam kết mua sắm</h2>
+                <ul class="sv-pdp-commit__list" id="pdp-commit-list">
+                  <li>✓ Sản phẩm văn phòng phẩm chính hãng, kiểm tra kỹ trước khi đóng gói</li>
+                  <li>✓ Giao hàng 2–4 ngày toàn quốc • Đổi trả trong 7 ngày nếu lỗi nhà sản xuất</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hàng 2: Thông tin chi tiết (3 Tabs: Mô tả, Thông số, Đánh giá) -->
+      <section id="pdp-tabs-section" class="sv-pdp-panel mb-4" aria-labelledby="pdp-detail-heading">
+        <div class="sv-pdp-tabs__header">
+          <h2 id="pdp-detail-heading" class="h4 mb-0">Thông tin chi tiết</h2>
+          <ul class="nav nav-pills gap-2" id="pdpDetailTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="tab-desc-btn"
+                data-bs-toggle="tab"
+                data-bs-target="#pane-desc"
+                type="button"
+                role="tab"
+                aria-controls="pane-desc"
+                aria-selected="true"
+              >Mô tả</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="tab-specs-btn"
+                data-bs-toggle="tab"
+                data-bs-target="#pane-specs"
+                type="button"
+                role="tab"
+                aria-controls="pane-specs"
+                aria-selected="false"
+              >Thông số</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="tab-reviews-btn"
+                data-bs-toggle="tab"
+                data-bs-target="#pane-reviews"
+                type="button"
+                role="tab"
+                aria-controls="pane-reviews"
+                aria-selected="false"
+              >Đánh giá (<span id="pdp-tab-reviews-count">0</span>)</button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tab-content" id="pdpDetailTabContent">
+          <!-- Tab 1: Mô tả -->
+          <div class="tab-pane fade show active" id="pane-desc" role="tabpanel" aria-labelledby="tab-desc-btn" tabindex="0">
+            <article id="pdp-desc-pane"></article>
+          </div>
+
+          <!-- Tab 2: Thông số -->
+          <div class="tab-pane fade" id="pane-specs" role="tabpanel" aria-labelledby="tab-specs-btn" tabindex="0">
+            <h3 class="h5 mb-3">Bảng thông số kỹ thuật</h3>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle sv-pdp-specs-table mb-0">
+                <tbody id="pdp-specs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Đánh giá -->
+          <div class="tab-pane fade" id="pane-reviews" role="tabpanel" aria-labelledby="tab-reviews-btn" tabindex="0">
+            <div id="pdp-reviews-pane"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hàng 3: Có thể bạn cũng thích (Sản phẩm liên quan cùng danh mục) -->
+      <section class="sv-pdp-panel mb-4" aria-labelledby="pdp-related-heading">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+          <div>
+            <h2 id="pdp-related-heading" class="h4 mb-1">Có thể bạn cũng thích</h2>
+            <p class="small text-secondary mb-0">Các sản phẩm cùng danh mục gợi ý cho góc học tập của bạn.</p>
+          </div>
+          <a id="pdp-related-more" href="products.html" class="btn btn-outline-primary btn-sm">Xem thêm cùng danh mục →</a>
+        </div>
+        <div id="pdp-related-grid" class="row row-cols-2 row-cols-xl-4 g-3 g-lg-4" aria-live="polite"></div>
+      </section>
+
+      <!-- Hàng 4: Sản phẩm đã xem gần đây (lưu trong localStorage khóa sv_recent) -->
+      <section id="pdp-recent-section" class="sv-pdp-panel d-none" aria-labelledby="pdp-recent-heading">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+          <div>
+            <h2 id="pdp-recent-heading" class="h4 mb-1">Sản phẩm đã xem gần đây</h2>
+            <p class="small text-secondary mb-0">Lịch sử các sản phẩm bạn vừa ghé xem trên trình duyệt này.</p>
+          </div>
+          <button id="pdp-clear-recent" type="button" class="btn btn-outline-secondary btn-sm">Xóa lịch sử xem</button>
+        </div>
+        <div id="pdp-recent-grid" class="row row-cols-2 row-cols-xl-4 g-3 g-lg-4" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- footer.js tự chèn nội dung chân trang vào đây (có khung dự phòng nếu footer.js chưa nạp) -->
+  <footer id="site-footer" class="border-top py-4 bg-body-tertiary">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
+      <span>© 2026 NÉT Stationery · Dự án học tập môn Hệ thống và Công nghệ Web.</span>
+      <div class="d-flex gap-3">
+        <a href="index.html" class="text-secondary text-decoration-none">Trang chủ</a>
+        <a href="products.html" class="text-secondary text-decoration-none">Sản phẩm</a>
+        <a href="cart.html" class="text-secondary text-decoration-none">Giỏ hàng</a>
+        <a href="policy.html" class="text-secondary text-decoration-none">Chính sách</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hộp thoại (Modal Bootstrap) phóng to ảnh sản phẩm -->
+  <div class="modal fade" id="pdpZoomModal" tabindex="-1" aria-labelledby="pdpZoomModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="pdpZoomModalTitle">Xem chi tiết hình ảnh</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body text-center p-4" id="pdpZoomModalBody"></div>
+        <div class="modal-footer justify-content-between">
+          <span class="small text-secondary" id="pdpZoomModalCaption"></span>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 0. Bootstrap bundle -->
+  <script src="js/core/bootstrap.bundle.min.js"></script>
+
+  <!-- 1. Tiện ích nền -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/toast.js"></script>
+
+  <!-- 2. Dữ liệu sản phẩm & danh mục (nạp trước module theo mục 7 Hướng dẫn kỹ thuật) -->
+  <script src="js/data/categories.data.js"></script>
+  <script src="js/data/products.data.js"></script>
+
+  <!-- 3. Module nghiệp vụ của Vỹ -->
+  <script src="js/modules/products.js"></script>
+
+  <!-- 4. Bản giả bù các module chưa có của thành viên khác (Cart, Wishlist, Auth...) -->
+  <script src="js/core/stubs.js"></script>
+
+  <!-- 5. Thành phần giao diện dùng chung -->
+  <script src="js/components/header.js"></script>
+
+  <!-- 6. Script xử lý riêng của trang Chi tiết sản phẩm -->
+  <script src="js/pages/product-detail.js"></script>
+</body>
+</html>
