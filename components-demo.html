@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiểm tra thành phần | Văn phòng phẩm SV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/tokens.css" rel="stylesheet" />
+    <link href="css/bootstrap-override.css" rel="stylesheet" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/components.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <main id="main-content" class="container py-5">
+      <h1 class="mb-2">Bảng thử giao diện</h1>
+      <p class="text-secondary mb-5">
+        Các ví dụ sử dụng Bootstrap 5.3 và class riêng tiền tố <code>sv-</code>.
+        Thử tại 375px, 768px, 1200px và chuyển chế độ sáng/tối.
+      </p>
+
+      <section class="mb-5" aria-labelledby="demo-buttons">
+        <h2 id="demo-buttons" class="h4">1. Nút Bootstrap</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary" type="button">Primary</button>
+          <button class="btn btn-outline-primary" type="button">Outline</button>
+          <button class="btn btn-warning" type="button">Warning</button>
+          <button class="btn btn-secondary" type="button" id="demo-toast">
+            Thử Toast
+          </button>
+        </div>
+        <p class="small text-secondary mt-2">
+          Class: <code>.btn .btn-primary</code>,
+          <code>.btn-outline-primary</code>.
+        </p>
+      </section>
+
+      <section class="mb-5" aria-labelledby="demo-cards">
+        <h2 id="demo-cards" class="h4">2. Card và lưới Bootstrap</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Thẻ thứ nhất</h3>
+                <p class="card-text">Tự chuyển cột theo Bootstrap.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Thẻ thứ hai</h3>
+                <p class="card-text">Bố cục giữ nguyên khi thu màn hình.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Thẻ thứ ba</h3>
+                <p class="card-text">Không tự viết lại hệ thống lưới.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5" aria-labelledby="demo-custom">
+        <h2 id="demo-custom" class="h4">
+          3. Thành phần riêng <code>sv-</code>
+        </h2>
+        <div class="mb-3">
+          <span class="sv-price"
+            ><span class="sv-price__sale">18.000đ</span
+            ><span class="sv-price__old">25.000đ</span></span
+          >
+          <code>.sv-price</code>
+        </div>
+        <div class="mb-3">
+          <span class="sv-rating"
+            ><span class="sv-rating__stars" aria-label="4 trên 5 sao"
+              >★★★★☆</span
+            ><span class="sv-rating__count">(32 đánh giá)</span></span
+          >
+          <code>.sv-rating</code>
+        </div>
+        <div class="mb-3">
+          <div class="sv-qty" role="group" aria-label="Chọn số lượng">
+            <button
+              id="demo-minus"
+              class="btn btn-outline-secondary sv-qty__minus"
+              type="button"
+              aria-label="Giảm số lượng"
+            >
+              −
+            </button>
+            <input
+              id="demo-count"
+              class="form-control sv-qty__value"
+              type="number"
+              value="1"
+              min="1"
+              max="99"
+              aria-label="Số lượng"
+            />
+            <button
+              id="demo-plus"
+              class="btn btn-outline-secondary sv-qty__plus"
+              type="button"
+              aria-label="Tăng số lượng"
+            >
+              +
+            </button>
+          </div>
+          <small class="text-secondary d-block mt-1"
+            >Mẫu giao diện +/−: xử lý số lượng thực ở từng trang nghiệp
+            vụ.</small
+          >
+        </div>
+      </section>
+
+      <section class="mb-5" aria-labelledby="demo-forms">
+        <h2 id="demo-forms" class="h4">4. Form Bootstrap</h2>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="demo-email" class="form-label">Email</label
+            ><input
+              id="demo-email"
+              type="email"
+              class="form-control"
+              placeholder="email@example.com"
+            />
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="demo-select" class="form-label">Danh mục</label
+            ><select id="demo-select" class="form-select">
+              <option>Bút viết</option>
+              <option>Sổ tay</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5" aria-labelledby="demo-interaction">
+        <h2 id="demo-interaction" class="h4">
+          5. Modal và Accordion Bootstrap
+        </h2>
+        <button
+          class="btn btn-outline-primary mb-3"
+          type="button"
+          data-bs-toggle="modal"
+          data-bs-target="#demoModal"
+        >
+          Mở Modal
+        </button>
+        <div class="accordion" id="demoAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#demoAccBody"
+                aria-expanded="true"
+              >
+                Xem nội dung mở rộng
+              </button>
+            </h3>
+            <div
+              id="demoAccBody"
+              class="accordion-collapse collapse show"
+              data-bs-parent="#demoAccordion"
+            >
+              <div class="accordion-body">
+                Nội dung Accordion hoạt động nhờ bootstrap.bundle.min.js.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="site-footer"></footer>
+    <div
+      class="modal fade"
+      id="demoModal"
+      tabindex="-1"
+      aria-labelledby="demoModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="h5 modal-title" id="demoModalTitle">Hộp thoại mẫu</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+          <div class="modal-body">Bootstrap Modal đang hoạt động.</div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-bs-dismiss="modal">
+              Đồng ý
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/core/bootstrap.bundle.min.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/toast.js"></script>
+    <script src="js/components/header.js"></script>
+    <script>
+      const demoToast = document.getElementById("demo-toast");
+      if (demoToast)
+        demoToast.addEventListener("click", () =>
+          showToast("Đây là thông báo thử thành công", "success"),
+        );
+      const counter = document.getElementById("demo-count");
+      const demoMinus = document.getElementById("demo-minus");
+      if (demoMinus) {
+        demoMinus.addEventListener("click", () => {
+          counter.value = Math.max(1, Number(counter.value || 1) - 1);
+        });
+      }
+
+      const demoPlus = document.getElementById("demo-plus");
+      if (demoPlus) {
+        demoPlus.addEventListener("click", () => {
+          counter.value = Math.min(99, Number(counter.value || 1) + 1);
+        });
+      }
+    </script>
+  </body>
+</html>
