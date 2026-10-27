@@ -1,0 +1,135 @@
+/* ==========================================================================
+   blog.css  |  Giao diện riêng của trang Blog (blog.html)
+   Người phụ trách: Ngà. Chỉ dùng biến trong tokens.css và class của Bootstrap;
+   class tự viết có tiền tố sv-blog.
+   ========================================================================== */
+
+.sv-blog__lead {
+  max-width: 56ch;
+}
+
+/* Khi cuộn tới phần danh sách (đổi trang), chừa chỗ cho thanh đầu trang */
+.sv-blog__anchor {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+/* ---- Ảnh bìa: khung tỉ lệ cố định, ảnh lỗi thì còn khung nền ---- */
+.sv-blog__cover {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.sv-blog__cover img {
+  object-fit: cover;
+}
+
+.sv-blog__cover--featured {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.sv-blog__cover--featured img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Dòng thông tin: chủ đề, ngày, thời gian đọc ---- */
+.sv-blog__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sv-blog__badge-featured,
+.sv-blog__topic {
+  background: var(--color-primary-soft);
+  border: var(--border-width) solid var(--color-primary-soft-border);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---- Thanh lọc chủ đề và ô tìm kiếm ---- */
+.sv-blog__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sv-blog__topics {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sv-blog__topics .nav-link {
+  border: var(--border-width) solid var(--color-border);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.sv-blog__search {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* ---- Thẻ bài viết: tiêu đề, ảnh, thông tin, tóm tắt, nút đọc ---- */
+.sv-blog__card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sv-blog__card-title {
+  margin: 0;
+}
+
+.sv-blog__card .sv-blog__cover {
+  border-radius: var(--radius-md);
+}
+
+.sv-blog__summary {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.sv-blog__more {
+  margin-top: auto;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---- Nội dung bài trong hộp thoại ---- */
+.sv-blog__content p {
+  max-width: 65ch;
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+
+.sv-blog__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Điện thoại: ô tìm kiếm chiếm cả hàng, ảnh nổi bật bo góc trên */
+@media (max-width: 575.98px) {
+  .sv-blog__search {
+    max-width: none;
+  }
+}
+
+@media (min-width: 992px) {
+
+  /* Ảnh nổi bật nằm bên trái: cao bằng cột chữ, bo góc trái thay vì góc trên */
+  .sv-blog__cover--featured {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 280px;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  }
+}
