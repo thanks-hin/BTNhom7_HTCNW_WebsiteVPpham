@@ -1,0 +1,252 @@
+
+/* =========================================
+   PRODUCT CARD - WEBSITE VAN PHONG PHAM
+   Nguoi phu trach: Duy
+   ========================================= */
+
+.sv-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sv-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+/* Khu vuc anh san pham */
+.sv-product-card__media {
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.sv-product-card__image-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 16px;
+}
+
+.sv-product-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.sv-product-card:hover .sv-product-card__image {
+  transform: scale(1.05);
+}
+
+.sv-product-card__image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Nhan giam gia */
+.sv-product-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  color: #fff;
+  background: #dc3545;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Nut yeu thich */
+.sv-product-card__wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #475569;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  font-size: 23px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.sv-product-card__wishlist:hover,
+.sv-product-card__wishlist.is-active {
+  color: #e11d48;
+}
+
+.sv-product-card__wishlist.is-active {
+  background: #fff1f2;
+}
+
+/* Noi dung the san pham */
+.sv-product-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sv-product-card__brand {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sv-product-card__name {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 44px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.sv-product-card__name a {
+  color: #1e293b;
+  text-decoration: none;
+}
+
+.sv-product-card__name a:hover {
+  color: #2563eb;
+}
+
+/* Danh gia sao */
+.sv-product-card__rating-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sv-product-card__stars {
+  color: #f59e0b;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.sv-product-card__rating {
+  margin-left: 3px;
+  color: #475569;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.sv-product-card__reviews {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Gia ban */
+.sv-product-card__prices {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sv-product-card__price {
+  color: #dc2626;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sv-product-card__old-price {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* Nut them vao gio hang */
+.sv-product-card__add-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  color: #fff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sv-product-card__add-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.sv-product-card__add-btn:disabled {
+  color: #64748b;
+  background: #e2e8f0;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+}
+
+/* Ho tro thiet bi di dong */
+@media (max-width: 576px) {
+  .sv-product-card {
+    border-radius: 10px;
+  }
+
+  .sv-product-card__body {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .sv-product-card__name {
+    font-size: 14px;
+  }
+
+  .sv-product-card__price {
+    font-size: 15px;
+  }
+
+  .sv-product-card__add-btn {
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+
+/* Ton trong cai dat giam chuyen dong */
+@media (prefers-reduced-motion: reduce) {
+  .sv-product-card,
+  .sv-product-card__image,
+  .sv-product-card__wishlist,
+  .sv-product-card__add-btn {
+    transition: none;
+  }
+
+  .sv-product-card:hover,
+  .sv-product-card:hover .sv-product-card__image {
+    transform: none;
+  }
+}
