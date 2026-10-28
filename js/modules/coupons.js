@@ -54,7 +54,13 @@
     }
     if (!coupon) return invalid("Mã giảm giá không hợp lệ");
 
-    if (isExpired(coupon.expires)) return invalid("Mã " + coupon.code + " đã hết hạn");
+    if (coupon.active === false) {
+      return invalid("Mã " + coupon.code + " hiện không còn hoạt động");
+    }
+
+    if (isExpired(coupon.expires)) {
+      return invalid("Mã " + coupon.code + " đã hết hạn");
+    }
 
     var sub = Number(subtotal) || 0;
     var minOrder = Number(coupon.minOrder) || 0;
