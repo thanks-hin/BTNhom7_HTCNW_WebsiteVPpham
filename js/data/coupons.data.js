@@ -1,15 +1,17 @@
 /* ==========================================================================
-   coupons.data.js  |  Dữ liệu mã giảm giá (chỉ chứa dữ liệu, KHÔNG viết logic)
-   Người phụ trách: Ngà. Logic kiểm tra mã nằm ở js/modules/coupons.js.
+   coupons.data.js | Dữ liệu mã giảm giá (chỉ dữ liệu, không chứa logic).
 
-   type nhận một trong ba giá trị:
-     "percent"  : giảm theo %            (value = số %)
-     "fixed"    : giảm số tiền cố định   (value = số tiền, đồng)
-     "freeship" : miễn phí vận chuyển    (value = 0)
-   minOrder: giá trị đơn tối thiểu (đồng) để được dùng mã; 0 là không yêu cầu.
-   expires : ngày hết hạn dạng "YYYY-MM-DD" (mã dùng được đến hết ngày này).
+   Đơn vị tiền: VND, số nguyên tính theo đồng (ví dụ 100000 = 100.000 VND).
+   type:
+     "percent"  : giảm theo phần trăm; value là số phần trăm.
+     "fixed"    : giảm số tiền cố định; value là số đồng VND.
+     "freeship" : miễn phí vận chuyển; value = 0.
+   minOrder: tổng tiền hàng tối thiểu, tính bằng VND nguyên; 0 = không yêu cầu.
+   expires: ngày hết hạn theo định dạng YYYY-MM-DD.
+   active: true = được phép sử dụng; false = đã tắt/ngừng áp dụng.
    ========================================================================== */
 window.SV_DATA = window.SV_DATA || {};
+
 window.SV_DATA.coupons = [
   {
     code: "WELCOME10",
@@ -17,6 +19,7 @@ window.SV_DATA.coupons = [
     value: 10,
     minOrder: 0,
     expires: "2026-12-31",
+    active: true,
     description: "Giảm 10% cho đơn đầu"
   },
   {
@@ -25,7 +28,8 @@ window.SV_DATA.coupons = [
     value: 0,
     minOrder: 100000,
     expires: "2026-12-31",
-    description: "Miễn phí vận chuyển cho đơn từ 100.000đ"
+    active: true,
+    description: "Miễn phí vận chuyển khi áp dụng mã cho đơn từ 100.000 VND"
   },
   {
     code: "VPP50",
@@ -33,15 +37,17 @@ window.SV_DATA.coupons = [
     value: 50000,
     minOrder: 300000,
     expires: "2026-12-31",
-    description: "Giảm 50.000đ cho đơn từ 300.000đ"
+    active: true,
+    description: "Giảm 50.000 VND cho đơn từ 300.000 VND"
   },
   {
-    // Mã ĐÃ HẾT HẠN, dùng để test trường hợp "hết hạn". Không đưa lên trang Khuyến mãi.
+    // Coupon hết hạn và tắt để kiểm thử trường hợp mã không còn hiệu lực.
     code: "TET2026",
     type: "percent",
     value: 15,
     minOrder: 0,
     expires: "2026-02-28",
-    description: "Ưu đãi Tết 2026 (đã hết hạn)"
+    active: false,
+    description: "Ưu đãi Tết 2026 (đã hết hạn và ngừng áp dụng)"
   }
 ];
