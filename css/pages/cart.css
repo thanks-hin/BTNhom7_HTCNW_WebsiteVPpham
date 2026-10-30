@@ -1,0 +1,101 @@
+/* ==========================================================================
+   cart.css  |  Giao diện riêng của trang Giỏ hàng (cart.html)
+   Người phụ trách: Ngà. Chỉ dùng biến trong tokens.css và class của Bootstrap;
+   class tự viết có tiền tố sv-cart.
+   ========================================================================== */
+
+.sv-cart__measure { max-width: 46ch; }
+
+/* ---- Thanh 3 bước: Giỏ hàng, Thanh toán, Hoàn tất ---- */
+.sv-cart-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.sv-cart-steps__item {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+.sv-cart-steps__item.is-current {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-soft-border);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---- Một món trong giỏ ---- */
+.sv-cart__item .card-body {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: var(--space-4);
+}
+.sv-cart__thumb {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-alt);
+  overflow: hidden;
+}
+.sv-cart__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sv-cart__name {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+  margin: 0;
+}
+.sv-cart__name a { color: var(--color-text); text-decoration: none; }
+.sv-cart__name a:hover { color: var(--color-link-hover); text-decoration: underline; }
+.sv-cart__meta { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.sv-cart__price-old {
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+  font-size: var(--text-sm);
+}
+.sv-cart__price-now { font-weight: var(--font-weight-semibold); }
+.sv-cart__price-now.is-sale { color: var(--color-accent-text); }
+
+.sv-cart__qty { width: 132px; }
+.sv-cart__qty .form-control { text-align: center; }
+.sv-cart__line-total { font-weight: var(--font-weight-bold); }
+
+/* ---- Cột tóm tắt đơn ---- */
+.sv-cart__summary { top: calc(var(--header-height) + var(--space-4)); }
+.sv-cart__totals { margin: 0; }
+.sv-cart__totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+}
+.sv-cart__totals dt { font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
+.sv-cart__totals dd { margin: 0; text-align: right; font-weight: var(--font-weight-medium); }
+.sv-cart__totals-final {
+  margin-top: var(--space-2);
+  border-top: var(--border-width) solid var(--color-border);
+  padding-top: var(--space-3) !important;
+}
+.sv-cart__totals-final dt { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.sv-cart__totals-final dd { font-size: var(--text-xl); font-weight: var(--font-weight-bold); }
+
+/* Điện thoại: thanh bước gọn lại */
+@media (max-width: 575.98px) {
+  .sv-cart-steps__item { padding: var(--space-2); font-size: var(--text-xs); }
+  .sv-cart__item .card-body { grid-template-columns: 72px 1fr; gap: var(--space-3); }
+  .sv-cart__thumb { width: 72px; height: 72px; }
+}
