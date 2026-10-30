@@ -91,7 +91,7 @@
    5 TÌNH HUỐNG TEST (dán vào Console)
    1) Mã đúng:        await Coupons.apply("WELCOME10", 200000)  // valid, discount 20000
    2) Mã sai:         await Coupons.apply("ABC", 200000)        // valid:false
-   3) Hết hạn:        await Coupons.apply("TET2026", 200000)    // valid:false, "đã hết hạn"
+   3) Hết hạn:        await Coupons.apply("TET2026", 200000)    // valid:false, "hiện không còn hoạt động""
    4) Chưa đủ tối thiểu: await Coupons.apply("VPP50", 100000)   // valid:false, cần từ 300.000đ
    5) Viết thường:    await Coupons.apply("  freeship ", 150000) // valid, freeShip:true
    ========================================================================== */
