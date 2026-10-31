@@ -1,7 +1,7 @@
-
 /* =========================================================
    CHECKOUT PAGE
    Sử dụng design tokens trong tokens.css
+   Typography dùng CSS chung giống Cart
    ========================================================= */
 
 /* Tổng thể */
@@ -9,8 +9,9 @@ main {
   color: var(--color-text);
 }
 
+/* Breadcrumb */
 main .breadcrumb {
-  font-size: var(--text-sm);
+  font-size: inherit;
 }
 
 main .breadcrumb a {
@@ -23,31 +24,40 @@ main .breadcrumb a:hover {
   text-decoration: underline;
 }
 
-/* Tiêu đề */
-main h1,
-main h2,
-main h3 {
-  color: var(--color-text);
+/* =========================================================
+   Thanh 3 bước - đồng bộ với Cart
+   ========================================================= */
+
+.sv-cart-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
-main h1 {
-  font-family: var(--font-heading);
-  font-size: var(--text-h2);
+.sv-cart-steps__item {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+.sv-cart-steps__item.is-current {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-soft-border);
+  color: var(--color-primary);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--tracking-heading);
 }
 
-main h2 {
-  font-size: var(--text-xl);
-  font-weight: var(--font-weight-semibold);
-}
+/* =========================================================
+   Các thẻ nội dung
+   ========================================================= */
 
-main h3 {
-  font-size: var(--text-base);
-  font-weight: var(--font-weight-semibold);
-}
-
-/* Các thẻ nội dung */
 main .card {
   background: var(--color-surface);
   color: var(--color-text);
@@ -65,7 +75,10 @@ main .card hr {
   opacity: 1;
 }
 
-/* Nhãn và mô tả */
+/* =========================================================
+   Nhãn và mô tả
+   ========================================================= */
+
 main .form-label {
   color: var(--color-text);
   font-size: var(--text-sm);
@@ -77,7 +90,10 @@ main .text-muted {
   color: var(--color-text-muted) !important;
 }
 
-/* Ô nhập liệu */
+/* =========================================================
+   Ô nhập liệu
+   ========================================================= */
+
 main .form-control,
 main .form-select {
   min-height: 44px;
@@ -109,6 +125,8 @@ main .form-select:focus {
   box-shadow: var(--shadow-focus);
 }
 
+/* Checkbox / Radio */
+
 main .form-check-input {
   border-color: var(--color-border-strong);
 }
@@ -122,7 +140,10 @@ main .form-check-input:focus {
   box-shadow: var(--shadow-focus);
 }
 
-/* Nút */
+/* =========================================================
+   Nút
+   ========================================================= */
+
 main .btn {
   min-height: 42px;
   border-radius: var(--radius-md);
@@ -153,30 +174,10 @@ main .btn:disabled {
   cursor: not-allowed;
 }
 
-/* Tiến trình đặt hàng */
-main .list-group-horizontal {
-  overflow: hidden;
-  border-radius: var(--radius-md);
-}
+/* =========================================================
+   Tóm tắt đơn hàng
+   ========================================================= */
 
-main .list-group-horizontal .list-group-item {
-  flex: 1;
-  padding: var(--space-3) var(--space-2);
-  color: var(--color-text-muted);
-  background-color: var(--color-bg-alt);
-  border-color: var(--color-border);
-  font-size: var(--text-sm);
-  text-align: center;
-}
-
-main .list-group-horizontal .list-group-item.active {
-  color: var(--color-on-primary);
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  font-weight: var(--font-weight-semibold);
-}
-
-/* Tóm tắt đơn hàng */
 #checkout-items {
   color: var(--color-text);
 }
@@ -193,7 +194,10 @@ main .list-group-horizontal .list-group-item.active {
   font-weight: var(--font-weight-bold);
 }
 
-/* Mã giảm giá */
+/* =========================================================
+   Mã giảm giá
+   ========================================================= */
+
 #coupon-code {
   min-width: 0;
 }
@@ -202,7 +206,10 @@ main .list-group-horizontal .list-group-item.active {
   font-size: var(--text-sm);
 }
 
-/* Thông báo lỗi và trạng thái */
+/* =========================================================
+   Thông báo lỗi và trạng thái
+   ========================================================= */
+
 main .invalid-feedback {
   font-size: var(--text-xs);
 }
@@ -211,19 +218,18 @@ main .alert {
   border-radius: var(--radius-md);
 }
 
-/* Tương thích màn hình nhỏ */
+/* =========================================================
+   Responsive
+   ========================================================= */
+
 @media (max-width: 767.98px) {
   main .card .card-body {
     padding: var(--space-4);
   }
 
-  main .list-group-horizontal .list-group-item {
-    padding: var(--space-2) var(--space-1);
+  .sv-cart-steps__item {
+    padding: var(--space-2);
     font-size: var(--text-xs);
-  }
-
-  main h1 {
-    font-size: var(--text-h3);
   }
 
   #place-order {
@@ -232,6 +238,7 @@ main .alert {
 }
 
 /* Giảm chuyển động theo cài đặt của người dùng */
+
 @media (prefers-reduced-motion: reduce) {
   main .form-control,
   main .form-select,

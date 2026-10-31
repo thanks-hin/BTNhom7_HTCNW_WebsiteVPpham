@@ -1,133 +1,178 @@
-/* ==========================================================================
-   validate.js
-   Người phụ trách: Thiên
-   Chức năng: Kiểm tra dữ liệu nhập và hiển thị lỗi cho form
-   ========================================================================== */
-
+window.SV = window.SV || {};
+window.SV.validate = window.SV.validate || {};
 
 (function () {
-    "use strict";
+  "use strict";
 
-    // Kiểm tra giá trị không được để trống.
+  /**
+   * Lấy phần tử feedback dựa trên ID của field.
+   * Ví dụ:
+   * phone -> #phone-feedback
+   * province -> #province-feedback
+   */
+  function getFeedbackElement(input) {
+    if (!input || !input.id) return null;
 
-    function isRequired(value) {
-        return value !== null && value !== undefined && String(value).trim() !== "";
+    return document.getElementById(input.id + "-feedback");
+  }
+
+  /**
+   * Hiển thị lỗi cho một field.
+   */
+  function showFieldError(input, message) {
+    if (!input) return;
+
+    input.classList.add("is-invalid");
+    input.classList.remove("is-valid");
+
+    var feedback = getFeedbackElement(input);
+
+    if (feedback) {
+      feedback.textContent = message || "";
+      feedback.style.display = "block";
+    }
+  }
+
+  /**
+   * Xóa lỗi của một field.
+   */
+  function clearFieldError(input) {
+    if (!input) return;
+
+    input.classList.remove("is-invalid");
+
+    var feedback = getFeedbackElement(input);
+
+    if (feedback) {
+      feedback.textContent = "";
+      feedback.style.display = "";
+    }
+  }
+
+  /**
+   * Hiển thị trạng thái hợp lệ.
+   */
+  function showFieldSuccess(input) {
+    if (!input) return;
+
+    input.classList.remove("is-invalid");
+    input.classList.add("is-valid");
+
+    var feedback = getFeedbackElement(input);
+
+    if (feedback) {
+      feedback.textContent = "";
+      feedback.style.display = "";
+    }
+  }
+
+  /**
+   * Kiểm tra bắt buộc.
+   */
+  function isRequired(value) {
+    return String(value || "").trim().length > 0;
+  }
+
+  /**
+   * Kiểm tra email.
+   */
+  function isEmail(value) {
+    var email = String(value || "").trim();
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  /**
+   * Kiểm tra số điện thoại Việt Nam.
+   */
+  function isPhoneVN(value) {
+    var phone = String(value || "")
+      .trim()
+      .replace(/[\s.-]/g, "");
+
+    return /^(0[3|5|7|8|9])[0-9]{8}$/.test(phone);
+  }
+
+  /**
+   * Kiểm tra checkbox đã được chọn.
+   */
+  function isChecked(input) {
+    return !!(input && input.checked);
+  }
+
+  /**
+   * Validate một field theo rule truyền vào.
+   */
+  function validateField(input, options) {
+    options = options || {};
+
+    if (!input) {
+      return false;
     }
 
+    var value = input.type === "checkbox"
+      ? input.checked
+      : input.value;
 
-    // Kiểm tra độ dài tối thiểu.
+    var valid = true;
+    var message = "";
 
-    function minLength(value, minLength) {
-        if(!isRequired(value) || !Number.isFinite(minLength) || minLength < 0) {
-            return false;
-        }
-        return String(value).trim().length >= minLength;
+    if (options.required) {
+      if (input.type === "checkbox") {
+        valid = input.checked;
+      } else {
+        valid = isRequired(value);
+      }
+
+      if (!valid) {
+        message =
+          options.requiredMessage ||
+          "Vui lòng nhập thông tin này.";
+      }
     }
 
-
-    // Kiểm tra định dạng email cơ bản.
-
-    function isEmail(value) {
-        if(!isRequired(value)) {
-            return false;
-        }
-        var email = String(value).trim();
-        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailPattern.test(email);
+    if (
+      valid &&
+      options.type === "email" &&
+      isRequired(value) &&
+      !isEmail(value)
+    ) {
+      valid = false;
+      message =
+        options.invalidMessage ||
+        "Email không hợp lệ.";
     }
 
-
-    // Kiểm tra số điện thoại Việt Nam gồm 10 chữ số, bắt đầu bằng 0.
-
-    function isPhoneVN(value) {
-        if (!isRequired(value)) {
-            return false;
-        }
-        var phoneVN = String(value).trim();
-        var phoneVNPattern = /^0[3-9][0-9]{8}$/;
-        return phoneVNPattern.test(phoneVN);
+    if (
+      valid &&
+      options.type === "phoneVN" &&
+      isRequired(value) &&
+      !isPhoneVN(value)
+    ) {
+      valid = false;
+      message =
+        options.invalidMessage ||
+        "Số điện thoại Việt Nam không hợp lệ.";
     }
 
-
-    // Tìm vùng hiển thị lỗi hoặc tạo vùng mới nếu chưa có.
-
-    function getFeedbackElement(input) {
-        var feedback = input.nextElementSibling;
-
-        if (feedback && feedback.classList.contains("invalid-feedback")) {
-        return feedback;
-        }
-
-        feedback = input.parentElement.querySelector(".invalid-feedback");
-
-        if (!feedback) {
-        feedback = document.createElement("div");
-        feedback.className = "invalid-feedback";
-        input.insertAdjacentElement("afterend", feedback);
-        }
-
-        return feedback;
+    if (valid) {
+      clearFieldError(input);
+      return true;
     }
 
+    showFieldError(input, message);
+    return false;
+  }
 
-    // Hiển thị lỗi dưới ô nhập và thêm viền đỏ theo Bootstrap.
+  window.SV.validate.getFeedbackElement = getFeedbackElement;
+  window.SV.validate.showFieldError = showFieldError;
+  window.SV.validate.clearFieldError = clearFieldError;
+  window.SV.validate.showFieldSuccess = showFieldSuccess;
 
-    function showFieldError(input, message) {
-        if (!input || !input.classList) {
-        return;
-        }
+  window.SV.validate.isRequired = isRequired;
+  window.SV.validate.isEmail = isEmail;
+  window.SV.validate.isPhoneVN = isPhoneVN;
+  window.SV.validate.isChecked = isChecked;
 
-        var feedback = getFeedbackElement(input);
-
-        input.classList.add("is-invalid");
-        input.setAttribute("aria-invalid", "true");
-        feedback.textContent = message || "Vui lòng kiểm tra lại thông tin.";
-    }
-
-
-    // Xóa lỗi của ô nhập.
-
-    function clearFieldError(input) {
-        if (!input || !input.classList) {
-        return;
-        }
-
-        input.classList.remove("is-invalid");
-        input.removeAttribute("aria-invalid");
-
-        var feedback = input.nextElementSibling;
-
-        if (feedback && feedback.classList.contains("invalid-feedback")) {
-        feedback.textContent = "";
-        return;
-        }
-
-        feedback = input.parentElement
-        ? input.parentElement.querySelector(".invalid-feedback")
-        : null;
-
-        if (feedback) {
-        feedback.textContent = "";
-        }
-    }
-    window.SV = window.SV || {};
-    window.SV.validate = {
-        isRequired: isRequired,
-        minLength: minLength,
-        isEmail: isEmail,
-        isPhoneVN: isPhoneVN,
-        showFieldError: showFieldError,
-        clearFieldError: clearFieldError
-    };
-
-    
-    window.isRequired = isRequired;
-    window.minLength = minLength;
-    window.isEmail = isEmail;
-    window.isPhoneVN = isPhoneVN;
-    window.showFieldError = showFieldError;
-    window.clearFieldError = clearFieldError;
+  window.SV.validate.validateField = validateField;
 })();
-
-
-
