@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Đặt hàng thành công | Văn phòng phẩm SV</title>
+
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/tokens.css" rel="stylesheet">
+  <link href="css/bootstrap-override.css" rel="stylesheet">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+</head>
+
+<body>
+
+  <main class="container py-5" style="max-width: 720px">
+    <section class="card shadow-sm">
+      <div class="card-body p-4 p-md-5 text-center">
+
+        <h1 id="success-title" class="h3 mb-3">
+          Đang kiểm tra đơn hàng...
+        </h1>
+
+        <p id="success-message" class="mb-2" aria-live="polite">
+          Vui lòng chờ trong giây lát.
+        </p>
+
+        <p id="order-number" class="fw-semibold mb-4" aria-live="polite"></p>
+
+        <a class="btn btn-primary" href="index.html">
+          Tiếp tục mua sắm
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Core -->
+  <script src="js/core/storage.js"></script>
+
+  <!-- Modules -->
+  <script src="js/modules/auth.js"></script>
+  <script src="js/modules/orders.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var params = new URLSearchParams(window.location.search);
+      var orderId = params.get("orderId");
+
+      var title = document.getElementById("success-title");
+      var message = document.getElementById("success-message");
+      var output = document.getElementById("order-number");
+
+      function showInvalidOrder(text) {
+        if (title) {
+          title.textContent = "Đơn hàng không hợp lệ";
+        }
+
+        if (message) {
+          message.textContent = text || "Không tìm thấy đơn hàng hoặc bạn không có quyền xem đơn hàng này.";
+        }
+
+        if (output) {
+          output.textContent = "";
+        }
+      }
+
+      // Kiểm tra orderId trên URL
+      if (!orderId) {
+        showInvalidOrder("Không tìm thấy mã đơn hàng.");
+        return;
+      }
+
+      // Kiểm tra Orders API
+      if (
+        !window.SV ||
+        !window.SV.Orders ||
+        typeof window.SV.Orders.getById !== "function"
+      ) {
+        showInvalidOrder("Không thể kiểm tra thông tin đơn hàng.");
+        return;
+      }
+
+      // Tìm đơn hàng trong hệ thống
+      var order = window.SV.Orders.getById(orderId);
+
+      if (!order) {
+        showInvalidOrder("Mã đơn hàng không tồn tại.");
+        return;
+      }
+
+      // Lấy người dùng đang đăng nhập
+      var currentUser =
+        window.Auth && typeof window.Auth.current === "function"
+          ? window.Auth.current()
+          : null;
+
+      // Kiểm tra quyền sở hữu đơn hàng
+      if (
+        !currentUser ||
+        !currentUser.id ||
+        !order.userId ||
+        String(currentUser.id) !== String(order.userId)
+      ) {
+        showInvalidOrder("Bạn không có quyền xem đơn hàng này.");
+        return;
+      }
+
+      // Kiểm tra dữ liệu đơn hàng cơ bản
+      if (
+        !Array.isArray(order.items) ||
+        order.items.length === 0 ||
+        typeof order.total !== "number" ||
+        !Number.isFinite(order.total) ||
+        order.total <= 0
+      ) {
+        showInvalidOrder("Dữ liệu đơn hàng không hợp lệ.");
+        return;
+      }
+
+      // Đơn hàng hợp lệ và đúng chủ sở hữu
+      if (title) {
+        title.textContent = "Đặt hàng thành công";
+      }
+
+      if (message) {
+        message.textContent = "Cảm ơn bạn đã đặt hàng tại Văn phòng phẩm SV.";
+      }
+
+      if (output) {
+        output.textContent = "Mã đơn hàng: " + order.id;
+      }
+    })();
+  </script>
+
+</body>
+
+</html>
