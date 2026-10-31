@@ -28,10 +28,10 @@
     return { valid: false, discount: 0, freeShip: false, message: message };
   }
 
-  // Mã dùng được đến hết ngày "expires" (23:59:59 giờ máy người dùng).
+  // Mã dùng được đến hết ngày "expires" (23:59:59 giờ Việt Nam, UTC+7).
   function isExpired(expires) {
     if (!expires) return false;
-    var end = new Date(expires + "T23:59:59");
+    var end = new Date(expires + "T23:59:59+07:00");
     return !isNaN(end.getTime()) && end.getTime() < Date.now();
   }
 
