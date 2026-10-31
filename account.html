@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f56a5" />
+    <title>Tài khoản | NÉT Stationery – Văn phòng phẩm SV</title>
+    <meta
+      name="description"
+      content="Xem thông tin cá nhân, theo dõi đơn hàng và danh sách sản phẩm yêu thích của bạn tại NÉT Stationery."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="NÉT Stationery" />
+    <meta property="og:title" content="Tài khoản | NÉT Stationery" />
+    <meta
+      property="og:description"
+      content="Quản lý thông tin, đơn hàng và sản phẩm yêu thích của bạn."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/bootstrap-override.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/pages/account.css" />
+  </head>
+  <body>
+    <a
+      class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body"
+      href="#main-content"
+      >Bỏ qua điều hướng, đến nội dung chính</a
+    >
+    <header id="site-header"></header>
+
+    <main id="main-content" class="container sv-account">
+      <p class="sv-account__kicker mb-2">Của bạn</p>
+      <h1 class="sv-account__title mb-4">Tài khoản</h1>
+
+      <!-- Chưa đăng nhập -->
+      <section id="account-guest" class="sv-account__guest d-none" aria-live="polite">
+        <h2 class="h5">Bạn chưa đăng nhập</h2>
+        <p class="sv-account__muted">
+          Đăng nhập để xem đơn hàng và danh sách yêu thích.
+        </p>
+        <a href="login.html" class="btn btn-primary">Đăng nhập hoặc đăng ký →</a>
+      </section>
+
+      <!-- Đã đăng nhập -->
+      <div id="account-main" class="d-none">
+        <ul class="nav nav-tabs sv-account__tabs" id="account-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-info" data-bs-toggle="tab" data-bs-target="#pane-info" type="button" role="tab" aria-controls="pane-info" aria-selected="true">Thông tin</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-orders" data-bs-toggle="tab" data-bs-target="#pane-orders" type="button" role="tab" aria-controls="pane-orders" aria-selected="false">Đơn hàng</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-wishlist" data-bs-toggle="tab" data-bs-target="#pane-wishlist" type="button" role="tab" aria-controls="pane-wishlist" aria-selected="false">Yêu thích <span id="wishlist-count" class="badge text-bg-secondary">0</span></button>
+          </li>
+        </ul>
+
+        <div class="tab-content pt-4">
+          <div class="tab-pane fade show active" id="pane-info" role="tabpanel" aria-labelledby="tab-info" tabindex="0">
+            <dl class="sv-account__info" id="info-list"></dl>
+            <button type="button" class="btn btn-outline-primary" id="btn-logout">Đăng xuất</button>
+          </div>
+
+          <div class="tab-pane fade" id="pane-orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="0">
+            <div id="orders-list" aria-live="polite"></div>
+          </div>
+
+          <div class="tab-pane fade" id="pane-wishlist" role="tabpanel" aria-labelledby="tab-wishlist" tabindex="0">
+            <div id="wishlist-list" class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer chung do footer.js (Duy) dựng -->
+    <footer id="site-footer"></footer>
+
+    <script src="js/core/bootstrap.bundle.min.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/toast.js"></script>
+    <!-- Module thật nạp TRƯỚC stubs.js -->
+    <script src="js/modules/wishlist.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/core/stubs.js"></script>
+    <!-- Khi Duy xong product-card.js và footer.js, thêm hai file tại đây (sau stubs.js). -->
+    <script src="js/components/header.js"></script>
+    <script src="js/pages/account.js"></script>
+  </body>
+</html>
