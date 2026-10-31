@@ -1,25 +1,44 @@
 
-document.addEventListener("DOMContentLoaded", async function () {
+(function () {
+    "use strict";
+
     const productList = document.getElementById("product-list");
     const productCount = document.getElementById("product-count");
-    const categoryFilter = document.getElementById("category-filter");
     const sortSelect = document.getElementById("product-sort");
+    const categoryFilter = document.getElementById("category-filter");
 
     if (!productList || !categoryFilter) return;
 
-    let products = [];
+    let allProducts = [];
+
+    // Lấy danh mục từ URL nếu có
     let currentCategory =
         new URLSearchParams(window.location.search).get("category") || "all";
 
-    // Tạo danh mục tự động từ dữ liệu
+    // Cập nhật trạng thái nút danh mục đang được chọn
+    function updateActiveCategory() {
+        const categoryButtons =
+            categoryFilter.querySelectorAll("[data-category]");
+
+        categoryButtons.forEach(function (button) {
+            button.classList.toggle(
+                "active",
+                button.dataset.category === currentCategory
+            );
+        });
+    }
+
+    // Tạo danh sách nút danh mục tự động
     async function renderCategories() {
-        const categories = await Products.getCategories();
+        const categories = await window.Products.getCategories();
 
         categories.forEach(function (category) {
             const button = document.createElement("button");
 
             button.type = "button";
-            button.className = "list-group-item list-group-item-action";
+            button.className =
+                "list-group-item list-group-item-action";
+
             button.dataset.category = category.id;
             button.textContent = category.name;
 
@@ -33,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             button.addEventListener("click", function () {
                 currentCategory = button.dataset.category;
 
-                // Cập nhật đường dẫn URL
+                // Cập nhật tham số danh mục trên URL
                 const url = new URL(window.location.href);
 
                 if (currentCategory === "all") {
@@ -49,56 +68,52 @@ document.addEventListener("DOMContentLoaded", async function () {
             });
         });
 
+        // Kiểm tra danh mục trên URL có hợp lệ không
+        const validCategory = categories.some(function (category) {
+            return category.id === currentCategory;
+        });
+
+        if (currentCategory !== "all" && !validCategory) {
+            currentCategory = "all";
+        }
+
         updateActiveCategory();
     }
 
-    // Đánh dấu danh mục đang chọn
-    function updateActiveCategory() {
-        const categoryButtons =
-            categoryFilter.querySelectorAll("[data-category]");
-
-        categoryButtons.forEach(function (button) {
-            button.classList.toggle(
-                "active",
-                button.dataset.category === currentCategory
-            );
-        });
-    }
-
-    // Lọc và sắp xếp sản phẩm
+    // Hiển thị sản phẩm
     function renderProducts() {
-        let filteredProducts = [...products];
+        let products = allProducts.filter(function (product) {
+            return currentCategory === "all" ||
+                product.category === currentCategory;
+        });
 
-        if (currentCategory !== "all") {
-            filteredProducts = filteredProducts.filter(function (product) {
-                return product.category === currentCategory;
-            });
-        }
-
+        // Sắp xếp sản phẩm
         const sortValue = sortSelect ? sortSelect.value : "default";
 
         if (sortValue === "price-asc") {
-            filteredProducts.sort(function (a, b) {
-                return (a.salePrice || a.price) - (b.salePrice || b.price);
+            products.sort(function (a, b) {
+                return (a.salePrice ?? a.price) -
+                    (b.salePrice ?? b.price);
             });
         } else if (sortValue === "price-desc") {
-            filteredProducts.sort(function (a, b) {
-                return (b.salePrice || b.price) - (a.salePrice || a.price);
+            products.sort(function (a, b) {
+                return (b.salePrice ?? b.price) -
+                    (a.salePrice ?? a.price);
             });
         } else if (sortValue === "name") {
-            filteredProducts.sort(function (a, b) {
+            products.sort(function (a, b) {
                 return a.name.localeCompare(b.name, "vi");
             });
         }
 
-        // Hiển thị số lượng sản phẩm
+        // Cập nhật số lượng sản phẩm
         if (productCount) {
             productCount.textContent =
-                filteredProducts.length + " sản phẩm";
+                products.length + " sản phẩm";
         }
 
-        // Nếu danh mục không có sản phẩm
-        if (filteredProducts.length === 0) {
+        // Trường hợp không có sản phẩm
+        if (products.length === 0) {
             productList.innerHTML = `
                 <div class="col-12 text-center py-5">
                     Chưa có sản phẩm trong danh mục này.
@@ -107,31 +122,43 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-        // Hiển thị danh sách sản phẩm
-        productList.innerHTML = filteredProducts
-            .map(function (product) {
-                return window.renderProductCard(product);
-            })
-            .join("");
+        // Hiển thị thẻ sản phẩm
+        productList.innerHTML = products.map(function (product) {
+            return `
+                <div class="col-12 col-sm-6 col-xl-4">
+                    ${window.renderProductCard(product)}
+                </div>
+            `;
+        }).join("");
     }
 
     // Khởi tạo trang
-    try {
-        products = await Products.load();
+    async function init() {
+        try {
+            allProducts = await window.Products.load();
 
-        await renderCategories();
-        renderProducts();
+            await renderCategories();
 
-        if (sortSelect) {
-            sortSelect.addEventListener("change", renderProducts);
+            renderProducts();
+
+            if (sortSelect) {
+                sortSelect.addEventListener(
+                    "change",
+                    renderProducts
+                );
+            }
+
+        } catch (error) {
+            console.error("Lỗi tải sản phẩm:", error);
+
+            productList.innerHTML = `
+                <div class="col-12 text-center py-5 text-danger">
+                    Không thể tải danh sách sản phẩm.
+                    Vui lòng thử lại.
+                </div>
+            `;
         }
-    } catch (error) {
-        console.error("Lỗi tải danh mục sản phẩm:", error);
-
-        productList.innerHTML = `
-            <div class="col-12 text-center py-5">
-                Không thể tải sản phẩm. Vui lòng thử lại.
-            </div>
-        `;
     }
-});
+
+    init();
+})();
