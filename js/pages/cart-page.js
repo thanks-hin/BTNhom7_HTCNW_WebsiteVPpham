@@ -2,7 +2,7 @@
    cart-page.js  |  Logic trang Giỏ hàng (cart.html)
    Người phụ trách: Ngà.
 
-   Dùng: Cart, Coupons, Products (bắt buộc); Wishlist, renderProductCard,
+   Dùng: Cart, Coupons, Pricing, Products (bắt buộc); Wishlist, renderProductCard,
    formatPrice, showToast (nếu có thì dùng, chưa có thì trang vẫn chạy).
    Dữ liệu: window.SV_DATA.shipping (mức miễn phí vận chuyển).
 
@@ -95,13 +95,11 @@
 
   /* ---------- Vẽ tóm tắt đơn ---------- */
 
-  function renderSummary(subtotal) {
-    var shipping = window.SV_DATA && window.SV_DATA.shipping;
-    var threshold = shipping && Number(shipping.freeShippingFrom) > 0 ? Number(shipping.freeShippingFrom) : 0;
-    var freeByCoupon = !!(coupon && coupon.freeShip);
-    var freeByAmount = threshold > 0 && subtotal >= threshold;
-    var free = freeByCoupon || freeByAmount;
-    var discount = coupon ? coupon.discount : 0;
+  function renderSummary(sum) {
+    var subtotal = sum.subtotal;
+    var threshold = sum.threshold;
+    var free = sum.freeShip;
+    var discount = sum.discount;
 
     $("sum-subtotal").textContent = money(subtotal);
 
@@ -111,7 +109,7 @@
 
     $("sum-shipping").textContent = free ? "Miễn phí" : "Tính ở bước thanh toán";
     $("sum-total-label").textContent = free ? "Tổng cộng" : "Tổng cộng (chưa gồm phí ship)";
-    $("sum-total").textContent = money(Math.max(0, subtotal - discount));
+    $("sum-total").textContent = money(sum.goodsTotal);
 
     // Thanh tiến độ miễn phí vận chuyển
     var bar = $("freeship-bar");
@@ -175,24 +173,20 @@
     // Giỏ đổi giữa chừng thì lần vẽ mới hơn sẽ lo
     if (token !== renderToken) return;
 
-    // Kiểm tra lại mã đang dùng với số tiền mới (có thể không còn đủ đơn tối thiểu)
-    if (coupon) {
-      var again = await window.Coupons.apply(coupon.code, subtotal);
-      if (token !== renderToken) return;
-      if (again.valid) {
-        coupon = { code: coupon.code, discount: again.discount, freeShip: again.freeShip };
-      } else {
-        notify(again.message, "error");
-        setCouponMessage(again.message, false);
-        coupon = null;
-      }
+    // Pricing kiểm tra lại mã với số tiền mới và tính ship, tổng (một chỗ dùng chung)
+    var sum = await window.Pricing.compute({ subtotal: subtotal, couponCode: coupon ? coupon.code : "" });
+    if (token !== renderToken) return;
+    if (sum.couponRemoved) {
+      notify(sum.couponMessage, "error");
+      setCouponMessage(sum.couponMessage, false);
     }
+    coupon = sum.coupon;
 
     $("cart-items").innerHTML = items.map(function (it, i) {
       return products[i] ? itemHtml(it, products[i]) : missingHtml(it);
     }).join("");
     $("cart-count").textContent = String(window.Cart.count());
-    renderSummary(subtotal);
+    renderSummary(sum);
 
     show($("cart-loading"), false);
     show($("cart-empty"), false);
@@ -219,15 +213,15 @@
       return;
     }
     var subtotal = await window.Cart.subtotal();
-    var result = await window.Coupons.apply(code, subtotal);
-    if (result.valid) {
-      coupon = { code: code, discount: result.discount, freeShip: result.freeShip };
+    var result = await window.Pricing.compute({ subtotal: subtotal, couponCode: code });
+    if (result.coupon) {
+      coupon = result.coupon;
       input.value = "";
-      setCouponMessage(result.message, true);
-      notify(result.message, "success");
+      setCouponMessage(result.couponMessage, true);
+      notify(result.couponMessage, "success");
       render();
     } else {
-      setCouponMessage(result.message, false);
+      setCouponMessage(result.couponMessage, false);
     }
   }
 
@@ -275,8 +269,8 @@
   /* ---------- Khởi động ---------- */
 
   function init() {
-    if (!window.Cart || !window.Products || !window.Coupons) {
-      console.error("[cart-page] Thiếu module Cart, Products hoặc Coupons (kiểm tra thứ tự nạp script).");
+    if (!window.Cart || !window.Products || !window.Coupons || !window.Pricing) {
+      console.error("[cart-page] Thiếu module Cart, Products, Coupons hoặc Pricing (kiểm tra thứ tự nạp script).");
       $("cart-loading").textContent = "Không tải được giỏ hàng. Vui lòng tải lại trang.";
       return;
     }

@@ -226,6 +226,7 @@
     });
 
     window.bootstrap.Modal.getOrCreateInstance($("post-modal")).show();
+    if (location.hash !== "#" + slug) history.replaceState(null, "", "#" + slug);
   }
 
   /* ---------- Sự kiện ---------- */
