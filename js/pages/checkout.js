@@ -15,11 +15,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var form = document.getElementById("checkout-form");
   var agreeTerms = document.getElementById("agree-terms");
+  
   var couponInput = document.getElementById("coupon-code");
   var applyCouponButton = document.getElementById("apply-coupon");
   var couponFeedback = document.getElementById("coupon-feedback");
-  var appliedCoupon = null;
+
+  var couponCodeFromUrl =
+    new URLSearchParams(window.location.search)
+      .get("coupon");
+
+  var appliedCoupon =
+    couponCodeFromUrl
+      ? {
+          code: couponCodeFromUrl
+            .trim()
+            .toUpperCase()
+        }
+      : null;
+
+  if (appliedCoupon && couponInput) {
+    couponInput.value = appliedCoupon.code;
+  }
+
   var submitButton = document.getElementById("place-order");
+
+  var isPlacingOrder = false;
 
   function money(value) {
     var amount = Number(value);
@@ -40,10 +60,6 @@ document.addEventListener("DOMContentLoaded", function () {
       couponFeedback.textContent = text;
     }
   }
-
-  /*
-   * Validation dùng chung từ js/core/validate.js
-   */
 
   function setError(input, text) {
     if (
@@ -83,9 +99,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     var value = String(input.value || "").trim();
+
     var validators =
-      window.SV &&
-      window.SV.validate
+      window.SV && window.SV.validate
         ? window.SV.validate
         : null;
 
@@ -299,14 +315,16 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     }
 
+    if (!province) {
+      throw new Error(
+        "Vui lòng chọn tỉnh/thành phố để tính phí vận chuyển."
+      );
+    }
+
     if (
       Number(subtotal) >=
       Number(data.freeShippingFrom || Infinity)
     ) {
-      return 0;
-    }
-
-    if (!province) {
       return 0;
     }
 
@@ -339,12 +357,27 @@ document.addEventListener("DOMContentLoaded", function () {
   async function calculateSummary() {
     var cart = await buildCartSnapshot();
 
-    var shippingFee = cart.items.length
-      ? getShippingFee(
-          cart.subtotal,
-          fields.province.value.trim()
-        )
-      : 0;
+    if (!cart.items.length) {
+      return {
+        items: [],
+        subtotal: 0,
+        shippingFee: 0,
+        discount: 0,
+        total: 0,
+        couponCode: null
+      };
+    }
+
+    var province = fields.province.value.trim();
+
+    var shippingFee = null;
+
+    if (province) {
+      shippingFee = getShippingFee(
+        cart.subtotal,
+        province
+      );
+    }
 
     var discount = 0;
 
@@ -399,10 +432,14 @@ document.addEventListener("DOMContentLoaded", function () {
       discount = cart.subtotal;
     }
 
-    var total =
-      cart.subtotal +
-      shippingFee -
-      discount;
+    var total = null;
+
+    if (shippingFee !== null) {
+      total =
+        cart.subtotal +
+        shippingFee -
+        discount;
+    }
 
     return {
       items: cart.items,
@@ -462,9 +499,7 @@ document.addEventListener("DOMContentLoaded", function () {
               item.name +
               (
                 item.color
-                  ? " (" +
-                    item.color +
-                    ")"
+                  ? " (" + item.color + ")"
                   : ""
               ) +
               " × " +
@@ -493,7 +528,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (shippingElement) {
       shippingElement.textContent =
-        money(summary.shippingFee);
+        summary.shippingFee === null
+          ? "Chưa tính"
+          : money(summary.shippingFee);
     }
 
     if (discountElement) {
@@ -503,7 +540,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (totalElement) {
       totalElement.textContent =
-        money(summary.total);
+        summary.total === null
+          ? "Chưa tính"
+          : money(summary.total);
     }
   }
 
@@ -731,6 +770,10 @@ document.addEventListener("DOMContentLoaded", function () {
       async function (event) {
         event.preventDefault();
 
+        if (isPlacingOrder) {
+          return;
+        }
+
         if (!validateForm()) {
           return message(
             "Vui lòng kiểm tra lại thông tin giao hàng.",
@@ -760,26 +803,67 @@ document.addEventListener("DOMContentLoaded", function () {
           );
         }
 
+        isPlacingOrder = true;
+
         if (submitButton) {
           submitButton.disabled = true;
+          submitButton.setAttribute(
+            "aria-busy",
+            "true"
+          );
         }
 
         try {
-          /*
-           * Tính lại toàn bộ dữ liệu
-           * ngay trước khi tạo đơn.
-           */
           var summary =
             await calculateSummary();
 
           renderSummary(summary);
 
           if (
-            !summary.items.length ||
-            summary.total <= 0
+            !summary ||
+            !Array.isArray(summary.items) ||
+            summary.items.length === 0
           ) {
             throw new Error(
-              "Giỏ hàng trống hoặc tổng tiền không hợp lệ."
+              "Giỏ hàng trống hoặc không hợp lệ."
+            );
+          }
+
+          if (
+            !Number.isFinite(
+              Number(summary.subtotal)
+            ) ||
+            Number(summary.subtotal) <= 0 ||
+            !Number.isFinite(
+              Number(summary.shippingFee)
+            ) ||
+            Number(summary.shippingFee) < 0 ||
+            !Number.isFinite(
+              Number(summary.discount)
+            ) ||
+            Number(summary.discount) < 0 ||
+            !Number.isFinite(
+              Number(summary.total)
+            ) ||
+            Number(summary.total) <= 0
+          ) {
+            throw new Error(
+              "Thông tin tổng tiền không hợp lệ."
+            );
+          }
+
+          var currentUser =
+            window.Auth &&
+            typeof window.Auth.current === "function"
+              ? window.Auth.current()
+              : null;
+
+          if (
+            !currentUser ||
+            !currentUser.id
+          ) {
+            throw new Error(
+              "Bạn cần đăng nhập để đặt hàng."
             );
           }
 
@@ -797,11 +881,13 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
           var order = {
+            userId: currentUser.id,
+
             items: summary.items,
-            subtotal: summary.subtotal,
-            shippingFee: summary.shippingFee,
-            discount: summary.discount,
-            total: summary.total,
+            subtotal: Number(summary.subtotal),
+            shippingFee: Number(summary.shippingFee),
+            discount: Number(summary.discount),
+            total: Number(summary.total),
             couponCode: summary.couponCode,
 
             shippingInfo: shippingInfo,
@@ -812,13 +898,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? paymentMethod.value
                 : "cod",
 
-            payment:
-              paymentMethod &&
-              paymentMethod.value === "wallet"
-                ? "ewallet"
-                : paymentMethod
-                  ? paymentMethod.value
-                  : "cod",
+            // payment:
+            //   paymentMethod &&
+            //   paymentMethod.value === "wallet"
+            //     ? "ewallet"
+            //     : paymentMethod
+            //       ? paymentMethod.value
+            //       : "cod",
 
             shippingMethod:
               shippingMethod
@@ -833,8 +919,7 @@ document.addEventListener("DOMContentLoaded", function () {
               ).value || ""
           };
 
-          var created =
-            window.SV.Orders.create(order);
+          var created = await window.SV.Orders.create(order);
 
           if (
             !created ||
@@ -878,8 +963,13 @@ document.addEventListener("DOMContentLoaded", function () {
             "error"
           );
         } finally {
+          isPlacingOrder = false;
+
           if (submitButton) {
             submitButton.disabled = false;
+            submitButton.removeAttribute(
+              "aria-busy"
+            );
           }
         }
       }
