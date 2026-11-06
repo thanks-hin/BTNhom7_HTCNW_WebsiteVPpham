@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="NÉT Stationery">
   <meta property="og:title" content="Liên hệ | NÉT Stationery">
   <meta property="og:description" content="Kết nối với NÉT Stationery để nhận hỗ trợ nhanh chóng về sản phẩm và đơn hàng của bạn.">
-  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image" content="./assets/logo.png">
   <meta property="og:image:alt" content="Văn phòng phẩm SV">
 
   <!-- Font chữ của nhóm -->
@@ -66,25 +66,27 @@
           <form id="contact-form" novalidate>
             <div class="mb-3">
               <label for="contact-name" class="form-label fw-semibold">Họ và tên của bạn</label>
-              <input type="text" class="form-control" id="contact-name" placeholder="Ví dụ: Võ Hà Minh Thắng" required>
-              <div class="invalid-feedback">Vui lòng nhập họ tên của bạn.</div>
+              <!-- Thêm name="name", pattern kiểm tra tối thiểu 2 từ (có khoảng trắng ở giữa) -->
+              <input type="text" class="form-control" id="contact-name" name="name" placeholder="Ví dụ: Nguyễn Thị Ý" required pattern=".*\s+.*">
+              <div class="invalid-feedback">Vui lòng nhập họ tên đầy đủ (tối thiểu 2 từ).</div>
             </div>
 
             <div class="mb-3">
               <label for="contact-email" class="form-label fw-semibold">Địa chỉ Email</label>
-              <input type="email" class="form-control" id="contact-email" placeholder="name@gmail.com" required>
+              <input type="email" class="form-control" id="contact-email" name="email" placeholder="name@gmail.com" required>
               <div class="invalid-feedback">Vui lòng nhập địa chỉ email hợp lệ.</div>
             </div>
 
             <div class="mb-3">
               <label for="contact-phone" class="form-label fw-semibold">Số điện thoại <span class="text-body-secondary fw-normal">(Không bắt buộc)</span></label>
-              <input type="tel" class="form-control" id="contact-phone" placeholder="Ví dụ: 0912345678" pattern="(0|\+84)[0-9]{9}">
+              <!-- Thêm name="phone", inputmode="tel" và pattern nới lỏng cho phép khoảng trắng -->
+              <input type="tel" class="form-control" id="contact-phone" name="phone" placeholder="Ví dụ: 0901 234 567" inputmode="tel" pattern="(0|\+84)[\s0-9]{9,12}">
               <div class="invalid-feedback">Số điện thoại gồm 10 số, bắt đầu bằng 0 (hoặc +84).</div>
             </div>
 
             <div class="mb-3">
               <label for="contact-subject" class="form-label fw-semibold">Chủ đề cần hỗ trợ</label>
-              <select id="contact-subject" class="form-select" required>
+              <select id="contact-subject" name="subject" class="form-select" required>
                 <option value="" selected disabled>Chọn chủ đề...</option>
                 <option value="order">Hỗ trợ đơn hàng & Vận chuyển</option>
                 <option value="product">Tư vấn sản phẩm, sổ tay, bút viết</option>
@@ -96,7 +98,7 @@
 
             <div class="mb-4">
               <label for="contact-message" class="form-label fw-semibold">Nội dung tin nhắn</label>
-              <textarea class="form-control" id="contact-message" rows="4" placeholder="Nhập chi tiết thắc mắc hoặc yêu cầu của bạn..." required></textarea>
+              <textarea class="form-control" id="contact-message" name="message" rows="4" placeholder="Nhập chi tiết thắc mắc hoặc yêu cầu của bạn..." required></textarea>
               <div class="invalid-feedback">Vui lòng nhập nội dung tin nhắn.</div>
             </div>
 
@@ -133,11 +135,11 @@
             </ul>
           </div>
 
-          <!-- Khung bản đồ Google Maps -->
+          <!-- Khung bản đồ Google Maps-->
           <div class="card border-0 shadow-sm overflow-hidden flex-grow-1" style="min-height: 300px;">
             <div class="ratio ratio-16x9 h-100 bg-body-secondary">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.8582239162985!2d106.68427007584518!3d10.82215888933221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317528e1d67e8d79%3A0x5e23631f4a43b2f5!2zMTIgTmd1eeG7hW4gVsSDbiBC4bqjbywgUGjGsOG7nW5nIDQsIEfDsiBW4bqlcCwgSOG7kyBDaMOtIE1pbmgsIFZpZXRuYW0!5e0!3m2!1svi!2s!4v1710000000000!5m2!1svi!2s" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.8582379826516!2d106.68427047458489!3d10.822158889329485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174deb3ef536f31%3A0x8b7bb8b7c956157b!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBDw7RuZyBuZ2hp4buHcCBUUC5IQ00!5e0!3m2!1svi!2s!4v1793982636230!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
                 width="100%" 
                 height="100%" 
                 style="border:0;" 
@@ -167,23 +169,26 @@
   <script src="js/core/storage.js"></script>
   <script src="js/core/validate.js"></script>
   <script src="js/core/toast.js"></script>
-
   <!-- 2. Thành phần dùng chung -->
   <script src="js/components/header.js"></script>
   <script src="js/components/footer.js"></script>
-
   <!-- Script xử lý form liên hệ -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const form = document.getElementById('contact-form');
       const alertBox = document.getElementById('contact-alert');
+      const phoneInput = document.getElementById('contact-phone');
 
       form?.addEventListener('submit', (e) => {
-        e.preventDefault();
+        e.preventDefault(); // Loại bỏ e.stopPropagation() thừa 
+
+        // Xử lý loại bỏ khoảng trắng thừa của số điện thoại
+        if (phoneInput && phoneInput.value) {
+          phoneInput.value = phoneInput.value.replace(/\s+/g, '');
+        }
         
         // Kiểm tra tính hợp lệ của form theo chuẩn Bootstrap
         if (!form.checkValidity()) {
-          e.stopPropagation();
           form.classList.add('was-validated');
           return;
         }
