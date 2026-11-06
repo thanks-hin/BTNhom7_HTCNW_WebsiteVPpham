@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết sản phẩm | Văn phòng phẩm SV</title>
+  <meta name="description" content="Xem hình ảnh, giá bán và thông số văn phòng phẩm SV. Chọn màu, số lượng và thêm sản phẩm vào giỏ hàng.">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="Chi tiết sản phẩm | Văn phòng phẩm SV">
+  <meta property="og:description" content="Khám phá văn phòng phẩm cho học tập và công việc.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image:alt" content="Văn phòng phẩm SV">
+  <meta property="og:url" content="product-detail.html">
+  <link rel="canonical" href="product-detail.html">
+  <link rel="icon" href="assets/favicon.png">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/tokens.css" rel="stylesheet">
+  <link href="css/bootstrap-override.css" rel="stylesheet">
+  <link href="css/base.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/product-card.css" rel="stylesheet">
+  <link href="css/pages/product-detail.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main-content">Đến nội dung chính</a>
+  <header id="site-header"></header>
+  <main id="main-content" class="container py-4 py-md-5" aria-live="polite">
+    <p role="status">Đang tải sản phẩm…</p>
+  </main>
+  <footer id="site-footer" class="container border-top py-4"><p class="mb-0">Văn phòng phẩm SV · Cho học tập và công việc</p></footer>
+  <div class="modal fade" id="image-modal" tabindex="-1" aria-labelledby="image-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="image-modal-title">Ảnh sản phẩm</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-body"><img id="zoom-image" class="img-fluid w-100" alt=""></div>
+    </div></div>
+  </div>
+  <script src="js/core/bootstrap.bundle.min.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/toast.js"></script>
+  <script src="js/data/products.data.js"></script>
+  <script src="js/data/categories.data.js"></script>
+  <script src="js/modules/products.js"></script>
+  <script src="js/modules/cart.js"></script>
+  <script src="js/modules/auth.js"></script>
+  <script src="js/modules/wishlist.js"></script>
+  <script src="js/core/stubs.js"></script>
+  <script src="js/components/product-card.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/pages/product-detail.js"></script>
+</body>
+</html>
