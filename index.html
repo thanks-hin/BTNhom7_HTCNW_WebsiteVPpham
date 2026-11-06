@@ -31,8 +31,8 @@
     <link rel="stylesheet" href="css/bootstrap-override.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
-    <!-- Khi Duy cung cấp css/product-card.css, có thể nạp thêm sau components.css. -->
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="css/product-card.css" />
     <link rel="stylesheet" href="css/pages/home.css" />
   </head>
   <body>
@@ -94,9 +94,15 @@
                     >Khám phá bộ sưu tập →</a
                   >
                 </div>
-                <div class="sv-hero__art d-none d-md-block" aria-hidden="true">
-                  <div class="sv-hero__paper"></div>
-                  <div class="sv-hero__pen"></div>
+                <div class="sv-hero__art" aria-hidden="true">
+                  <img
+                    class="sv-hero__image"
+                    src="assets/images/banners/carousel-1.jpg"
+                    alt=""
+                    width="640"
+                    height="480"
+                    fetchpriority="high"
+                  />
                 </div>
               </div>
             </div>
@@ -117,9 +123,15 @@
                     >Xem sản phẩm →</a
                   >
                 </div>
-                <div class="sv-hero__art d-none d-md-block" aria-hidden="true">
-                  <div class="sv-hero__paper"></div>
-                  <div class="sv-hero__pen"></div>
+                <div class="sv-hero__art" aria-hidden="true">
+                  <img
+                    class="sv-hero__image"
+                    src="assets/images/banners/carousel-2.jpg"
+                    alt=""
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                  />
                 </div>
               </div>
             </div>
@@ -140,9 +152,15 @@
                     >Xem khuyến mãi →</a
                   >
                 </div>
-                <div class="sv-hero__art d-none d-md-block" aria-hidden="true">
-                  <div class="sv-hero__paper"></div>
-                  <div class="sv-hero__pen"></div>
+                <div class="sv-hero__art" aria-hidden="true">
+                  <img
+                    class="sv-hero__image"
+                    src="assets/images/banners/product-home-1.jpg"
+                    alt=""
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                  />
                 </div>
               </div>
             </div>
@@ -205,7 +223,7 @@
           >
             <div>
               <h2 class="sv-home__heading mb-1" id="home-products-title">
-                Sản phẩm bán chạy
+                Sản phẩm nổi bật
               </h2>
               <p class="sv-home__muted mb-0" id="home-products-caption">
                 Các sản phẩm được giới thiệu từ danh mục.
@@ -429,241 +447,13 @@
     <script src="js/core/storage.js"></script>
     <!-- Thiên sẽ thêm validate.js khi có. -->
     <script src="js/core/toast.js"></script>
-    <!-- Khi các module thật của thành viên khác hoàn thành, thêm script data và modules ngay TRƯỚC stubs.js theo mục 7 tài liệu kỹ thuật.
-       Ví dụ: js/data/products.data.js, js/data/categories.data.js,
-               js/modules/products.js, js/modules/cart.js, js/modules/auth.js, js/modules/wishlist.js. -->
+    <!-- Module thật nạp trước stubs.js; Products còn dùng bản mẫu khi Vỹ chưa bàn giao. -->
+    <script src="js/modules/cart.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/wishlist.js"></script>
     <script src="js/core/stubs.js"></script>
-    <!-- Khi Duy hoàn thành product-card.js và footer.js, thêm hai file tại đây (sau stubs.js). -->
+    <script src="js/components/product-card.js"></script>
     <script src="js/components/header.js"></script>
-    <script>
-      (function () {
-        "use strict";
-        const categoryHost = document.getElementById("home-categories");
-        const productsHost = document.getElementById("home-products");
-        const salesHost = document.getElementById("home-sale-products");
-        let products = [];
-
-        function showEmpty(host, message) {
-          host.replaceChildren();
-          const p = document.createElement("p");
-          p.className = "sv-home__muted m-0";
-          p.textContent = message;
-          host.appendChild(p);
-        }
-
-        async function showCategories() {
-          let categories = window.SV_DATA && window.SV_DATA.categories;
-          if (
-            !Array.isArray(categories) &&
-            typeof window.Products?.getCategories === "function"
-          ) {
-            try {
-              categories = await window.Products.getCategories();
-            } catch (error) {
-              console.warn("[Trang chủ] Không tải được danh mục:", error);
-            }
-          }
-          categoryHost.replaceChildren();
-          if (!Array.isArray(categories) || categories.length === 0)
-            return showEmpty(categoryHost, "Danh mục đang được cập nhật.");
-          const symbols = {
-            "but-viet": "✒",
-            "so-vo": "▤",
-            "dung-cu": "✂",
-            "my-thuat": "◈",
-            "dung-cu-hoc-tap": "✎",
-          };
-          categories
-            .filter((c) => c && c.id && c.name)
-            .slice(0, 5)
-            .forEach((c, index) => {
-              const link = document.createElement("a");
-              link.href = "products.html?category=" + encodeURIComponent(c.id);
-              link.className =
-                "sv-category-card" +
-                (index === 0 ? " sv-category-card--feature" : "");
-              const body = document.createElement("div");
-              body.className = "sv-category-card__body";
-              const label = document.createElement("div");
-              label.className = "sv-category-card__eyebrow";
-              label.textContent = "Danh mục";
-              const name = document.createElement("h3");
-              name.className = "sv-category-card__title";
-              name.textContent = String(c.name);
-              const cta = document.createElement("span");
-              cta.className = "sv-category-card__cta";
-              cta.textContent = "Khám phá →";
-              const art = document.createElement("div");
-              art.className = "sv-category-card__art";
-              art.setAttribute("aria-hidden", "true");
-              art.textContent = symbols[c.id] || "✎";
-              body.append(label, name, cta);
-              link.append(body, art);
-              categoryHost.appendChild(link);
-            });
-        }
-
-        function safePrice(p) {
-          return typeof p.salePrice === "number" && p.salePrice >= 0
-            ? p.salePrice
-            : Number(p.price) || 0;
-        }
-        function createFallbackCard(p) {
-          const card = document.createElement("article");
-          card.className = "sv-product-card";
-          const image = document.createElement("div");
-          image.className = "sv-product-card__thumb";
-          image.setAttribute("aria-hidden", "true");
-          image.textContent = "✎";
-          const fav = document.createElement("button");
-          fav.type = "button";
-          fav.className = "sv-product-card__fav";
-          fav.title = "Yêu thích";
-          fav.setAttribute("aria-label", "Thêm vào yêu thích");
-          fav.textContent = "♡";
-          fav.addEventListener("click", () => {
-            if (typeof window.Wishlist?.toggle === "function") {
-              const added = window.Wishlist.toggle(p.id);
-              fav.textContent = added ? "♥" : "♡";
-            }
-          });
-          image.appendChild(fav);
-          const body = document.createElement("div");
-          body.className = "sv-product-card__body";
-          const tag = document.createElement("div");
-          tag.className = "sv-product-card__tag mb-2";
-          tag.textContent = p.brand || "Văn phòng phẩm";
-          const name = document.createElement("a");
-          name.href =
-            "product-detail.html?slug=" + encodeURIComponent(p.slug || "");
-          name.className = "sv-product-card__name";
-          name.textContent = String(p.name);
-          const stars = document.createElement("div");
-          stars.className = "sv-rating small mb-2";
-          stars.textContent =
-            typeof p.rating === "number"
-              ? `★ ${p.rating.toFixed(1)} (${Number(p.reviews) || 0})`
-              : "Chưa có đánh giá";
-          const price = document.createElement("div");
-          price.className = "sv-price mb-3";
-          const now = document.createElement("span");
-          now.className = "sv-price__sale";
-          now.textContent =
-            typeof window.formatPrice === "function"
-              ? window.formatPrice(safePrice(p))
-              : `${safePrice(p)}đ`;
-          price.appendChild(now);
-          if (
-            typeof p.salePrice === "number" &&
-            p.salePrice < Number(p.price)
-          ) {
-            const old = document.createElement("del");
-            old.className = "sv-price__old";
-            old.textContent = window.formatPrice(p.price);
-            price.appendChild(old);
-          }
-          const add = document.createElement("button");
-          add.type = "button";
-          add.className = "btn btn-primary sv-product-card__btn";
-          add.textContent = Number(p.stock) > 0 ? "Thêm vào giỏ" : "Hết hàng";
-          add.disabled = !(Number(p.stock) > 0);
-          add.addEventListener("click", async () => {
-            if (typeof window.Cart?.add !== "function") return;
-            add.disabled = true;
-            try {
-              const response = await window.Cart.add(
-                p.id,
-                1,
-                Array.isArray(p.colors) && p.colors.length ? p.colors[0] : "",
-              );
-              if (typeof window.showToast === "function")
-                window.showToast(
-                  response?.message || "Đã gửi yêu cầu thêm vào giỏ",
-                  response?.ok ? "success" : "error",
-                );
-            } catch (error) {
-              if (typeof window.showToast === "function")
-                window.showToast("Không thể thêm vào giỏ", "error");
-            } finally {
-              add.disabled = false;
-            }
-          });
-          body.append(tag, name, stars, price, add);
-          card.append(image, body);
-          return card;
-        }
-        function renderCards(host, items) {
-          host.replaceChildren();
-          if (!items.length) {
-            const col = document.createElement("div");
-            col.className = "col-12";
-            col.textContent = "Chưa có sản phẩm phù hợp.";
-            host.appendChild(col);
-            return;
-          }
-          items.slice(0, 4).forEach((p) => {
-            if (!p || !p.id || !p.name) return;
-            const col = document.createElement("div");
-            col.className = "col";
-            if (typeof window.renderProductCard === "function") {
-              try {
-                const html = window.renderProductCard(p);
-                // minimal hardening: parse into a template and strip <script>
-                const tpl = document.createElement("template");
-                tpl.innerHTML = String(html);
-                // remove any script tags
-                tpl.content
-                  .querySelectorAll("script")
-                  .forEach((s) => s.remove());
-                col.appendChild(tpl.content);
-              } catch (error) {
-                console.warn("[Trang chủ] renderProductCard lỗi:", error);
-                col.appendChild(createFallbackCard(p));
-              }
-            } else {
-              col.appendChild(createFallbackCard(p));
-            }
-            host.appendChild(col);
-          });
-        }
-        async function showProducts() {
-          try {
-            products =
-              typeof window.Products?.load === "function"
-                ? await window.Products.load()
-                : window.SV_DATA?.products || [];
-          } catch (error) {
-            console.warn("[Trang chủ] Không tải được sản phẩm:", error);
-          }
-          if (!Array.isArray(products)) products = [];
-          // Dataset chưa chứa doanh số: chỉ hiển thị gợi ý, không khẳng định thứ hạng thực tế.
-          document.getElementById("home-products-caption").textContent =
-            "Sản phẩm gợi ý (dữ liệu chưa có số lượt bán để xếp hạng).";
-          renderCards(productsHost, products);
-          renderCards(
-            salesHost,
-            products.filter(
-              (p) =>
-                typeof p.salePrice === "number" &&
-                p.salePrice >= 0 &&
-                p.salePrice < Number(p.price),
-            ),
-          );
-        }
-        document
-          .getElementById("home-newsletter-form")
-          ?.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const message =
-              "Đăng ký nhận tin đang là giao diện thử, chưa có hệ thống gửi email.";
-            document.getElementById("home-newsletter-status").textContent =
-              message;
-            if (typeof window.showToast === "function")
-              window.showToast(message, "info");
-          });
-        showCategories();
-        showProducts();
-      })();
-    </script>
+    <script src="js/pages/home.js"></script>
   </body>
 </html>
