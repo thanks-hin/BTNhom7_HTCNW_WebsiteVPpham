@@ -1,0 +1,28 @@
+/* Trang Chính sách và Hỏi đáp — dùng design tokens của nhóm */
+.sv-policy-page{color:var(--color-text)}
+.sv-policy-hero{max-width:850px;padding-block:var(--space-8)}
+.sv-policy-eyebrow{color:var(--color-primary);font-size:.78rem;font-weight:700;letter-spacing:.12em}
+.sv-policy-title,.sv-policy-section-title{font-family:"Playfair Display",Georgia,serif;color:var(--color-text)}
+.sv-policy-title{max-width:780px;font-size:clamp(2.15rem,5vw,3.4rem);line-height:1.12;margin-bottom:var(--space-4)}
+.sv-policy-intro{max-width:720px;color:var(--color-text-muted);font-size:1.08rem;line-height:1.8}
+.sv-policy-toc{position:sticky;top:var(--space-6);padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:var(--shadow-xs)}
+.sv-policy-toc-title{font-weight:700;margin-bottom:var(--space-3)}
+.sv-policy-toc-link{display:block;padding:.7rem .8rem;border-left:3px solid transparent;border-radius:0 var(--radius-sm) var(--radius-sm) 0;color:var(--color-text-muted);text-decoration:none;line-height:1.45;transition:color 160ms ease,background-color 160ms ease,border-color 160ms ease}
+.sv-policy-toc-link:hover,.sv-policy-toc-link:focus-visible{color:var(--color-primary);background:var(--color-bg-alt)}
+.sv-policy-toc-link.is-active{color:var(--color-primary);border-left-color:var(--color-primary);background:var(--color-primary-soft);font-weight:600}
+.sv-policy-section{scroll-margin-top:2rem;padding:0 0 var(--space-8);margin-bottom:var(--space-8);border-bottom:1px solid var(--color-border)}
+.sv-policy-section:last-child{margin-bottom:0}
+.sv-policy-section-title{font-size:clamp(1.55rem,3vw,2rem);margin-bottom:var(--space-4)}
+.sv-policy-copy{color:var(--color-text-muted);font-size:1rem;line-height:1.85}
+.sv-policy-copy p{margin-bottom:var(--space-4)}.sv-policy-copy p:last-child{margin-bottom:0}
+.sv-faq-section{scroll-margin-top:2rem}
+.sv-policy-accordion{--bs-accordion-color:var(--color-text);--bs-accordion-bg:var(--color-surface);--bs-accordion-border-color:var(--color-border);--bs-accordion-btn-color:var(--color-text);--bs-accordion-active-color:var(--color-primary);--bs-accordion-active-bg:var(--color-primary-soft);--bs-accordion-btn-focus-box-shadow:var(--shadow-focus);border-radius:var(--radius-lg);overflow:hidden}
+.sv-policy-accordion .accordion-item{border-color:var(--color-border)}
+.sv-policy-accordion .accordion-button{gap:var(--space-3);padding:1.1rem 1.25rem;font-weight:600;line-height:1.5}
+.sv-policy-accordion .accordion-button:not(.collapsed){box-shadow:none}
+.sv-policy-accordion .accordion-body{color:var(--color-text-muted);line-height:1.8;padding:1.1rem 1.25rem 1.35rem}
+.sv-policy-faq-group{display:inline-flex;align-items:center;padding:.25rem .55rem;border-radius:var(--radius-pill);color:var(--color-primary);background:var(--color-primary-soft);font-size:.72rem;font-weight:600;white-space:nowrap}
+.sv-policy-empty{color:var(--color-text-muted);padding:var(--space-4);border:1px dashed var(--color-border);border-radius:var(--radius-md)}
+@media(max-width:991.98px){.sv-policy-toc{position:static}.sv-policy-toc-link{display:inline-block;margin:.15rem;padding:.55rem .7rem;border:1px solid var(--color-border);border-radius:var(--radius-pill)}.sv-policy-toc-link.is-active{border-color:var(--color-primary)}.sv-policy-toc-title{margin-bottom:var(--space-2)}}
+@media(max-width:575.98px){.sv-policy-page{padding-top:var(--space-6)!important}.sv-policy-hero{padding-block:var(--space-4);margin-bottom:var(--space-6)!important}.sv-policy-title{font-size:2.1rem}.sv-policy-intro{font-size:1rem}.sv-policy-toc{padding:var(--space-3)}.sv-policy-section{padding-bottom:var(--space-6);margin-bottom:var(--space-6)}.sv-policy-accordion .accordion-button{align-items:flex-start;padding:1rem}.sv-policy-accordion .accordion-body{padding:1rem}}
+@media(prefers-reduced-motion:reduce){.sv-policy-toc-link{transition:none}}
