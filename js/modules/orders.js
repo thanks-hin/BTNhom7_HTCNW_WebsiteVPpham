@@ -427,7 +427,7 @@
   }
 
   function validatePaymentMethod(method) {
-    if (!["cod", "bank", "wallet"].includes(method)) {
+    if (!["cod", "bank", "ewallet"].includes(method)) {
       throw new Error("Phương thức thanh toán không hợp lệ.");
     }
 
@@ -448,7 +448,7 @@
     );
 
     var paymentMethod = validatePaymentMethod(
-      order.paymentMethod
+      order.payment
     );
 
     [
@@ -477,7 +477,7 @@
 
     return {
       shipping: shipping,
-      paymentMethod: paymentMethod
+      payment: paymentMethod
     };
   }
 
@@ -586,7 +586,7 @@
 
       shippingInfo: clone(checked.shipping),
 
-      paymentMethod: checked.paymentMethod,
+      payment: checked.payment,
 
       shippingMethod: isNonEmptyString(order.shippingMethod)
         ? order.shippingMethod.trim()

@@ -872,7 +872,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           var paymentMethod =
             document.querySelector(
-              'input[name="paymentMethod"]:checked'
+              'input[name="payment"]:checked'
             );
 
           var shippingMethod =
@@ -893,7 +893,7 @@ document.addEventListener("DOMContentLoaded", function () {
             shippingInfo: shippingInfo,
             address: shippingInfo,
 
-            paymentMethod:
+            payment:
               paymentMethod
                 ? paymentMethod.value
                 : "cod",
