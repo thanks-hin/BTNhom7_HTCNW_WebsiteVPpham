@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f56a5">
+
+  <!-- SEO. Điền canonical và og:url khi đã có link deploy chính thức. -->
+  <title>Blog góc học tập và mẹo văn phòng | Văn phòng phẩm SV</title>
+  <meta name="description"
+    content="Mẹo chọn sổ tay và bút viết, cách sắp xếp bàn học, ý tưởng ghi chép và gói quà sáng tạo từ Văn phòng phẩm SV. Đọc ngắn, dùng được ngay.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Văn phòng phẩm SV">
+  <meta property="og:title" content="Blog góc học tập và mẹo văn phòng | Văn phòng phẩm SV">
+  <meta property="og:description"
+    content="Mẹo học tập, ý tưởng ghi chép và cách dùng văn phòng phẩm gọn gàng hơn mỗi ngày.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image:alt" content="Văn phòng phẩm SV">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS: giữ đúng thứ tự (xem mục 8 Hướng dẫn kỹ thuật) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/tokens.css" rel="stylesheet">
+  <link href="css/bootstrap-override.css" rel="stylesheet">
+  <link href="css/base.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/pages/blog.css" rel="stylesheet">
+
+     <link rel="icon" href="assets/favicon.png" type="image/png">
+</head>
+
+<body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body" href="#main-content">Bỏ qua điều
+    hướng, đến nội dung chính</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container py-5">
+    <nav aria-label="Đường dẫn">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Blog</li>
+      </ol>
+    </nav>
+
+    <h1 class="mb-2">Nhật ký sáng tạo</h1>
+    <p class="text-secondary sv-blog__lead mb-4">Mẹo học tập, ý tưởng ghi chép và cách dùng văn phòng phẩm gọn gàng hơn
+      mỗi ngày.</p>
+
+    <!-- Bài nổi bật (bài mới nhất). Chỉ hiện khi chưa lọc hay tìm kiếm. -->
+    <section id="blog-featured" class="mb-5" aria-labelledby="blog-featured-title" hidden>
+      <article class="card sv-blog__featured">
+        <div class="row g-0">
+          <div class="col-lg-6">
+            <div class="sv-blog__cover sv-blog__cover--featured">
+              <img id="blog-featured-img" src="" alt="" width="800" height="450">
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card-body d-flex flex-column h-100 p-4 p-lg-5">
+              <p class="sv-blog__meta mb-3">
+                <span class="badge sv-blog__badge-featured">Bài nổi bật</span>
+                <span id="blog-featured-topic"></span>
+                <span aria-hidden="true">·</span>
+                <span id="blog-featured-read"></span>
+              </p>
+              <h2 id="blog-featured-title" class="h3 mb-3"></h2>
+              <p id="blog-featured-summary" class="text-secondary mb-4"></p>
+              <div class="mt-auto">
+                <a id="blog-featured-link" class="btn btn-primary" href="#" data-post="">Đọc bài viết →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Danh sách bài viết -->
+    <section aria-labelledby="blog-list-title">
+      <h2 id="blog-list-title" class="h3 mb-3 sv-blog__anchor">Bài viết mới</h2>
+
+      <div class="sv-blog__toolbar mb-3">
+        <div id="blog-topics" class="nav nav-pills sv-blog__topics" role="group" aria-label="Lọc theo chủ đề"></div>
+        <form id="blog-search-form" class="sv-blog__search" role="search" novalidate>
+          <label for="blog-search" class="visually-hidden">Tìm bài viết</label>
+          <input id="blog-search" class="form-control" type="search" placeholder="Tìm bài viết…" autocomplete="off">
+        </form>
+      </div>
+
+      <p id="blog-status" class="small text-secondary mb-3" role="status" aria-live="polite"></p>
+
+      <div id="blog-grid" class="row row-cols-1 row-cols-md-2 g-4 mb-4"></div>
+
+      <nav aria-label="Phân trang bài viết">
+        <ul id="blog-pagination" class="pagination justify-content-center flex-wrap"></ul>
+      </nav>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Hộp thoại đọc bài (Modal của Bootstrap) -->
+  <div class="modal fade" id="post-modal" tabindex="-1" aria-labelledby="post-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header align-items-start">
+          <div>
+            <p id="post-modal-meta" class="sv-blog__meta mb-1"></p>
+            <h2 id="post-modal-title" class="modal-title h4"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <div class="sv-blog__cover ratio ratio-16x9 mb-4">
+            <img id="post-modal-img" src="" alt="" width="800" height="450">
+          </div>
+          <div id="post-modal-content" class="sv-blog__content"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap bundle trước các script của dự án -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- 1. Tiện ích nền -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/validate.js"></script>
+  <script src="js/core/toast.js"></script>
+
+  <!-- 2. Dữ liệu (trước module) -->
+  <script src="js/data/products.data.js"></script>
+  <script src="js/data/categories.data.js"></script>
+  <script src="js/data/posts.data.js"></script>
+
+  <!-- 3. Module -->
+  <script src="js/modules/products.js"></script>
+  <script src="js/modules/cart.js"></script>
+  <script src="js/modules/coupons.js"></script>
+  <script src="js/modules/orders.js"></script>
+  <script src="js/modules/auth.js"></script>
+  <script src="js/modules/wishlist.js"></script>
+
+  <!-- 4. Bản giả (chỉ bù module chưa có) -->
+  <script src="js/core/stubs.js"></script>
+
+  <!-- 5. Thành phần dùng chung -->
+  <script src="js/components/product-card.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/footer.js"></script>
+
+  <!-- 6. Trang -->
+  <script src="js/pages/blog.js"></script>
+</body>
+
+</html>

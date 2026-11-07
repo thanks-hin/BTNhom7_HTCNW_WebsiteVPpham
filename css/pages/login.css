@@ -1,0 +1,18 @@
+/* login.css - chỉ phần Bootstrap/components.css không có (tiền tố sv-login) */
+.sv-login { padding-top: 2rem; padding-bottom: 3rem; }
+.sv-login__card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .75rem;
+  background: var(--bs-body-bg);
+}
+.sv-login__kicker { color: var(--bs-secondary-color); font-weight: 600; }
+.sv-login__title { font-family: "Playfair Display", serif; font-weight: 600; }
+.sv-login__tabs .nav-link { flex: 1; text-align: center; }
+.sv-login__tabs { flex-wrap: nowrap; }
+@media (max-width: 575.98px) {
+  .sv-login { padding-top: 1rem; }
+  .sv-login__card { padding: 1.25rem; border-radius: .5rem; }
+}

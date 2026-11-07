@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f56a5">
+
+  <!-- SEO -->
+  <title>Liên hệ với NÉT Stationery | Văn phòng phẩm SV</title>
+  <meta name="description" content="Liên hệ với NÉT Stationery để được hỗ trợ về sản phẩm, đơn hàng, cửa hàng hoặc các thắc mắc chung về văn phòng phẩm học tập và sáng tạo.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="NÉT Stationery">
+  <meta property="og:title" content="Liên hệ | NÉT Stationery">
+  <meta property="og:description" content="Kết nối với NÉT Stationery để nhận hỗ trợ nhanh chóng về sản phẩm và đơn hàng của bạn.">
+  <meta property="og:image" content="./assets/logo.png">
+  <meta property="og:image:alt" content="Văn phòng phẩm SV">
+
+  <!-- Font chữ của nhóm -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS: giữ đúng thứ tự để theme của nhóm ghi đè Bootstrap -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/tokens.css" rel="stylesheet">
+  <link href="css/bootstrap-override.css" rel="stylesheet">
+  <link href="css/base.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body" href="#main-content">Bỏ qua điều hướng, đến nội dung chính</a>
+
+  <!-- header.js sẽ tự chèn nội dung đầu trang vào đây -->
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container py-5">
+    <!-- Đường dẫn (Breadcrumb) -->
+    <nav aria-label="Đường dẫn trang" class="mb-4">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Liên hệ</li>
+      </ol>
+    </nav>
+
+    <!-- Tiêu đề trang -->
+    <section class="mb-5" aria-labelledby="page-title">
+      <p class="text-uppercase small fw-semibold text-secondary mb-2">Kết nối cùng NÉT</p>
+      <h1 id="page-title" class="display-6 fw-bold mb-3">Liên hệ với chúng tôi</h1>
+      <p class="lead text-secondary" style="max-width: var(--measure);">Bạn cần hỗ trợ chọn sản phẩm, giải đáp về đơn hàng hay góp ý cho góc học tập? Đội ngũ NÉT luôn sẵn sàng lắng nghe bạn.</p>
+    </section>
+
+    <div class="row g-5">
+      <!-- Cột trái: Form liên hệ -->
+      <section class="col-12 col-lg-7" aria-labelledby="contact-form-title">
+        <div class="card border-0 shadow-sm p-4 p-md-5 h-100">
+          <h2 id="contact-form-title" class="h4 mb-3">Gửi tin nhắn cho NÉT</h2>
+          <p class="text-secondary small mb-4">Điền thông tin bên dưới, chúng tôi sẽ phản hồi qua email hoặc số điện thoại trong thời gian sớm nhất.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="mb-3">
+              <label for="contact-name" class="form-label fw-semibold">Họ và tên của bạn</label>
+              <!-- Thêm name="name", pattern kiểm tra tối thiểu 2 từ (có khoảng trắng ở giữa) -->
+              <input type="text" class="form-control" id="contact-name" name="name" placeholder="Ví dụ: Nguyễn Thị Ý" required pattern=".*\s+.*">
+              <div class="invalid-feedback">Vui lòng nhập họ tên đầy đủ (tối thiểu 2 từ).</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="contact-email" class="form-label fw-semibold">Địa chỉ Email</label>
+              <input type="email" class="form-control" id="contact-email" name="email" placeholder="name@gmail.com" required>
+              <div class="invalid-feedback">Vui lòng nhập địa chỉ email hợp lệ.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="contact-phone" class="form-label fw-semibold">Số điện thoại <span class="text-body-secondary fw-normal">(Không bắt buộc)</span></label>
+              <!-- Thêm name="phone", inputmode="tel" và pattern nới lỏng cho phép khoảng trắng -->
+              <input type="tel" class="form-control" id="contact-phone" name="phone" placeholder="Ví dụ: 0901 234 567" inputmode="tel" pattern="(0|\+84)[\s0-9]{9,12}">
+              <div class="invalid-feedback">Số điện thoại gồm 10 số, bắt đầu bằng 0 (hoặc +84).</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="contact-subject" class="form-label fw-semibold">Chủ đề cần hỗ trợ</label>
+              <select id="contact-subject" name="subject" class="form-select" required>
+                <option value="" selected disabled>Chọn chủ đề...</option>
+                <option value="order">Hỗ trợ đơn hàng & Vận chuyển</option>
+                <option value="product">Tư vấn sản phẩm, sổ tay, bút viết</option>
+                <option value="cooperation">Hợp tác & Góp ý</option>
+                <option value="other">Vấn đề khác</option>
+              </select>
+              <div class="invalid-feedback">Vui lòng chọn chủ đề liên hệ.</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="contact-message" class="form-label fw-semibold">Nội dung tin nhắn</label>
+              <textarea class="form-control" id="contact-message" name="message" rows="4" placeholder="Nhập chi tiết thắc mắc hoặc yêu cầu của bạn..." required></textarea>
+              <div class="invalid-feedback">Vui lòng nhập nội dung tin nhắn.</div>
+            </div>
+
+            <div id="contact-alert" class="alert d-none mb-3" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100" id="contact-submit">Gửi tin nhắn →</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Cột phải: Thông tin liên hệ & Bản đồ -->
+      <section class="col-12 col-lg-5" aria-labelledby="contact-info-title">
+        <div class="d-flex flex-column gap-4 h-100">
+          <!-- Hộp thông tin -->
+          <div class="card border-0 shadow-sm p-4">
+            <h2 id="contact-info-title" class="h5 mb-3">Thông tin cửa hàng</h2>
+            <ul class="list-unstyled d-grid gap-3 text-secondary mb-0">
+              <li class="d-flex align-items-start gap-2">
+                <span class="text-primary fw-bold" aria-hidden="true">📍</span>
+                <span><strong>Địa chỉ:</strong> 12 Nguyễn Văn Bảo, Phường 4, Quận Gò Vấp, TP. Hồ Chí Minh</span>
+              </li>
+              <li class="d-flex align-items-start gap-2">
+                <span class="text-primary fw-bold" aria-hidden="true">📞</span>
+                <span><strong>Điện thoại:</strong> 0901 234 567</span>
+              </li>
+              <li class="d-flex align-items-start gap-2">
+                <span class="text-primary fw-bold" aria-hidden="true">✉️</span>
+                <span><strong>Email:</strong> support@netstationery.vn</span>
+              </li>
+              <li class="d-flex align-items-start gap-2">
+                <span class="text-primary fw-bold" aria-hidden="true">🕒</span>
+                <span><strong>Giờ làm việc:</strong> Thứ Hai – Chủ Nhật: 8:00 – 17:30</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Khung bản đồ Google Maps-->
+          <div class="card border-0 shadow-sm overflow-hidden flex-grow-1" style="min-height: 300px;">
+            <div class="ratio ratio-16x9 h-100 bg-body-secondary">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.8582379826516!2d106.68427047458489!3d10.822158889329485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174deb3ef536f31%3A0x8b7bb8b7c956157b!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBDw7RuZyBuZ2hp4buHcCBUUC5IQ00!5e0!3m2!1svi!2s!4v1793982636230!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Bản đồ vị trí cửa hàng NÉT Stationery">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- footer.js sẽ tự chèn nội dung chân trang vào đây -->
+  <footer id="site-footer"></footer>
+
+  <!-- Thông báo Toast -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Bootstrap bundle -->
+  <script src="js/core/bootstrap.bundle.min.js"></script>
+
+  <!-- 1. Tiện ích nền -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/validate.js"></script>
+  <script src="js/core/toast.js"></script>
+  <!-- 2. Thành phần dùng chung -->
+  <script src="js/components/header.js"></script>
+  <script src="js/components/footer.js"></script>
+  <!-- Script xử lý form liên hệ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-form');
+      const alertBox = document.getElementById('contact-alert');
+      const phoneInput = document.getElementById('contact-phone');
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault(); // Loại bỏ e.stopPropagation() thừa 
+
+        // Xử lý loại bỏ khoảng trắng thừa của số điện thoại
+        if (phoneInput && phoneInput.value) {
+          phoneInput.value = phoneInput.value.replace(/\s+/g, '');
+        }
+        
+        // Kiểm tra tính hợp lệ của form theo chuẩn Bootstrap
+        if (!form.checkValidity()) {
+          form.classList.add('was-validated');
+          return;
+        }
+
+        form.classList.add('was-validated');
+
+        // Giả lập gửi thành công
+        const submitBtn = document.getElementById('contact-submit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang gửi...';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Gửi tin nhắn →';
+          
+          if (typeof window.showToast === 'function') {
+            window.showToast('Gửi tin nhắn thành công! NÉT sẽ sớm liên hệ lại với bạn.', 'success');
+          } else {
+            alertBox.className = 'alert alert-success mb-3';
+            alertBox.textContent = 'Gửi tin nhắn thành công! NÉT sẽ sớm liên hệ lại với bạn.';
+            alertBox.classList.remove('d-none');
+          }
+
+          form.reset();
+          form.classList.remove('was-validated');
+        }, 800);
+      });
+    });
+  </script>
+</body>
+</html>

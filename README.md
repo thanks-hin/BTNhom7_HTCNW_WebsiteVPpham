@@ -41,7 +41,7 @@ Website giới thiệu, bán văn phòng phẩm trực tuyến (12 trang), xây 
 
 > Nên chạy bằng Live Server để mọi người thấy kết quả giống nhau. Dữ liệu sản phẩm nằm trong các file `.js` ở `js/data/` (không dùng file `.json`, không dùng `fetch`). Chi tiết xem mục 1 và mục 4 của [Hướng dẫn kỹ thuật](docs/HUONG-DAN-KY-THUAT.md#cach-chay).
 >
-> Máy cũng cần có Internet, vì Bootstrap và font chữ được nạp từ mạng.
+> Máy cũng cần có Internet, vì font chữ được nạp từ mạng.
 
 ---
 

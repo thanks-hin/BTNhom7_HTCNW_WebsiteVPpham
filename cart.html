@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f56a5">
+
+  <!-- SEO. Điền canonical và og:url khi đã có link deploy chính thức. -->
+  <title>Giỏ hàng | Văn phòng phẩm SV</title>
+  <meta name="description"
+    content="Xem lại sản phẩm trong giỏ, đổi số lượng, nhập mã giảm giá và theo dõi mức miễn phí vận chuyển trước khi thanh toán tại Văn phòng phẩm SV.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Văn phòng phẩm SV">
+  <meta property="og:title" content="Giỏ hàng | Văn phòng phẩm SV">
+  <meta property="og:description"
+    content="Xem lại giỏ hàng, nhập mã giảm giá và thanh toán nhanh tại Văn phòng phẩm SV.">
+    <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image:alt" content="Văn phòng phẩm SV">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS: giữ đúng thứ tự (xem mục 8 Hướng dẫn kỹ thuật) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/tokens.css" rel="stylesheet">
+  <link href="css/bootstrap-override.css" rel="stylesheet">
+  <link href="css/base.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/product-card.css" rel="stylesheet"><!-- thẻ sản phẩm gợi ý ở giỏ trống -->
+  <link href="css/pages/cart.css" rel="stylesheet">
+
+      <link rel="icon" href="assets/favicon.png" type="image/png">
+</head>
+
+<body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body" href="#main-content">Bỏ qua điều
+    hướng, đến nội dung chính</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container py-5">
+    <nav aria-label="Đường dẫn">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+      </ol>
+    </nav>
+
+    <h1 class="mb-4">Giỏ hàng</h1>
+
+    <ol class="sv-cart-steps mb-4" aria-label="Các bước đặt hàng">
+      <li class="sv-cart-steps__item is-current" aria-current="step">1. Giỏ hàng</li>
+      <li class="sv-cart-steps__item">2. Thanh toán</li>
+      <li class="sv-cart-steps__item">3. Hoàn tất</li>
+    </ol>
+
+    <p id="cart-loading" class="text-secondary" role="status">Đang tải giỏ hàng…</p>
+
+    <!-- Giỏ trống -->
+    <section id="cart-empty" hidden aria-labelledby="cart-empty-title">
+      <div class="card text-center p-4 p-md-5 mb-5">
+        <h2 id="cart-empty-title" class="h3">Giỏ hàng của bạn đang trống</h2>
+        <p class="text-secondary mx-auto mb-4 sv-cart__measure">Chưa có sản phẩm nào trong giỏ. Chọn vài món bạn thích
+          rồi quay lại đây để thanh toán.</p>
+        <div><a class="btn btn-primary" href="products.html">Khám phá sản phẩm →</a></div>
+      </div>
+      <section id="cart-suggest" hidden aria-labelledby="cart-suggest-title">
+        <h2 id="cart-suggest-title" class="h4 mb-3">Có thể bạn sẽ thích</h2>
+        <div id="cart-suggest-list" class="row row-cols-2 row-cols-xl-4 g-3"></div>
+      </section>
+    </section>
+
+    <!-- Giỏ có hàng -->
+    <div id="cart-content" class="row g-4" hidden>
+      <section class="col-12 col-lg-8" aria-labelledby="cart-items-title">
+        <h2 id="cart-items-title" class="h4 mb-3">Sản phẩm trong giỏ (<span id="cart-count">0</span>)</h2>
+        <div id="cart-items" class="d-grid gap-3 mb-4"></div>
+        <a class="btn btn-secondary" href="products.html">← Tiếp tục mua sắm</a>
+      </section>
+
+      <aside class="col-12 col-lg-4" aria-labelledby="cart-summary-title">
+        <div class="card sv-cart__summary sticky-lg-top">
+          <div class="card-body">
+            <h2 id="cart-summary-title" class="h4 mb-3">Tóm tắt đơn hàng</h2>
+
+            <div class="mb-3">
+              <div class="progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0"
+                aria-valuemax="100" aria-valuenow="0" id="freeship-progress">
+                <div class="progress-bar" id="freeship-bar" style="width:0%"></div>
+              </div>
+              <p class="small text-secondary mt-2 mb-0" id="freeship-text"></p>
+            </div>
+
+            <dl class="sv-cart__totals mb-3" aria-live="polite">
+              <div>
+                <dt>Tạm tính</dt>
+                <dd id="sum-subtotal">0đ</dd>
+              </div>
+              <div id="sum-discount-row" hidden>
+                <dt id="sum-discount-label">Giảm giá</dt>
+                <dd id="sum-discount" class="text-success">0đ</dd>
+              </div>
+              <div>
+                <dt>Vận chuyển</dt>
+                <dd id="sum-shipping">Tính ở bước thanh toán</dd>
+              </div>
+              <div class="sv-cart__totals-final">
+                <dt id="sum-total-label">Tổng cộng</dt>
+                <dd id="sum-total">0đ</dd>
+              </div>
+            </dl>
+
+            <form id="coupon-form" class="mb-3" novalidate>
+              <label for="coupon-input" class="form-label fw-semibold">Mã giảm giá</label>
+              <div class="input-group">
+                <input id="coupon-input" class="form-control" type="text" placeholder="Nhập mã" autocomplete="off"
+                  aria-describedby="coupon-message">
+                <button class="btn btn-outline-primary" type="submit">Áp dụng</button>
+              </div>
+              <p id="coupon-message" class="small mt-2 mb-0" role="status"></p>
+              <p id="coupon-applied" class="small mt-2 mb-0" hidden>
+                Đang dùng mã <strong id="coupon-applied-code"></strong>
+                <button type="button" class="btn btn-link btn-sm p-0 ms-1 align-baseline" id="coupon-remove">Bỏ
+                  mã</button>
+              </p>
+            </form>
+
+            <a id="checkout-link" class="btn sv-btn-accent w-100" href="checkout.html">Tiếp tục thanh toán →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Bootstrap bundle trước các script của dự án -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- 1. Tiện ích nền -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/validate.js"></script>
+  <script src="js/core/toast.js"></script>
+
+  <!-- 2. Dữ liệu (trước module) -->
+  <script src="js/data/products.data.js"></script>
+  <script src="js/data/categories.data.js"></script>
+  <script src="js/data/coupons.data.js"></script>
+  <script src="js/data/shipping.data.js"></script>
+
+  <!-- 3. Module -->
+  <script src="js/modules/products.js"></script>
+  <script src="js/modules/cart.js"></script>
+  <script src="js/modules/coupons.js"></script>
+  <script src="js/modules/pricing.js"></script>
+  <script src="js/modules/orders.js"></script>
+  <script src="js/modules/auth.js"></script>
+  <script src="js/modules/wishlist.js"></script>
+
+  <!-- 4. Bản giả (chỉ bù module chưa có) -->
+  <script src="js/core/stubs.js"></script>
+
+  <!-- 5. Thành phần dùng chung -->
+  <script src="js/components/product-card.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/footer.js"></script>
+
+  <!-- 6. Trang -->
+  <script src="js/pages/cart-page.js"></script>
+</body>
+
+</html>
