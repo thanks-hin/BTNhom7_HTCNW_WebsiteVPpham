@@ -46,7 +46,12 @@
     if (button) {
       button.textContent = chosen === "dark" ? "☀" : "☾";
       button.setAttribute("aria-pressed", String(chosen === "dark"));
-      // other label/title updates...
+      const label =
+        chosen === "dark"
+          ? "Chuyển sang giao diện sáng"
+          : "Chuyển sang giao diện tối";
+      button.setAttribute("aria-label", label);
+      button.title = label;
     }
   }
 
@@ -65,10 +70,25 @@
     });
   }
   function refreshUser() {
-    const user = stored("sv_user", null);
+    let user = null;
+    try {
+      // Auth trong stubs.js luôn trả tài khoản mẫu; chỉ dùng current khi có phiên thật.
+      const hasSession =
+        stored("sv_session", null) || sessionStorage.getItem("sv_session");
+      user =
+        hasSession && typeof window.Auth?.current === "function"
+          ? window.Auth.current()
+          : stored("sv_user", null);
+    } catch (error) {
+      console.warn("[Header] Không đọc được tài khoản:", error);
+    }
     const loggedIn = Boolean(user && typeof user === "object" && user.id);
     document.querySelectorAll("[data-sv-account-link]").forEach((el) => {
       el.setAttribute("href", loggedIn ? "account.html" : "login.html");
+      el.setAttribute(
+        "aria-label",
+        loggedIn ? "Mở tài khoản" : "Đăng nhập hoặc đăng ký",
+      );
     });
     const label = document.getElementById("sv-account-label");
     if (label)
@@ -134,7 +154,7 @@
     host.innerHTML = `
       <div class="sv-header__main py-3">
         <div class="container d-flex flex-wrap align-items-center gap-3">
-          <a class="sv-header__brand text-decoration-none" href="index.html" aria-label="Về trang chủ NÉT Stationery"><span class="sv-header__brand-symbol" aria-hidden="true">N</span><span><strong>NÉT</strong><small>STATIONERY</small></span></a>
+          <a class="sv-header__brand text-decoration-none" href="index.html" aria-label="Về trang chủ NÉT Stationery"><img class="sv-header__logo" src="assets/logo.png" alt="" width="48" height="48"><span><strong>NÉT</strong><small>STATIONERY</small></span></a>
           <form class="sv-header__search d-flex position-relative flex-grow-1 order-3 order-lg-0" action="products.html" method="get" role="search">
             <label class="visually-hidden" for="sv-search-input">Tìm sản phẩm</label>
             <input id="sv-search-input" type="search" class="form-control" name="q" autocomplete="off" placeholder="Tìm sổ, bút, dụng cụ học tập...">
@@ -144,8 +164,8 @@
           <div class="sv-header__actions d-flex align-items-center gap-2 ms-auto order-2 order-lg-0">
             <a class="btn btn-outline-secondary sv-header__action" data-sv-account-link href="login.html"><span aria-hidden="true">♙</span><span id="sv-account-label" class="d-none d-xl-inline">Tài khoản</span></a>
             <a class="btn btn-outline-secondary sv-header__action" href="cart.html" aria-label="Mở giỏ hàng"><span aria-hidden="true">▣</span><span class="d-none d-xl-inline">Giỏ hàng</span><span class="badge text-bg-primary ms-1" data-sv-cart-count>0</span></a>
-            <button type="button" id="sv-theme-toggle" class="btn btn-outline-secondary sv-header__theme" aria-pressed="false">☾</button>
-            <button class="navbar-toggler d-lg-none btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#sv-nav-content" aria-controls="sv-nav-content" aria-expanded="false" aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
+            <button type="button" id="sv-theme-toggle" class="btn btn-outline-secondary sv-header__theme" aria-pressed="false" aria-label="Chuyển giao diện">☾</button>
+            <button class="navbar-toggler d-lg-none btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#sv-nav-content" aria-controls="sv-nav-content" aria-expanded="false" aria-label="Mở menu"><span aria-hidden="true">☰</span></button>
           </div>
         </div>
       </div>
@@ -172,8 +192,12 @@
   document.addEventListener("cart:changed", refreshCart);
   document.addEventListener("auth:changed", refreshUser);
   window.addEventListener("storage", (event) => {
-    if (event.key === "sv_cart") refreshCart();
-    if (event.key === "sv_user") refreshUser();
+    if (event.key === "sv_cart" || event.key === null) refreshCart();
+    if (
+      ["sv_user", "sv_session", "sv_users"].includes(event.key) ||
+      event.key === null
+    )
+      refreshUser();
     if (event.key === "sv_theme") applyTheme(readTheme());
   });
   if (document.readyState === "loading")
