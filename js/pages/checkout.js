@@ -898,13 +898,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? paymentMethod.value
                 : "cod",
 
-            // payment:
-            //   paymentMethod &&
-            //   paymentMethod.value === "wallet"
-            //     ? "ewallet"
-            //     : paymentMethod
-            //       ? paymentMethod.value
-            //       : "cod",
 
             shippingMethod:
               shippingMethod
