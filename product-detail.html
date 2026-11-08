@@ -23,7 +23,13 @@
 </head>
 <body>
   <a class="visually-hidden-focusable" href="#main-content">Đến nội dung chính</a>
-  <header id="site-header"></header>
+  <header id="site-header">
+    <nav class="container py-3 d-flex flex-wrap gap-3" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="products.html">Danh mục sản phẩm</a>
+      <a href="cart.html">Giỏ hàng</a>
+    </nav>
+  </header>
   <main id="main-content" class="container py-4 py-md-5" aria-live="polite">
     <p role="status">Đang tải sản phẩm…</p>
   </main>
@@ -44,7 +50,6 @@
   <script src="js/modules/cart.js"></script>
   <script src="js/modules/auth.js"></script>
   <script src="js/modules/wishlist.js"></script>
-  <script src="js/core/stubs.js"></script>
   <script src="js/components/product-card.js"></script>
   <script src="js/components/header.js"></script>
   <script src="js/pages/product-detail.js"></script>

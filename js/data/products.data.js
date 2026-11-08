@@ -150,7 +150,7 @@ window.SV_DATA.products = [
     "category": "but-viet",
     "brand": "Hồng Hà",
     "price": 45000,
-    "salePrice": null,
+    "salePrice": 36000,
     "stock": 50,
     "images": [
       "assets/images/products/_chua-gan-ma/butmuc2.jpg"
@@ -205,7 +205,7 @@ window.SV_DATA.products = [
     "category": "so-vo",
     "brand": "Deli",
     "price": 60000,
-    "salePrice": null,
+    "salePrice": 48000,
     "stock": 54,
     "images": [
       "assets/images/products/_chua-gan-ma/long1.jpg"
@@ -311,7 +311,7 @@ window.SV_DATA.products = [
     "category": "giay-in",
     "brand": "Double A",
     "price": 78000,
-    "salePrice": null,
+    "salePrice": 62400,
     "stock": 62,
     "images": [
       "assets/images/products/_chua-gan-ma/giaykt1.jpg"
@@ -467,7 +467,7 @@ window.SV_DATA.products = [
     "category": "dung-cu",
     "brand": "Deli",
     "price": 28000,
-    "salePrice": null,
+    "salePrice": 22400,
     "stock": 74,
     "images": [
       "assets/images/products/dung-cu/SP018-1.jpg"
@@ -597,7 +597,7 @@ window.SV_DATA.products = [
     "category": "bia-file",
     "brand": "Deli",
     "price": 32000,
-    "salePrice": null,
+    "salePrice": 25600,
     "stock": 84,
     "images": [
       "assets/images/products/_chua-gan-ma/bia2.jpg"
@@ -702,7 +702,7 @@ window.SV_DATA.products = [
     "brand": "Thiên Long",
     "price": 7000,
     "salePrice": null,
-    "stock": 92,
+    "stock": 0,
     "images": [
       "assets/images/products/_chua-gan-ma/thuoc.jpg"
     ],
@@ -727,7 +727,7 @@ window.SV_DATA.products = [
     "category": "dung-cu-hoc-tap",
     "brand": "Deli",
     "price": 35000,
-    "salePrice": null,
+    "salePrice": 28000,
     "stock": 94,
     "images": [
       "assets/images/products/_chua-gan-ma/compa1.jpg"
@@ -831,7 +831,7 @@ window.SV_DATA.products = [
     "category": "my-thuat",
     "brand": "Thiên Long",
     "price": 55000,
-    "salePrice": null,
+    "salePrice": 44000,
     "stock": 102,
     "images": [
       "assets/images/products/_chua-gan-ma/chixanh.jpg"
@@ -987,7 +987,7 @@ window.SV_DATA.products = [
     "category": "thiet-bi",
     "brand": "Deli",
     "price": 120000,
-    "salePrice": null,
+    "salePrice": 96000,
     "stock": 114,
     "images": [
       "assets/images/products/_chua-gan-ma/maytinh1.png"
@@ -1014,7 +1014,7 @@ window.SV_DATA.products = [
     "brand": "Casio",
     "price": 350000,
     "salePrice": null,
-    "stock": 0,
+    "stock": 116,
     "images": [
       "assets/images/products/_chua-gan-ma/maytinh2.png"
     ],

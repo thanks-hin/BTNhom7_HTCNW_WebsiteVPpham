@@ -1,6 +1,6 @@
 # Phần việc của Vỹ
 
-Đã bổ sung 40 sản phẩm, 8 danh mục, API `Products` và trang `product-detail.html` theo wireframe. Dữ liệu có 8 món giảm giá và 2 món hết hàng; các giá và điểm đánh giá phục vụ minh họa bài tập.
+Đã bổ sung 40 sản phẩm, 8 danh mục, API `Products` và trang `product-detail.html` theo wireframe. Dữ liệu có 16 món giảm giá, hai món hết hàng là `SP003` và `SP027`. Giá và điểm đánh giá dùng để minh họa bài tập. API hỗ trợ tìm theo tên, thương hiệu và nhãn bằng từ khóa có dấu hoặc không dấu.
 
 Trang nhận `?slug=` và `?id=` (tương thích thẻ sản phẩm hiện tại), có thư viện ảnh, Modal phóng to, chọn màu/số lượng, thêm giỏ thật, lưu yêu thích, tab Bootstrap, sản phẩm liên quan, lịch sử `sv_recent` và SEO theo sản phẩm. Mua ngay thêm món thành công rồi mở giỏ hàng vì trang thanh toán chưa có trong checkout hiện tại.
 
