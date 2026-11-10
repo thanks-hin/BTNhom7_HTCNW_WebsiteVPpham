@@ -1,0 +1,10 @@
+.sv-detail__image { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--color-surface); }
+.sv-detail__thumb { width: 4.5rem; aspect-ratio: 1; padding: var(--space-1); }
+.sv-detail__thumb img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.sv-detail__thumb[aria-pressed="true"] { outline: 2px solid var(--color-primary); }
+.sv-detail__price { color: var(--color-primary); font-size: var(--text-2xl, 2rem); font-weight: 700; }
+.sv-detail__quantity { max-width: 12rem; }
+.sv-detail__quantity input { min-width: 0; }
+.sv-detail__commitment { background: var(--color-bg-alt); border-radius: var(--radius-md); padding: var(--space-4); }
+.sv-detail__gallery { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.sv-detail__tabs { overflow-wrap: anywhere; }

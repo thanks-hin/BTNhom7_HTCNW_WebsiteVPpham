@@ -99,4 +99,26 @@
       "Đăng ký thành công"
     );
   });
+
+  // Nút hiện/ẩn mật khẩu cho mọi ô mật khẩu
+  document.querySelectorAll('input[type="password"]').forEach((input) => {
+    const feedback = input.nextElementSibling;
+    const group = document.createElement("div");
+    group.className = "input-group has-validation";
+    input.parentNode.insertBefore(group, input);
+    group.appendChild(input);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-outline-secondary";
+    btn.textContent = "Hiện";
+    btn.setAttribute("aria-label", "Hiện mật khẩu");
+    btn.addEventListener("click", () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Ẩn" : "Hiện";
+      btn.setAttribute("aria-label", show ? "Ẩn mật khẩu" : "Hiện mật khẩu");
+    });
+    group.appendChild(btn);
+    if (feedback && feedback.classList.contains("invalid-feedback")) group.appendChild(feedback);
+  });
 })();
