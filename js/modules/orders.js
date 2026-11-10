@@ -723,6 +723,13 @@
       return null;
     }
 
+    if (
+      status === "cancelled" &&
+      orders[index].status !== "pending"
+    ) {
+      return null;
+    }
+
     orders[index].status = status;
 
     saveOrders(orders);
