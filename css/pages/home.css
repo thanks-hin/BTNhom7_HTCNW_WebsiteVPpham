@@ -286,23 +286,6 @@
   background: var(--color-primary-soft);
   padding: clamp(2rem, 5vw, 4rem);
 }
-.sv-home-footer {
-  background: var(--color-bg-alt);
-  border-top: 1px solid var(--color-border);
-  padding-block: 3.5rem 1.5rem;
-}
-.sv-home-footer a {
-  color: var(--color-text-muted);
-  text-decoration: none;
-}
-.sv-home-footer a:hover {
-  color: var(--color-primary);
-}
-.sv-home-footer__brand {
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 700;
-}
 @media (max-width: 991.98px) {
   .sv-category-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -5,35 +5,43 @@
 
     if (!footer) return;
 
+    footer.className = "sv-home-footer";
     footer.innerHTML = `
-      <div class="sv-footer">
-        <div class="container py-4">
-          <div class="row g-4">
-            <div class="col-md-4">
-              <h5>Văn phòng phẩm</h5>
-              <p>Đồng hành cùng bạn trong học tập và công việc.</p>
-            </div>
-
-            <div class="col-md-4">
-              <h5>Liên kết nhanh</h5>
-              <ul class="list-unstyled">
-                <li><a href="index.html">Trang chủ</a></li>
-                <li><a href="products.html">Sản phẩm</a></li>
-                <li><a href="promotions.html">Khuyến mãi</a></li>
-              </ul>
-            </div>
-
-            <div class="col-md-4">
-              <h5>Liên hệ</h5>
-              <p>Hỗ trợ khách hàng và giải đáp thắc mắc.</p>
-            </div>
+      <div class="container">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          <div class="col">
+            <h2 class="sv-home-footer__brand">NÉT · Stationery</h2>
+            <p class="small sv-home__muted">
+              Văn phòng phẩm cho những ý tưởng mới.
+            </p>
           </div>
-
-          <hr>
-          <p class="text-center mb-0">
-            © ${new Date().getFullYear()} Văn phòng phẩm. All rights reserved.
-          </p>
+          <div class="col">
+            <h3 class="h6">Khám phá</h3>
+            <ul class="list-unstyled d-grid gap-2 small">
+              <li><a href="products.html">Sản phẩm</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="h6">Hỗ trợ</h3>
+            <ul class="list-unstyled d-grid gap-2 small">
+              <li><a href="contact.html">Liên hệ</a></li>
+              <li><a href="policy.html">Chính sách và hỏi đáp</a></li>
+              <li><a href="account.html">Theo dõi đơn hàng</a></li>
+              <li><a href="sitemap.html">Sơ đồ trang web</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="h6">Kết nối cùng NÉT</h3>
+            <p class="small sv-home__muted">
+              Các kênh liên hệ chính thức sẽ được nhóm cập nhật.
+            </p>
+          </div>
         </div>
+        <hr>
+        <p class="small sv-home__muted mb-0">
+          © NÉT Stationery · Dự án học tập.
+        </p>
       </div>
     `;
   }
