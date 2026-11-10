@@ -9,7 +9,7 @@
   background: var(--bs-body-bg);
 }
 .sv-login__kicker { color: var(--bs-secondary-color); font-weight: 600; }
-.sv-login__title { font-family: "Playfair Display", serif; font-weight: 600; }
+.sv-login__title { font-weight: 600; } /* phông tiêu đề lấy từ bootstrap-override.css */
 .sv-login__tabs .nav-link { flex: 1; text-align: center; }
 .sv-login__tabs { flex-wrap: nowrap; }
 @media (max-width: 575.98px) {

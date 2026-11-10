@@ -7,7 +7,7 @@
     <title>Tài khoản | NÉT Stationery – Văn phòng phẩm SV</title>
     <meta
       name="description"
-      content="Xem thông tin cá nhân, theo dõi đơn hàng và danh sách sản phẩm yêu thích của bạn tại NÉT Stationery."
+      content="Quản lý thông tin cá nhân, theo dõi đơn hàng, sản phẩm yêu thích và sổ địa chỉ tại NÉT Stationery."
     />
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Tài khoản | NÉT Stationery" />
     <meta
       property="og:description"
-      content="Quản lý thông tin, đơn hàng và sản phẩm yêu thích của bạn."
+      content="Quản lý thông tin, đơn hàng, yêu thích và địa chỉ của bạn."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="css/bootstrap-override.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/product-card.css" />
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="css/pages/account.css" />
   </head>
@@ -44,41 +45,117 @@
       <p class="sv-account__kicker mb-2">Của bạn</p>
       <h1 class="sv-account__title mb-4">Tài khoản</h1>
 
-      <!-- Chưa đăng nhập -->
-      <section id="account-guest" class="sv-account__guest d-none" aria-live="polite">
-        <h2 class="h5">Bạn chưa đăng nhập</h2>
-        <p class="sv-account__muted">
-          Đăng nhập để xem đơn hàng và danh sách yêu thích.
-        </p>
-        <a href="login.html" class="btn btn-primary">Đăng nhập hoặc đăng ký →</a>
-      </section>
+      <ul class="nav nav-tabs sv-account__tabs" id="account-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-info" data-bs-toggle="tab" data-bs-target="#pane-info" type="button" role="tab" aria-controls="pane-info" aria-selected="true">Thông tin</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-orders" data-bs-toggle="tab" data-bs-target="#pane-orders" type="button" role="tab" aria-controls="pane-orders" aria-selected="false">Đơn hàng</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-wishlist" data-bs-toggle="tab" data-bs-target="#pane-wishlist" type="button" role="tab" aria-controls="pane-wishlist" aria-selected="false">Yêu thích <span id="wishlist-count" class="badge text-bg-secondary">0</span></button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-address" data-bs-toggle="tab" data-bs-target="#pane-address" type="button" role="tab" aria-controls="pane-address" aria-selected="false">Sổ địa chỉ</button>
+        </li>
+      </ul>
 
-      <!-- Đã đăng nhập -->
-      <div id="account-main" class="d-none">
-        <ul class="nav nav-tabs sv-account__tabs" id="account-tabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="tab-info" data-bs-toggle="tab" data-bs-target="#pane-info" type="button" role="tab" aria-controls="pane-info" aria-selected="true">Thông tin</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-orders" data-bs-toggle="tab" data-bs-target="#pane-orders" type="button" role="tab" aria-controls="pane-orders" aria-selected="false">Đơn hàng</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-wishlist" data-bs-toggle="tab" data-bs-target="#pane-wishlist" type="button" role="tab" aria-controls="pane-wishlist" aria-selected="false">Yêu thích <span id="wishlist-count" class="badge text-bg-secondary">0</span></button>
-          </li>
-        </ul>
-
-        <div class="tab-content pt-4">
-          <div class="tab-pane fade show active" id="pane-info" role="tabpanel" aria-labelledby="tab-info" tabindex="0">
-            <dl class="sv-account__info" id="info-list"></dl>
-            <button type="button" class="btn btn-outline-primary" id="btn-logout">Đăng xuất</button>
+      <div class="tab-content pt-4">
+        <!-- Thông tin -->
+        <div class="tab-pane fade show active" id="pane-info" role="tabpanel" aria-labelledby="tab-info" tabindex="0">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <h2 class="h5 mb-3">Thông tin cá nhân</h2>
+              <form id="profile-form" novalidate>
+                <div class="mb-3">
+                  <label for="p-name" class="form-label">Họ tên</label>
+                  <input type="text" class="form-control" id="p-name" autocomplete="name" required />
+                  <div class="invalid-feedback">Vui lòng nhập họ tên.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="p-email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="p-email" readonly />
+                </div>
+                <div class="mb-3">
+                  <label for="p-phone" class="form-label">Số điện thoại</label>
+                  <input type="tel" class="form-control" id="p-phone" autocomplete="tel" pattern="(0|\+84)[0-9]{9}" inputmode="tel" />
+                  <div class="invalid-feedback">Số điện thoại gồm 10 số, bắt đầu bằng 0 (hoặc +84).</div>
+                </div>
+                <div id="profile-alert" class="alert d-none" role="alert"></div>
+                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+              </form>
+            </div>
+            <div class="col-lg-6">
+              <h2 class="h5 mb-3">Đổi mật khẩu</h2>
+              <form id="password-form" novalidate>
+                <div class="mb-3">
+                  <label for="pw-old" class="form-label">Mật khẩu hiện tại</label>
+                  <input type="password" class="form-control" id="pw-old" autocomplete="current-password" required />
+                  <div class="invalid-feedback">Vui lòng nhập mật khẩu hiện tại.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="pw-new" class="form-label">Mật khẩu mới</label>
+                  <input type="password" class="form-control" id="pw-new" autocomplete="new-password" minlength="6" required />
+                  <div class="invalid-feedback">Mật khẩu mới cần ít nhất 6 ký tự.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="pw-confirm" class="form-label">Nhập lại mật khẩu mới</label>
+                  <input type="password" class="form-control" id="pw-confirm" autocomplete="new-password" required />
+                  <div class="invalid-feedback">Mật khẩu nhập lại chưa khớp.</div>
+                </div>
+                <div id="password-alert" class="alert d-none" role="alert"></div>
+                <button type="submit" class="btn btn-primary">Đổi mật khẩu</button>
+              </form>
+            </div>
           </div>
+          <hr class="my-4" />
+          <button type="button" class="btn btn-outline-primary" id="btn-logout">Đăng xuất</button>
+        </div>
 
-          <div class="tab-pane fade" id="pane-orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="0">
-            <div id="orders-list" aria-live="polite"></div>
-          </div>
+        <!-- Đơn hàng -->
+        <div class="tab-pane fade" id="pane-orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="0">
+          <div id="orders-list" aria-live="polite"></div>
+        </div>
 
-          <div class="tab-pane fade" id="pane-wishlist" role="tabpanel" aria-labelledby="tab-wishlist" tabindex="0">
-            <div id="wishlist-list" class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4" aria-live="polite"></div>
+        <!-- Yêu thích -->
+        <div class="tab-pane fade" id="pane-wishlist" role="tabpanel" aria-labelledby="tab-wishlist" tabindex="0">
+          <div id="wishlist-list" class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4" aria-live="polite"></div>
+        </div>
+
+        <!-- Sổ địa chỉ -->
+        <div class="tab-pane fade" id="pane-address" role="tabpanel" aria-labelledby="tab-address" tabindex="0">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <h2 class="h5 mb-3">Địa chỉ đã lưu</h2>
+              <div id="address-list" aria-live="polite"></div>
+            </div>
+            <div class="col-lg-6">
+              <h2 class="h5 mb-3">Thêm địa chỉ mới</h2>
+              <form id="address-form" novalidate>
+                <div class="mb-3">
+                  <label for="a-name" class="form-label">Họ tên người nhận</label>
+                  <input type="text" class="form-control" id="a-name" required />
+                  <div class="invalid-feedback">Vui lòng nhập họ tên người nhận.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="a-phone" class="form-label">Số điện thoại</label>
+                  <input type="tel" class="form-control" id="a-phone" pattern="(0|\+84)[0-9]{9}" inputmode="tel" required />
+                  <div class="invalid-feedback">Số điện thoại gồm 10 số, bắt đầu bằng 0 (hoặc +84).</div>
+                </div>
+                <div class="mb-3">
+                  <label for="a-province" class="form-label">Tỉnh / thành phố</label>
+                  <input type="text" class="form-control" id="a-province" required />
+                  <div class="invalid-feedback">Vui lòng nhập tỉnh/thành phố.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="a-detail" class="form-label">Địa chỉ cụ thể</label>
+                  <input type="text" class="form-control" id="a-detail" required />
+                  <div class="invalid-feedback">Vui lòng nhập địa chỉ cụ thể.</div>
+                </div>
+                <div id="address-alert" class="alert d-none" role="alert"></div>
+                <button type="submit" class="btn btn-primary">Thêm địa chỉ</button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -91,12 +168,23 @@
     <script src="js/core/utils.js"></script>
     <script src="js/core/storage.js"></script>
     <script src="js/core/toast.js"></script>
-    <!-- Module thật nạp TRƯỚC stubs.js -->
-    <script src="js/modules/wishlist.js"></script>
+    <!-- Dữ liệu dùng chung -->
+    <script src="js/data/products.data.js"></script>
+    <script src="js/data/categories.data.js"></script>
+    <script src="js/data/coupons.data.js"></script>
+    <script src="js/data/shipping.data.js"></script>
+    <!-- Module thật nạp TRƯỚC stubs.js (cùng thứ tự với cart.html) -->
+    <script src="js/modules/products.js"></script>
+    <script src="js/modules/cart.js"></script>
+    <script src="js/modules/coupons.js"></script>
+    <script src="js/modules/pricing.js"></script>
+    <script src="js/modules/orders.js"></script>
     <script src="js/modules/auth.js"></script>
+    <script src="js/modules/wishlist.js"></script>
     <script src="js/core/stubs.js"></script>
-    <!-- Khi Duy xong product-card.js và footer.js, thêm hai file tại đây (sau stubs.js). -->
+    <script src="js/components/product-card.js"></script>
     <script src="js/components/header.js"></script>
+    <script src="js/components/footer.js"></script>
     <script src="js/pages/account.js"></script>
   </body>
 </html>
