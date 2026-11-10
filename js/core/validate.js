@@ -79,7 +79,7 @@ window.SV.validate = window.SV.validate || {};
   function isEmail(value) {
     var email = String(value || "").trim();
 
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    return /^[^s@]+@[^s@]+\.[^s@]+$/.test(email);
   }
 
   /**
@@ -90,7 +90,7 @@ window.SV.validate = window.SV.validate || {};
       .trim()
       .replace(/[\s.-]/g, "");
 
-    return /^(0[3|5|7|8|9])[0-9]{8}$/.test(phone);
+    return /^(0|\+84)(3|5|7|8|9)\d{8}$/.test(phone);
   }
 
   /**

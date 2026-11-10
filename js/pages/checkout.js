@@ -114,7 +114,8 @@ document.addEventListener("DOMContentLoaded", function () {
       validators &&
       !validators.isPhoneVN(value)
     ) {
-      error = "Số điện thoại không hợp lệ.";
+      error =
+        "Số điện thoại cần có 10 chữ số và bắt đầu bằng 03, 05, 07, 08 hoặc 09.";
     } else if (
       input.id === "email" &&
       validators &&
@@ -123,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
       error = "Email không hợp lệ.";
     } else if (
       input.id === "full-name" &&
-      value.split(/\s+/).length < 2
+      !/^\S+(\s+\S+)+$/.test(value)
     ) {
       error = "Họ và tên phải có ít nhất 2 từ.";
     }
@@ -463,6 +464,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var shippingElement =
       document.getElementById("checkout-shipping");
 
+    var shippingHintElement =
+      document.getElementById("checkout-shipping-hint");
+
     var discountElement =
       document.getElementById("checkout-discount");
 
@@ -531,6 +535,18 @@ document.addEventListener("DOMContentLoaded", function () {
         summary.shippingFee === null
           ? "Chưa tính"
           : money(summary.shippingFee);
+    }
+
+    if (shippingHintElement) {
+      var needsShippingLocation =
+        summary.shippingFee === null;
+
+      shippingHintElement.hidden =
+        !needsShippingLocation;
+
+      shippingHintElement.textContent = needsShippingLocation
+        ? "Chọn tỉnh/thành để tính phí vận chuyển và tổng tiền."
+        : "";
     }
 
     if (discountElement) {

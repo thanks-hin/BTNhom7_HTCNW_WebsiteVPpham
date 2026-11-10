@@ -76,7 +76,10 @@
       </nav>
     </section>
 
-    <h1 class="mb-4">Thanh toán</h1>
+    <h1 class="mb-2">Thanh toán</h1>
+    <p class="text-secondary mb-4">
+      Điền thông tin giao hàng trước. Chọn tỉnh/thành để tính phí vận chuyển và tổng tiền, sau đó kiểm tra lại đơn hàng trước khi đặt.
+    </p>
 
     <!-- Các bước đặt hàng -->
     <nav aria-label="Tiến trình đặt hàng" class="mb-4">
@@ -113,8 +116,9 @@
                 Thông tin giao hàng
               </h2>
 
+              <div class="row g-3 mb-3">
               <!-- HỌ VÀ TÊN -->
-              <div class="mb-3">
+              <div class="col-12 col-md-6">
                 <label for="full-name" class="form-label">
                   Họ và tên
                 </label>
@@ -135,7 +139,7 @@
               </div>
 
               <!-- SỐ ĐIỆN THOẠI -->
-              <div class="mb-3">
+              <div class="col-12 col-md-6">
                 <label for="phone" class="form-label">
                   Số điện thoại
                 </label>
@@ -147,6 +151,7 @@
                   name="phone"
                   autocomplete="tel"
                   inputmode="numeric"
+                  placeholder="10 số, VD: 0912345678"
                   required
                 >
 
@@ -154,6 +159,7 @@
                   id="phone-feedback"
                   class="invalid-feedback"
                 ></div>
+              </div>
               </div>
 
               <!-- EMAIL -->
@@ -177,8 +183,9 @@
                 ></div>
               </div>
 
+              <div class="row g-3 mb-3">
               <!-- TỈNH / THÀNH PHỐ -->
-              <div class="mb-3">
+              <div class="col-12 col-md-6">
                 <label for="province" class="form-label">
                   Tỉnh / Thành phố
                 </label>
@@ -247,7 +254,7 @@
               </div>
 
               <!-- QUẬN / HUYỆN -->
-              <div class="mb-3">
+              <div class="col-12 col-md-6">
                 <label for="district" class="form-label">
                   Quận / Huyện
                 </label>
@@ -265,9 +272,11 @@
                   class="invalid-feedback"
                 ></div>
               </div>
+              </div>
 
+              <div class="row g-3 mb-3">
               <!-- PHƯỜNG / XÃ -->
-              <div class="mb-3">
+              <div class="col-12 col-md-6">
                 <label for="ward" class="form-label">
                   Phường / Xã
                 </label>
@@ -287,7 +296,7 @@
               </div>
 
               <!-- ĐỊA CHỈ -->
-              <div class="mb-4">
+              <div class="col-12 col-md-6">
                 <label for="address" class="form-label">
                   Địa chỉ chi tiết
                 </label>
@@ -306,11 +315,12 @@
                   class="invalid-feedback"
                 ></div>
               </div>
+              </div>
 
               <button
                 type="button"
                 id="save-shipping"
-                class="btn btn-primary"
+                class="btn btn-primary mt-3"
               >
                 Lưu thông tin
               </button>
@@ -494,6 +504,12 @@
               <span>Vận chuyển</span>
               <span id="checkout-shipping">0đ</span>
             </div>
+            <p
+              id="checkout-shipping-hint"
+              class="small text-secondary mb-3"
+              aria-live="polite"
+              hidden
+            ></p>
 
             <div class="d-flex justify-content-between mb-3">
               <span>Giảm giá</span>
