@@ -5,7 +5,6 @@
   const navLinks = [
     ["index.html", "Trang chủ"],
     ["products.html", "Sản phẩm"],
-    ["promotions.html", "Khuyến mãi"],
     ["about.html", "Về chúng tôi"],
     ["blog.html", "Blog"],
     ["contact.html", "Liên hệ"],
