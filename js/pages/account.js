@@ -17,6 +17,14 @@
     done: "Đã giao",
     cancelled: "Đã hủy"
   };
+  // Màu huy hiệu theo trạng thái để phân biệt đang xử lý / đã hoàn thành / đã hủy
+  const BADGE = {
+    pending: "text-bg-warning",
+    confirmed: "text-bg-info",
+    shipping: "text-bg-primary",
+    done: "text-bg-success",
+    cancelled: "text-bg-danger"
+  };
   const STEPS = ["pending", "confirmed", "shipping", "done"];
 
   function esc(s) {
@@ -97,6 +105,14 @@
     ).join("") + "</ol>";
   }
 
+  // Lấy đơn theo mã, chỉ trả về nếu đúng của người đang đăng nhập
+  function ownOrder(id) {
+    if (!window.Orders) return null;
+    if (typeof Orders.getByIdForUser === "function") return Orders.getByIdForUser(id, user.id);
+    const o = Orders.getById(id);
+    return o && String(o.userId) === String(user.id) ? o : null;
+  }
+
   async function renderOrders() {
     const box = $("orders-list");
     let orders = [];
@@ -121,7 +137,7 @@
       return '<article class="sv-account__order">' +
         '<div class="sv-account__order-head"><strong>Đơn ' + esc(o.id) + "</strong>" +
         "<span>" + esc(dateText(o.createdAt)) + "</span>" +
-        '<span class="badge ' + (o.status === "cancelled" ? "text-bg-danger" : "text-bg-secondary") + '">' +
+        '<span class="badge ' + (BADGE[o.status] || "text-bg-secondary") + '">' +
         esc(STATUS[o.status] || o.status || "") + "</span></div>" +
         stepsHtml(o.status) +
         (items ? "<ul>" + items + "</ul>" : "") +
@@ -136,21 +152,40 @@
     const cancelBtn = e.target.closest("[data-cancel]");
     const rebuyBtn = e.target.closest("[data-rebuy]");
     if (cancelBtn) {
+      const target = ownOrder(cancelBtn.dataset.cancel);
+      if (!target || target.status !== "pending") {
+        toast("Chỉ hủy được đơn đang ở trạng thái chờ xác nhận", "error");
+        renderOrders();
+        return;
+      }
       if (!window.confirm("Bạn chắc chắn muốn hủy đơn này?")) return;
-      const res = Orders.updateStatus(cancelBtn.dataset.cancel, "cancelled");
+      const res = Orders.updateStatus(target.id, "cancelled");
       toast(res ? "Đã hủy đơn hàng" : "Không hủy được đơn hàng", res ? "success" : "error");
       renderOrders();
     } else if (rebuyBtn) {
-      const order = Orders.getById(rebuyBtn.dataset.rebuy);
-      if (!order || !window.Cart) return;
+      const order = ownOrder(rebuyBtn.dataset.rebuy);
+      if (!order || !window.Cart) {
+        toast("Không tìm thấy đơn hàng để mua lại", "error");
+        return;
+      }
+      if (rebuyBtn.disabled) return;
       rebuyBtn.disabled = true;
+      const lines = order.items || [];
       let added = 0;
-      for (const it of order.items || []) {
+      let lastError = "";
+      for (const it of lines) {
         const res = await Cart.add(it.id, it.qty, it.color || "");
         if (res && res.ok) added++;
+        else if (res && res.message) lastError = res.message;
       }
       rebuyBtn.disabled = false;
-      toast(added ? "Đã thêm " + added + " sản phẩm vào giỏ" : "Không thêm được vào giỏ", added ? "success" : "error");
+      if (added === lines.length && added > 0) {
+        toast("Đã thêm " + added + " sản phẩm vào giỏ", "success");
+      } else if (added > 0) {
+        toast("Đã thêm " + added + "/" + lines.length + " sản phẩm. " + lastError, "error");
+      } else {
+        toast(lastError || "Không thêm được vào giỏ", "error");
+      }
     }
   });
 
@@ -252,6 +287,7 @@
     document.addEventListener(name, renderWishlist);
     window.addEventListener(name, renderWishlist);
   });
+  document.addEventListener("orders:changed", renderOrders);
   const onAuth = () => { if (!Auth.current()) location.replace("login.html"); };
   document.addEventListener("auth:changed", onAuth);
   window.addEventListener("auth:changed", onAuth);
