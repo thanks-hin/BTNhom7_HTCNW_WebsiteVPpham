@@ -24,9 +24,9 @@
      ------------------------------------------------------------------------ */
 
   var SAMPLE_CATEGORIES = [
-    { id: "but-viet", name: "Bút viết", slug: "but-viet", icon: "assets/icons/pen.svg" },
-    { id: "so-vo", name: "Sổ và vở", slug: "so-vo", icon: "assets/icons/notebook.svg" },
-    { id: "dung-cu", name: "Dụng cụ văn phòng", slug: "dung-cu", icon: "assets/icons/tools.svg" }
+    { id: "but-viet", name: "Bút viết", slug: "but-viet", icon: "assets/favicon.png" },
+    { id: "so-vo", name: "Sổ và vở", slug: "so-vo", icon: "assets/favicon.png" },
+    { id: "dung-cu", name: "Dụng cụ văn phòng", slug: "dung-cu", icon: "assets/favicon.png" }
   ];
 
   var SAMPLE_PRODUCTS = [
