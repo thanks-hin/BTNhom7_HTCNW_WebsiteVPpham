@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <meta name="theme-color" content="#1f56a5">
+
+  <title>Sơ đồ trang web | NÉT Stationery</title>
+  <meta name="description" content="Danh mục tổng quan toàn bộ các trang và nội dung chính của NÉT Stationery.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Font chữ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS của dự án -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/tokens.css" rel="stylesheet">
+  <link href="css/bootstrap-override.css" rel="stylesheet">
+  <link href="css/base.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body" href="#main-content">Bỏ qua điều hướng, đến nội dung chính</a>
+
+  <!-- Header chung -->
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container py-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="Đường dẫn" class="mb-4">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Sơ đồ trang web</li>
+      </ol>
+    </nav>
+
+    <!-- Tiêu đề -->
+    <section class="mb-5">
+      <h1 class="fw-bold mb-2">Sơ đồ trang web</h1>
+      <p class="text-secondary">Hệ thống liên kết nhanh giúp bạn dễ dàng tìm thấy tất cả các nội dung trên NÉT Stationery.</p>
+    </section>
+
+    <!-- Danh sách các trang theo nhóm -->
+    <div class="row g-4">
+      <!-- Nhóm 1: Mua sắm & Khám phá -->
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h2 class="h5 card-title text-primary mb-3"> Mua sắm và Khám phá</h2>
+            <ul class="list-unstyled d-grid gap-2 mb-0">
+              <li><a href="index.html" class="text-decoration-none">Trang chủ</a></li>
+              <li><a href="products.html" class="text-decoration-none">Danh mục sản phẩm</a></li>
+              <li><a href="promotions.html" class="text-decoration-none">Chương trình khuyến mãi</a></li>
+              <li><a href="blog.html" class="text-decoration-none">Nhật ký sáng tạo (Blog)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nhóm 2: Thông tin & Hỗ trợ -->
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h2 class="h5 card-title text-primary mb-3">Thông tin và Hỗ trợ</h2>
+            <ul class="list-unstyled d-grid gap-2 mb-0">
+              <li><a href="about.html" class="text-decoration-none">Về chúng tôi</a></li>
+              <li><a href="contact.html" class="text-decoration-none">Liên hệ cửa hàng</a></li>
+              <li><a href="policy.html" class="text-decoration-none">Chính sách và hỏi đáp</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nhóm 3: Tài khoản & Cá nhân -->
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h2 class="h5 card-title text-primary mb-3">Tài khoản và Giỏ hàng</h2>
+            <ul class="list-unstyled d-grid gap-2 mb-0">
+              <li><a href="cart.html" class="text-decoration-none">Giỏ hàng</a></li>
+              <li><a href="login.html" class="text-decoration-none">Đăng nhập / Đăng ký</a></li>
+              <li><a href="account.html" class="text-decoration-none">Tài khoản & Theo dõi đơn hàng</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer chung -->
+  <footer id="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/core/bootstrap.bundle.min.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/toast.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/footer.js"></script>
+    
+</body>
+</html>
