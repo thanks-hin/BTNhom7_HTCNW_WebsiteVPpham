@@ -47,11 +47,38 @@
     box.className = "alert " + (ok ? "alert-success" : "alert-danger");
     box.textContent = message;
   }
-  function onSubmit(form, handler) {
+  function validateField(input, options) {
+    options = options || {};
+    if (!window.SV.validate.validateField(input, options)) return false;
+
+    let message = "";
+    if (options.minLength && input.value.length < options.minLength) {
+      message = options.minLengthMessage;
+    } else if (
+      options.matches &&
+      input.value !== options.matches.value
+    ) {
+      message = options.matches.message;
+    }
+
+    if (!message) return true;
+    window.SV.validate.showFieldError(input, message);
+    return false;
+  }
+  function onSubmit(form, fields, handler) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       form.classList.add("was-validated");
-      if (!form.checkValidity()) return;
+      const rules = typeof fields === "function" ? fields() : fields;
+      const valid = rules
+        .map(([input, options]) =>
+          validateField(input, options)
+        )
+        .every(Boolean);
+      if (!valid) {
+        form.querySelector(".is-invalid")?.focus();
+        return;
+      }
       await handler();
     });
   }
@@ -67,7 +94,10 @@
     $("p-phone").value = p.phone || "";
   }
 
-  onSubmit($("profile-form"), async () => {
+  onSubmit($("profile-form"), [
+    [$("p-name"), { required: true }],
+    [$("p-phone"), { type: "phoneVN" }]
+  ], async () => {
     const res = Auth.updateProfile({ name: $("p-name").value, phone: $("p-phone").value });
     showAlert($("profile-alert"), res.message, res.ok);
     if (res.ok) toast(res.message, "success");
@@ -75,13 +105,31 @@
 
   const pwNew = $("pw-new");
   const pwConfirm = $("pw-confirm");
-  function checkConfirm() {
-    pwConfirm.setCustomValidity(pwConfirm.value === pwNew.value ? "" : "Mật khẩu nhập lại chưa khớp.");
+  function validateConfirm() {
+    return validateField(pwConfirm, {
+      required: true,
+      matches: { value: pwNew.value, message: "Mật khẩu nhập lại chưa khớp." }
+    });
   }
-  pwNew.addEventListener("input", checkConfirm);
-  pwConfirm.addEventListener("input", checkConfirm);
+  pwNew.addEventListener("input", () => {
+    if (pwConfirm.classList.contains("is-invalid")) validateConfirm();
+  });
+  pwConfirm.addEventListener("input", () => {
+    if (pwConfirm.classList.contains("is-invalid")) validateConfirm();
+  });
 
-  onSubmit($("password-form"), async () => {
+  onSubmit($("password-form"), () => [
+    [$("pw-old"), { required: true }],
+    [$("pw-new"), {
+      required: true,
+      minLength: 6,
+      minLengthMessage: "Mật khẩu mới cần ít nhất 6 ký tự."
+    }],
+    [pwConfirm, {
+      required: true,
+      matches: { value: pwNew.value, message: "Mật khẩu nhập lại chưa khớp." }
+    }]
+  ], async () => {
     const res = await Auth.changePassword($("pw-old").value, pwNew.value);
     showAlert($("password-alert"), res.message, res.ok);
     if (res.ok) {
@@ -260,7 +308,12 @@
     renderAddresses();
   });
 
-  onSubmit($("address-form"), async () => {
+  onSubmit($("address-form"), [
+    [$("a-name"), { required: true }],
+    [$("a-phone"), { required: true, type: "phoneVN" }],
+    [$("a-province"), { required: true }],
+    [$("a-detail"), { required: true }]
+  ], async () => {
     const res = Auth.addAddress({
       fullName: $("a-name").value,
       phone: $("a-phone").value,

@@ -63,8 +63,13 @@
     return "plain:" + pw;
   }
 
-  function isEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
-  function isPhone(s) { return /^(0|\+84)[0-9]{9}$/.test(s); }
+  function isEmail(value) {
+    return window.SV.validate.isEmail(value);
+  }
+
+  function isPhone(value) {
+    return window.SV.validate.isPhoneVN(value);
+  }
   function fail(message) { return { ok: false, message: message, user: null }; }
 
   // Không chọn "Nhớ đăng nhập" thì hết phiên khi đóng trình duyệt
