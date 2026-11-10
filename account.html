@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="css/bootstrap-override.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/product-card.css" />
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="css/pages/account.css" />
   </head>
@@ -167,12 +168,23 @@
     <script src="js/core/utils.js"></script>
     <script src="js/core/storage.js"></script>
     <script src="js/core/toast.js"></script>
-    <!-- Module thật nạp TRƯỚC stubs.js -->
-    <script src="js/modules/wishlist.js"></script>
+    <!-- Dữ liệu dùng chung -->
+    <script src="js/data/products.data.js"></script>
+    <script src="js/data/categories.data.js"></script>
+    <script src="js/data/coupons.data.js"></script>
+    <script src="js/data/shipping.data.js"></script>
+    <!-- Module thật nạp TRƯỚC stubs.js (cùng thứ tự với cart.html) -->
+    <script src="js/modules/products.js"></script>
+    <script src="js/modules/cart.js"></script>
+    <script src="js/modules/coupons.js"></script>
+    <script src="js/modules/pricing.js"></script>
+    <script src="js/modules/orders.js"></script>
     <script src="js/modules/auth.js"></script>
+    <script src="js/modules/wishlist.js"></script>
     <script src="js/core/stubs.js"></script>
-    <!-- Khi Duy xong product-card.js và footer.js, thêm hai file tại đây (sau stubs.js). -->
+    <script src="js/components/product-card.js"></script>
     <script src="js/components/header.js"></script>
+    <script src="js/components/footer.js"></script>
     <script src="js/pages/account.js"></script>
   </body>
 </html>
