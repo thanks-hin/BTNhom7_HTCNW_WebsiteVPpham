@@ -14,10 +14,10 @@
     pending: "Chờ xác nhận",
     confirmed: "Đã xác nhận",
     shipping: "Đang giao",
-    delivered: "Đã giao",
+    done: "Đã giao",
     cancelled: "Đã hủy"
   };
-  const STEPS = ["pending", "confirmed", "shipping", "delivered"];
+  const STEPS = ["pending", "confirmed", "shipping", "done"];
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
