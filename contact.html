@@ -16,7 +16,6 @@
   <meta property="og:site_name" content="NÉT Stationery">
   <meta property="og:title" content="Liên hệ | NÉT Stationery">
   <meta property="og:description" content="Kết nối với NÉT Stationery để nhận hỗ trợ nhanh chóng về sản phẩm và đơn hàng của bạn.">
-  <meta property="og:image" content="./assets/logo.png">
   <meta property="og:image:alt" content="Văn phòng phẩm SV">
 
   <!-- Font chữ của nhóm -->
@@ -67,20 +66,20 @@
             <div class="mb-3">
               <label for="contact-name" class="form-label fw-semibold">Họ và tên của bạn</label>
               <!-- Thêm name="name", pattern kiểm tra tối thiểu 2 từ (có khoảng trắng ở giữa) -->
-              <input type="text" class="form-control" id="contact-name" name="name" placeholder="Ví dụ: Nguyễn Thị Ý" required pattern=".*\s+.*">
+              <input type="text" class="form-control" id="contact-name" name="name" placeholder="Ví dụ: Nguyễn Thị Ý" required pattern="^\S+(\s+\S+)+$">
               <div class="invalid-feedback">Vui lòng nhập họ tên đầy đủ (tối thiểu 2 từ).</div>
             </div>
 
             <div class="mb-3">
               <label for="contact-email" class="form-label fw-semibold">Địa chỉ Email</label>
-              <input type="email" class="form-control" id="contact-email" name="email" placeholder="name@gmail.com" required>
+              <input type="email" class="form-control" id="contact-email" name="email" placeholder="name@gmail.com" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$">
               <div class="invalid-feedback">Vui lòng nhập địa chỉ email hợp lệ.</div>
             </div>
 
             <div class="mb-3">
               <label for="contact-phone" class="form-label fw-semibold">Số điện thoại <span class="text-body-secondary fw-normal">(Không bắt buộc)</span></label>
-              <!-- Thêm name="phone", inputmode="tel" và pattern nới lỏng cho phép khoảng trắng -->
-              <input type="tel" class="form-control" id="contact-phone" name="phone" placeholder="Ví dụ: 0901 234 567" inputmode="tel" pattern="(0|\+84)[\s0-9]{9,12}">
+              <!-- Thêm name="phone", inputmode="tel" và pattern-->
+              <input type="tel" class="form-control" id="contact-phone" name="phone" placeholder="Ví dụ: 0901 234 567" inputmode="tel" pattern="^(0|\+84)(3|5|7|8|9)\d{8}$">
               <div class="invalid-feedback">Số điện thoại gồm 10 số, bắt đầu bằng 0 (hoặc +84).</div>
             </div>
 
