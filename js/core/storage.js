@@ -12,8 +12,9 @@ window.Store = {
       try {
         return JSON.parse(raw);
       } catch (_) {
-        // raw không phải JSON — trả nguyên chuỗi
-        return raw;
+        // Tương thích sv_theme cũ từng lưu chuỗi trực tiếp.
+        if (key === "sv_theme" && ["light", "dark"].includes(raw)) return raw;
+        return fallback;
       }
     } catch (error) {
       console.warn(
@@ -31,11 +32,9 @@ window.Store = {
       return false;
     }
     try {
-      if (typeof value === "string") {
-        localStorage.setItem(key, value);
-      } else {
-        localStorage.setItem(key, JSON.stringify(value));
-      }
+      const json = JSON.stringify(value);
+      if (json === undefined) return false;
+      localStorage.setItem(key, json);
       return true;
     } catch (error) {
       console.warn(`[Store.set] Không ghi được ${key}.`, error);
