@@ -208,7 +208,7 @@ window.SV_DATA.products = [
     "salePrice": 48000,
     "stock": 54,
     "images": [
-      "assets/images/products/_chua-gan-ma/long1.jpg"
+      "assets/images/products/but-viet/SP008-1.jpg"
     ],
     "colors": [],
     "rating": 4.1,
@@ -262,7 +262,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 58,
     "images": [
-      "assets/images/products/_chua-gan-ma/nhanvo1.jpg"
+      "assets/images/products/so-vo/SP010-1.jpg"
     ],
     "colors": [],
     "rating": 4.3,
@@ -314,7 +314,7 @@ window.SV_DATA.products = [
     "salePrice": 62400,
     "stock": 62,
     "images": [
-      "assets/images/products/_chua-gan-ma/giaykt1.jpg"
+      "assets/images/products/so-vo/SP012-1.jpg"
     ],
     "colors": [],
     "rating": 4.5,
@@ -340,7 +340,7 @@ window.SV_DATA.products = [
     "salePrice": 76000,
     "stock": 64,
     "images": [
-      "assets/images/products/_chua-gan-ma/giaykt2.jpg"
+      "assets/images/products/giay-in/SP013-1.jpg"
     ],
     "colors": [],
     "rating": 4,
@@ -366,7 +366,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 66,
     "images": [
-      "assets/images/products/_chua-gan-ma/giaykt3.jpg"
+      "assets/images/products/giay-in/SP014-1.jpg"
     ],
     "colors": [],
     "rating": 4.1,
@@ -392,7 +392,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 68,
     "images": [
-      "assets/images/products/_chua-gan-ma/giaykt.jpg"
+      "assets/images/products/giay-in/SP017-1.jpg"
     ],
     "colors": [],
     "rating": 4.2,
@@ -418,7 +418,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 70,
     "images": [
-      "assets/images/products/_chua-gan-ma/sticker1.jpg"
+      "assets/images/products/giay-in/SP015-1.jpg"
     ],
     "colors": [],
     "rating": 4.3,
@@ -444,7 +444,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 72,
     "images": [
-      "assets/images/products/_chua-gan-ma/bangkeo1.jpg"
+      "assets/images/products/_chua-gan-ma/bangkeo2.jpg"
     ],
     "colors": [],
     "rating": 4.4,
@@ -496,7 +496,6 @@ window.SV_DATA.products = [
     "salePrice": 16000,
     "stock": 76,
     "images": [
-      "assets/images/products/dung-cu/SP019-1.jpg"
     ],
     "colors": [],
     "rating": 4,
@@ -522,7 +521,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 78,
     "images": [
-      "assets/images/products/dung-cu/SP020-1.jpg"
+      "assets/images/products/_chua-gan-ma/bam1.jpg"
     ],
     "colors": [],
     "rating": 4.1,
@@ -548,7 +547,6 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 80,
     "images": [
-      "assets/images/products/dung-cu/SP021-1.jpg"
     ],
     "colors": [],
     "rating": 4.2,
@@ -600,7 +598,7 @@ window.SV_DATA.products = [
     "salePrice": 25600,
     "stock": 84,
     "images": [
-      "assets/images/products/_chua-gan-ma/bia2.jpg"
+      "assets/images/products/bia-file/SP022-1.jpg"
     ],
     "colors": [],
     "rating": 4.4,
@@ -626,7 +624,7 @@ window.SV_DATA.products = [
     "salePrice": 38400,
     "stock": 86,
     "images": [
-      "assets/images/products/bia-file/SP024-1.jpg"
+      "assets/images/products/bia-file/SP023-1.jpg"
     ],
     "colors": [],
     "rating": 4.5,
@@ -678,7 +676,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 90,
     "images": [
-      "assets/images/products/_chua-gan-ma/bia1.jpg"
+      "assets/images/products/dung-cu-hoc-tap/SP027-1.jpg"
     ],
     "colors": [],
     "rating": 4.1,
@@ -704,7 +702,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 0,
     "images": [
-      "assets/images/products/_chua-gan-ma/thuoc.jpg"
+      "assets/images/products/dung-cu-hoc-tap/SP029-1.jpg"
     ],
     "colors": [],
     "rating": 4.2,
@@ -782,7 +780,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 98,
     "images": [
-      "assets/images/products/dung-cu-hoc-tap/SP030-1.jpg"
+      "assets/images/products/dung-cu-hoc-tap/SP028-1.jpg"
     ],
     "colors": [],
     "rating": 4.5,
@@ -808,7 +806,7 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 100,
     "images": [
-      "assets/images/products/dung-cu-hoc-tap/SP031-1.jpg"
+      "assets/images/products/_chua-gan-ma/balo.jpg"
     ],
     "colors": [],
     "rating": 4,
@@ -938,7 +936,6 @@ window.SV_DATA.products = [
     "salePrice": null,
     "stock": 110,
     "images": [
-      "assets/images/products/_chua-gan-ma/cambut2.jpg"
     ],
     "colors": [],
     "rating": 4.5,
