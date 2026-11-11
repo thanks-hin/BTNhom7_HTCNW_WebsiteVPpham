@@ -34,21 +34,7 @@
   <link href="css/bootstrap-override.css" rel="stylesheet">
   <link href="css/base.css" rel="stylesheet">
   <link href="css/components.css" rel="stylesheet">
-
-  <!-- CSS riêng của trang Giới thiệu (có thể chuyển sang css/pages/about.css, rồi thêm thẻ link ở đây) -->
-  <style>
-    .sv-about__kicker { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); color: var(--color-primary); }
-    .sv-about__title { font-family: var(--font-heading); font-size: var(--text-h1); line-height: var(--leading-tight); letter-spacing: var(--tracking-heading); }
-    .sv-about__heading { font-family: var(--font-heading); font-size: var(--text-h2); line-height: var(--leading-tight); letter-spacing: var(--tracking-heading); }
-    .sv-about__subheading { font-family: var(--font-heading); font-size: var(--text-h3); line-height: var(--leading-snug); }
-    .sv-about__text { max-width: var(--measure); color: var(--color-text-muted); line-height: var(--leading-relaxed); }
-    .sv-about__photo { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius-lg, .75rem); }
-    .sv-about__photo--wide { aspect-ratio: 4 / 3; }
-    .sv-about__band { background: var(--color-bg-alt); }
-    .sv-about__value { border-left: 4px solid var(--color-accent); padding: .25rem 0 .25rem 1rem; }
-    .sv-about__value + .sv-about__value { margin-top: 1.5rem; }
-    .sv-about__year { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); color: var(--color-accent-text); }
-  </style>
+  <link href="css/pages/about.css" rel="stylesheet">
 
   <link href="assets/favicon.png" rel="icon" type="image/png">
 </head>
@@ -58,7 +44,7 @@
   <!-- header.js tự chèn thanh đầu trang vào đây -->
   <header id="site-header"></header>
 
-  <main id="main-content">
+  <main id="main-content" class="container sv-section px-0 sv-about-page">
 
     <!-- Đường dẫn -->
     <div class="container pt-4">
@@ -76,7 +62,7 @@
         <div class="row g-4 g-lg-5 align-items-center">
           <article class="col-12 col-lg-6">
             <p class="sv-about__kicker mb-2">Câu chuyện của NÉT Stationery</p>
-            <h1 id="about-title" class="sv-about__title mb-4">NÉT – Gọn gàng trên bàn, rộng mở ý tưởng</h1>
+            <h1 id="about-title" class="sv-page-title">NÉT – Gọn gàng trên bàn, rộng mở ý tưởng</h1>
             <h2 class="sv-about__subheading mb-3">Những món đồ nhỏ, đồng hành cùng ý tưởng lớn</h2>
             <p class="sv-about__text">NÉT mang đến sổ tay, bút viết và các dụng cụ học tập dành cho học sinh, sinh viên cũng như người đi làm. Mỗi sản phẩm đều được chọn lựa kỹ càng: tiện dụng, có thiết kế gọn gàng và đủ bền để đồng hành cùng bạn trong suốt một học kỳ, một dự án hay những kế hoạch dài lâu.</p>
             <p class="sv-about__text mb-4">Bởi mọi ý tưởng đều có thể bắt đầu từ một nét bút, NÉT mong muốn mang đến cho bạn những công cụ phù hợp để ghi lại, nuôi dưỡng và biến ý tưởng thành điều cụ thể.</p>

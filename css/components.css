@@ -2,6 +2,16 @@
 .sv-section {
   padding-block: var(--section-y);
 }
+.sv-page-title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-h1);
+  font-weight: 600;
+}
+.sv-page-lead {
+  max-width: var(--measure);
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+}
 .sv-price {
   display: inline-flex;
   flex-wrap: wrap;

@@ -1,7 +1,6 @@
 /* account.css - chỉ phần Bootstrap/components.css không có (tiền tố sv-account) */
-.sv-account { padding-top: 2rem; padding-bottom: 3rem; max-width: 1040px; }
+.sv-account { max-width: 1040px; }
 .sv-account__kicker { color: var(--bs-secondary-color); font-weight: 600; }
-.sv-account__title { font-weight: 600; } /* phông tiêu đề lấy từ bootstrap-override.css */
 .sv-account__muted { color: var(--bs-secondary-color); }
 .sv-account__guest {
   border: 1px solid var(--bs-border-color);
@@ -23,7 +22,6 @@
 .sv-account__order ul { margin: .75rem 0 0; padding-left: 1.1rem; }
 .sv-account__empty { color: var(--bs-secondary-color); }
 @media (max-width: 575.98px) {
-  .sv-account { padding-top: 1.25rem; }
   .sv-account__tabs .nav-link { padding: .5rem .65rem; font-size: .9rem; }
   .sv-account__info { grid-template-columns: 1fr; gap: .1rem; }
   .sv-account__info dd { margin-bottom: .75rem; }
