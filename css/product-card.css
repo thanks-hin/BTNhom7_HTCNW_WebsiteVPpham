@@ -10,8 +10,8 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -25,7 +25,7 @@
 .sv-product-card__media {
   position: relative;
   overflow: hidden;
-  background: #f8fafc;
+  background: var(--color-bg-alt);
 }
 
 .sv-product-card__image-link {
@@ -55,7 +55,7 @@
   justify-content: center;
   width: 100%;
   aspect-ratio: 1 / 1;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 14px;
 }
 
@@ -65,8 +65,8 @@
   top: 12px;
   left: 12px;
   padding: 5px 9px;
-  color: #fff;
-  background: #dc3545;
+  color: var(--color-text-inverse);
+  background: var(--color-danger);
   border-radius: 6px;
   font-size: 12px;
   font-weight: 700;
@@ -82,9 +82,9 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  color: #475569;
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 50%;
   font-size: 23px;
   cursor: pointer;
@@ -93,11 +93,11 @@
 
 .sv-product-card__wishlist:hover,
 .sv-product-card__wishlist.is-active {
-  color: #e11d48;
+  color: var(--color-danger);
 }
 
 .sv-product-card__wishlist.is-active {
-  background: #fff1f2;
+  background: var(--color-danger-soft);
 }
 
 /* Noi dung the san pham */
@@ -111,7 +111,7 @@
 
 .sv-product-card__brand {
   margin: 0;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -130,12 +130,12 @@
 }
 
 .sv-product-card__name a {
-  color: #1e293b;
+  color: var(--color-text);
   text-decoration: none;
 }
 
 .sv-product-card__name a:hover {
-  color: #2563eb;
+  color: var(--color-primary);
 }
 
 /* Danh gia sao */
@@ -147,20 +147,20 @@
 }
 
 .sv-product-card__stars {
-  color: #f59e0b;
+  color: var(--color-star);
   font-size: 14px;
   letter-spacing: 1px;
 }
 
 .sv-product-card__rating {
   margin-left: 3px;
-  color: #475569;
+  color: var(--color-text-muted);
   font-size: 12px;
   letter-spacing: 0;
 }
 
 .sv-product-card__reviews {
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -174,13 +174,13 @@
 }
 
 .sv-product-card__price {
-  color: #dc2626;
+  color: var(--color-danger);
   font-size: 17px;
   font-weight: 700;
 }
 
 .sv-product-card__old-price {
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   font-size: 13px;
 }
 
@@ -189,9 +189,9 @@
   width: 100%;
   min-height: 40px;
   padding: 9px 12px;
-  color: #fff;
-  background: #2563eb;
-  border: 1px solid #2563eb;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -200,14 +200,14 @@
 }
 
 .sv-product-card__add-btn:hover:not(:disabled) {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 .sv-product-card__add-btn:disabled {
-  color: #64748b;
-  background: #e2e8f0;
-  border-color: #e2e8f0;
+  color: var(--color-text-muted);
+  background: var(--color-border);
+  border-color: var(--color-border);
   cursor: not-allowed;
 }
 
