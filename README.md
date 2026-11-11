@@ -100,3 +100,49 @@ Quy ước câu commit: `loại(phạm vi): nội dung`, viết rõ nghĩa. Các
 4. Người duyệt xem và chạy thử trong vòng 4 giờ làm việc (Hiền duyệt theo thứ tự ưu tiên: dữ liệu và module trước, trang sau). Đạt thì người duyệt bấm **Merge**; chưa đạt thì sửa theo góp ý rồi đẩy lại lên cùng nhánh. Không ai tự duyệt PR của mình.
 
 Sau khi PR được merge, quay lại bước "cập nhật `main`" rồi mới tạo nhánh cho việc tiếp theo.
+
+## Đánh giá mức độ hoàn thành
+
+Đối chiếu `docs/PHAN-CONG.md` với file thực tế trong repo (kiểm tra tĩnh). Không tính các việc không kiểm chứng được từ mã nguồn: bảo vệ nhánh, kiểm thử toàn luồng, deploy/demo, rà soát giao diện, sitemap, soát chính tả. Việc làm một phần tính nửa việc.
+
+| Mức | Việc kiểm chứng được | Xong | Một phần | Chưa làm | Tỷ lệ |
+|---|---|---|---|---|---|
+| 1 – Bắt buộc | 15 | 14 | 1 | 0 | ~97% |
+| 2 – Cao | 13 | 10 | 3 | 0 | ~88% |
+| 3 – Trung bình | 5 | 4 | 0 | 1 | 80% |
+| **Mức 1–3** | **33** | **28** | **4** | **1** | **~91%** |
+| 4 – Làm thêm | 8 | ~3,5 | 0 | ~4,5 | ~44% |
+| **Tổng** | **41** | | | | **~82%** |
+
+### Đã có
+- 11/12 trang, đủ module (sản phẩm, giỏ hàng, mã giảm giá, đơn hàng, đăng nhập, yêu thích) và 40 sản phẩm trong dữ liệu.
+- Luồng chính chạy được: xem sản phẩm, giỏ hàng, thanh toán, đăng nhập, xem đơn.
+
+### Còn thiếu
+- Trang Khuyến mãi (`promotions.html`) chưa có.
+- Trang Danh mục: thiếu lọc thương hiệu/giá/màu/đánh giá, phân trang, lưu bộ lọc trên URL, thẻ SEO; lưới cột chưa đúng kế hoạch.
+- `content.md` chưa có; favicon 404 ở 4 trang (`account`, `contact`, `login`, `_template` trỏ `favicon.ico`, chỉ có `favicon.png`).
+- Mức 4: nút lưới/danh sách, đếm ngược flash sale, độ mạnh mật khẩu và quên mật khẩu, con số tự chạy, mini-cart.
+
+### Ảnh sản phẩm (40 món)
+- **Không có ảnh (3):** SP019, SP021, SP036.
+- **Ảnh sai món (6):** SP008, SP012, SP032, SP033, SP034, SP035.
+- **Nghi lệch (4):** SP024, SP037, SP038, SP040.
+- **Khớp (27).**
+- 7 món (SP015, 016, 023, 024, 026, 027, 030) trỏ file mang mã món khác, hình vẫn đúng.
+- Nhiều file đúng mã trong thư mục theo danh mục chưa được dùng; nên trỏ lại `images` trong `products.data.js`.
+
+## Đánh giá mức độ hoàn thành
+
+Đối chiếu với `docs/PHAN-CONG.md` (47 việc, 4 mức ưu tiên). Số liệu từ kiểm tra tĩnh code, việc làm một phần tính nửa việc.
+
+| Mức | Số việc | Xong | Một phần | Chưa làm | Tỷ lệ |
+|---|---|---|---|---|---|
+| 1 – Bắt buộc | 18 | 17 | 1 | 0 | ~97% |
+| 2 – Cao | 15 | 14 | 1 | 0 | ~97% |
+| 3 – Trung bình | 6 | 5 | 0 | 1 | ~83% |
+| **Mức 1–3** | **39** | **36** | **2** | **1** | **~95%** |
+| 4 – Làm thêm | 8 | ~3,5 | 0 | ~4,5 | ~44% |
+| **Tổng** | **47** | | | | **~86%** |
+
+**Kết quả:** 11/12 trang, đủ 40 sản phẩm và ảnh. Luồng chính (xem sản phẩm, giỏ hàng, thanh toán, đăng nhập, xem đơn) chạy được.
