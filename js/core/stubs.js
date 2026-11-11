@@ -24,9 +24,9 @@
      ------------------------------------------------------------------------ */
 
   var SAMPLE_CATEGORIES = [
-    { id: "but-viet", name: "Bút viết", slug: "but-viet", icon: "assets/icons/pen.svg" },
-    { id: "so-vo", name: "Sổ và vở", slug: "so-vo", icon: "assets/icons/notebook.svg" },
-    { id: "dung-cu", name: "Dụng cụ văn phòng", slug: "dung-cu", icon: "assets/icons/tools.svg" }
+    { id: "but-viet", name: "Bút viết", slug: "but-viet", icon: "assets/favicon.png" },
+    { id: "so-vo", name: "Sổ và vở", slug: "so-vo", icon: "assets/favicon.png" },
+    { id: "dung-cu", name: "Dụng cụ văn phòng", slug: "dung-cu", icon: "assets/favicon.png" }
   ];
 
   var SAMPLE_PRODUCTS = [
@@ -39,7 +39,7 @@
       price: 5000,
       salePrice: 4000,            // có giảm giá
       stock: 120,
-      images: ["assets/images/products/SP001-1.jpg"],
+      images: ["assets/images/products/but-viet/SP001-1.jpg"],
       colors: ["xanh", "đen", "đỏ"],
       rating: 4.5,
       reviews: 32,
@@ -56,7 +56,7 @@
       price: 25000,
       salePrice: null,            // không giảm giá
       stock: 80,
-      images: ["assets/images/products/SP002-1.jpg"],
+      images: ["assets/images/products/so-vo/SP002-1.jpg"],
       colors: [],                 // không có lựa chọn màu
       rating: 4.7,
       reviews: 58,
@@ -73,7 +73,7 @@
       price: 4000,
       salePrice: 3500,
       stock: 0,                   // HẾT HÀNG: để thử giao diện "hết hàng"
-      images: ["assets/images/products/SP003-1.jpg"],
+      images: ["assets/images/products/but-viet/SP003-1.jpg"],
       colors: [],
       rating: 4.2,
       reviews: 15,
@@ -90,7 +90,7 @@
       price: 18000,
       salePrice: null,
       stock: 45,
-      images: ["assets/images/products/SP004-1.jpg"],
+      images: ["assets/images/products/dung-cu/SP004-1.jpg"],
       colors: ["đen"],
       rating: 4.0,
       reviews: 9,

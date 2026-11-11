@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-bs-theme="light">
+  <head>
+    <base href="../" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f56a5" />
+    <title>Trang chủ | NÉT Stationery – Văn phòng phẩm SV</title>
+    <meta
+      name="description"
+      content="Khám phá sổ tay, bút viết, dụng cụ học tập và văn phòng phẩm NÉT Stationery. Xem danh mục, tìm sản phẩm, theo dõi ưu đãi và mua sắm thuận tiện."
+    />
+    <meta name="robots" content="index, follow" />
+    <!-- Khi nhóm xác định tên miền chính thức mới thêm canonical, og:url và og:image. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="NÉT Stationery" />
+    <meta property="og:title" content="Trang chủ | NÉT Stationery" />
+    <meta
+      property="og:description"
+      content="Văn phòng phẩm cho góc học tập đầy cảm hứng."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Dùng bản Bootstrap 5.3.x đi kèm repository để trang chạy cả khi không có mạng. -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/bootstrap-override.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="css/product-card.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+  </head>
+  <body>
+    <a
+      class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body"
+      href="#main-content"
+      >Bỏ qua điều hướng, đến nội dung chính</a
+    >
+    <header id="site-header"></header>
+    <main id="main-content" class="sv-home">
+      <!-- Banner (Carousel Bootstrap), thiết kế theo wireframe Trang 1 -->
+      <section class="container pt-4 pt-lg-5" aria-label="Banner trang chủ">
+        <div
+          id="homeCarousel"
+          class="carousel slide"
+          data-bs-ride="carousel"
+          data-bs-interval="5000"
+        >
+          <div class="carousel-indicators">
+            <button
+              class="active"
+              type="button"
+              data-bs-target="#homeCarousel"
+              data-bs-slide-to="0"
+              aria-current="true"
+              aria-label="Banner 1"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#homeCarousel"
+              data-bs-slide-to="1"
+              aria-label="Banner 2"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#homeCarousel"
+              data-bs-slide-to="2"
+              aria-label="Banner 3"
+            ></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div
+                class="sv-hero d-flex align-items-center justify-content-between"
+              >
+                <div class="sv-hero__copy">
+                  <span class="sv-home__badge">Khám phá mỗi ngày</span>
+                  <p class="sv-home__kicker mt-4 mb-2">
+                    Mọi ý tưởng bắt đầu từ một nét
+                  </p>
+                  <h1 class="sv-hero__title">
+                    Góc học tập mới.<br />Cảm hứng mới.
+                  </h1>
+                  <p class="lead sv-home__muted mb-4">
+                    Chọn sổ tay, bút viết và dụng cụ yêu thích để bắt đầu hành
+                    trình của bạn.
+                  </p>
+                  <a href="products.html" class="btn btn-primary btn-lg"
+                    >Khám phá bộ sưu tập →</a
+                  >
+                </div>
+                <div class="sv-hero__art" aria-hidden="true">
+                  <img
+                    class="sv-hero__image"
+                    src="assets/images/banners/carousel-1.jpg"
+                    alt=""
+                    width="640"
+                    height="480"
+                    fetchpriority="high"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div
+                class="sv-hero sv-hero--warm d-flex align-items-center justify-content-between"
+              >
+                <div class="sv-hero__copy">
+                  <span class="sv-home__badge">Danh mục nổi bật</span>
+                  <p class="sv-home__kicker mt-4 mb-2">Sẵn sàng cho ngày mới</p>
+                  <h2 class="sv-hero__title">
+                    Từng trang giấy.<br />Một câu chuyện.
+                  </h2>
+                  <p class="lead sv-home__muted mb-4">
+                    Khám phá các lựa chọn sổ, vở và giấy dành cho học tập.
+                  </p>
+                  <a href="products.html" class="btn btn-primary btn-lg"
+                    >Xem sản phẩm →</a
+                  >
+                </div>
+                <div class="sv-hero__art" aria-hidden="true">
+                  <img
+                    class="sv-hero__image"
+                    src="assets/images/banners/carousel-2.jpg"
+                    alt=""
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div
+                class="sv-hero sv-hero--neutral d-flex align-items-center justify-content-between"
+              >
+                <div class="sv-hero__copy">
+                  <span class="sv-home__badge">Ưu đãi</span>
+                  <p class="sv-home__kicker mt-4 mb-2">Gợi ý tiết kiệm</p>
+                  <h2 class="sv-hero__title">
+                    Thêm cảm hứng.<br />Bớt băn khoăn.
+                  </h2>
+                  <p class="lead sv-home__muted mb-4">
+                    Khám phá các sản phẩm đang giảm giá.
+                  </p>
+                  <a href="#home-sale-title" class="btn btn-primary btn-lg"
+                    >Xem Flash sale →</a
+                  >
+                </div>
+                <div class="sv-hero__art" aria-hidden="true">
+                  <img
+                    class="sv-hero__image"
+                    src="assets/images/banners/product-home-1.jpg"
+                    alt=""
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="carousel-control-prev sv-hero__nav"
+            data-bs-target="#homeCarousel"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span
+            ><span class="visually-hidden">Trước</span>
+          </button>
+          <button
+            type="button"
+            class="carousel-control-next sv-hero__nav"
+            data-bs-target="#homeCarousel"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span
+            ><span class="visually-hidden">Tiếp</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Danh mục: 1 ô lớn trái và tối đa 4 ô bên phải -->
+      <section
+        class="container sv-section"
+        aria-labelledby="home-category-title"
+      >
+        <p class="sv-home__kicker mb-2">Khám phá</p>
+        <div
+          class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4"
+        >
+          <div>
+            <h2 id="home-category-title" class="sv-home__heading mb-1">
+              Tìm cảm hứng theo danh mục
+            </h2>
+            <p class="sv-home__muted mb-0">
+              Chọn điều bạn cần cho góc học tập của mình.
+            </p>
+          </div>
+          <a href="products.html" class="btn btn-outline-primary"
+            >Tất cả danh mục →</a
+          >
+        </div>
+        <div id="home-categories" class="sv-category-grid" aria-live="polite">
+          <p>Đang tải danh mục...</p>
+        </div>
+      </section>
+
+      <section
+        class="sv-home__soft sv-section"
+        aria-labelledby="home-products-title"
+      >
+        <div class="container">
+          <p class="sv-home__kicker mb-2">Được quan tâm</p>
+          <div
+            class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4"
+          >
+            <div>
+              <h2 class="sv-home__heading mb-1" id="home-products-title">
+                Sản phẩm nổi bật
+              </h2>
+              <p class="sv-home__muted mb-0" id="home-products-caption">
+                Các sản phẩm được giới thiệu từ danh mục.
+              </p>
+            </div>
+            <a href="products.html" class="btn btn-outline-primary"
+              >Xem tất cả →</a
+            >
+          </div>
+          <div
+            id="home-products"
+            class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4"
+            aria-live="polite"
+          >
+            <div class="col-12">Đang tải sản phẩm...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container sv-section" aria-labelledby="home-sale-title">
+        <p class="sv-home__kicker mb-2">Gợi ý tiết kiệm</p>
+        <h2 class="sv-home__heading mb-1" id="home-sale-title">
+          Flash sale · Sản phẩm giảm giá
+        </h2>
+        <p class="sv-home__muted mb-4">
+          Những sản phẩm có giá khuyến mãi trong dữ liệu hiện tại.
+        </p>
+        <div
+          id="home-sale-products"
+          class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4"
+          aria-live="polite"
+        >
+          <div class="col-12">Đang tải ưu đãi...</div>
+        </div>
+        <!-- Không tạo đồng hồ đếm ngược khi chưa có thời điểm kết thúc sale được xác nhận. -->
+      </section>
+
+      <section
+        class="sv-home__soft sv-section"
+        aria-labelledby="home-benefits-title"
+      >
+        <div class="container">
+          <p class="sv-home__kicker mb-2">Khám phá NÉT</p>
+          <h2 id="home-benefits-title" class="sv-home__heading mb-4">
+            Vì sao chọn NÉT?
+          </h2>
+          <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4">
+            <div class="col">
+              <article class="sv-benefit">
+                <span class="sv-benefit__symbol" aria-hidden="true">✎</span>
+                <h3 class="h5">Dễ tìm sản phẩm</h3>
+                <p class="sv-home__muted mb-0 small">
+                  Lọc và khám phá sản phẩm theo danh mục.
+                </p>
+              </article>
+            </div>
+            <div class="col">
+              <article class="sv-benefit">
+                <span class="sv-benefit__symbol" aria-hidden="true">▣</span>
+                <h3 class="h5">Giỏ hàng tiện lợi</h3>
+                <p class="sv-home__muted mb-0 small">
+                  Chọn những món cần mua trong cùng một giỏ.
+                </p>
+              </article>
+            </div>
+            <div class="col">
+              <article class="sv-benefit">
+                <span class="sv-benefit__symbol" aria-hidden="true">☷</span>
+                <h3 class="h5">Quản lý đơn hàng</h3>
+                <p class="sv-home__muted mb-0 small">
+                  Theo dõi đơn hàng tại khu vực tài khoản.
+                </p>
+              </article>
+            </div>
+            <div class="col">
+              <article class="sv-benefit">
+                <span class="sv-benefit__symbol" aria-hidden="true">☼</span>
+                <h3 class="h5">Sáng và tối</h3>
+                <p class="sv-home__muted mb-0 small">
+                  Đổi giao diện để đọc thoải mái hơn.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="container sv-section"
+        aria-labelledby="home-reviews-title"
+      >
+        <p class="sv-home__kicker mb-2">Cảm nhận của khách hàng</p>
+        <h2 id="home-reviews-title" class="sv-home__heading mb-4">
+          Khách hàng kể chuyện
+        </h2>
+        <div class="row row-cols-1 row-cols-md-3 g-3 g-lg-4">
+          <div class="col">
+            <article class="sv-review">
+              <div class="sv-review__line"></div>
+              <div class="sv-review__line" style="width: 85%"></div>
+              <p class="small sv-home__muted mb-0 mt-3">
+                Đang chờ đánh giá được xác nhận.
+              </p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="sv-review">
+              <div class="sv-review__line"></div>
+              <div class="sv-review__line" style="width: 75%"></div>
+              <p class="small sv-home__muted mb-0 mt-3">
+                Đang chờ nội dung từ nhóm.
+              </p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="sv-review">
+              <div class="sv-review__line"></div>
+              <div class="sv-review__line" style="width: 90%"></div>
+              <p class="small sv-home__muted mb-0 mt-3">
+                Chưa có đánh giá thực tế để hiển thị.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="container pb-5" aria-labelledby="home-newsletter-title">
+        <div class="sv-newsletter">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <p class="sv-home__kicker mb-2">Cùng NÉT mỗi ngày</p>
+              <h2 id="home-newsletter-title" class="sv-home__heading">
+                Một chút cảm hứng trong hộp thư
+              </h2>
+              <p class="sv-home__muted mb-0">
+                Theo dõi tin tức và các chương trình của cửa hàng.
+              </p>
+            </div>
+            <div class="col-lg-6">
+              <form
+                id="home-newsletter-form"
+                class="d-flex flex-column flex-sm-row gap-2"
+              >
+                <label class="visually-hidden" for="home-newsletter-email"
+                  >Địa chỉ email</label
+                ><input
+                  id="home-newsletter-email"
+                  type="email"
+                  class="form-control"
+                  placeholder="Email của bạn"
+                  autocomplete="email"
+                  required
+                /><button class="btn btn-primary text-nowrap" type="submit">
+                  Đăng ký nhận tin →
+                </button>
+              </form>
+              <div
+                id="home-newsletter-status"
+                class="form-text"
+                aria-live="polite"
+              >
+                Biểu mẫu minh họa; hiện chưa kết nối dịch vụ gửi email.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/core/bootstrap.bundle.min.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <!-- Thiên sẽ thêm validate.js khi có. -->
+    <script src="js/core/toast.js"></script>
+    <script src="js/data/products.data.js"></script>
+    <script src="js/data/categories.data.js"></script>
+    <script src="js/modules/products.js"></script>
+    <script src="js/modules/cart.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/wishlist.js"></script>
+    <script src="js/core/stubs.js"></script>
+    <script src="js/components/product-card.js"></script>
+    <script src="js/components/header.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/pages/home.js"></script>
+  </body>
+</html>

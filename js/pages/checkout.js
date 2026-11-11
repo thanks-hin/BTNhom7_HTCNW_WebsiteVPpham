@@ -61,36 +61,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function setError(input, text) {
-    if (
-      window.SV &&
-      window.SV.validate &&
-      typeof window.SV.validate.showFieldError === "function"
-    ) {
-      window.SV.validate.showFieldError(input, text);
-      return;
-    }
-
-    if (input) {
-      input.classList.add("is-invalid");
-      input.setAttribute("aria-invalid", "true");
-    }
-  }
-
   function clearError(input) {
-    if (
-      window.SV &&
-      window.SV.validate &&
-      typeof window.SV.validate.clearFieldError === "function"
-    ) {
-      window.SV.validate.clearFieldError(input);
-      return;
-    }
-
-    if (input) {
-      input.classList.remove("is-invalid");
-      input.removeAttribute("aria-invalid");
-    }
+    window.SV.validate.clearFieldError(input);
   }
 
   function validateField(input) {
@@ -98,44 +70,32 @@ document.addEventListener("DOMContentLoaded", function () {
       return true;
     }
 
-    var value = String(input.value || "").trim();
+    var options = {
+      required: true,
+      requiredMessage: "Vui lòng nhập hoặc chọn thông tin này."
+    };
 
-    var validators =
-      window.SV && window.SV.validate
-        ? window.SV.validate
-        : null;
-
-    var error = "";
-
-    if (!value) {
-      error = "Vui lòng nhập hoặc chọn thông tin này.";
-    } else if (
-      input.id === "phone" &&
-      validators &&
-      !validators.isPhoneVN(value)
-    ) {
-      error =
+    if (input.id === "phone") {
+      options.type = "phoneVN";
+      options.invalidMessage =
         "Số điện thoại cần có 10 chữ số và bắt đầu bằng 03, 05, 07, 08 hoặc 09.";
-    } else if (
-      input.id === "email" &&
-      validators &&
-      !validators.isEmail(value)
-    ) {
-      error = "Email không hợp lệ.";
-    } else if (
-      input.id === "full-name" &&
-      !/^\S+(\s+\S+)+$/.test(value)
-    ) {
-      error = "Họ và tên phải có ít nhất 2 từ.";
+    } else if (input.id === "email") {
+      options.type = "email";
+      options.invalidMessage = "Email không hợp lệ.";
+    } else if (input.id === "full-name") {
+      options.requiredMessage = "Vui lòng nhập hoặc chọn thông tin này.";
+      if (!window.SV.validate.validateField(input, options)) return false;
+      if (String(input.value).trim().split(/\s+/).length < 2) {
+        window.SV.validate.showFieldError(
+          input,
+          "Họ và tên phải có ít nhất 2 từ."
+        );
+        return false;
+      }
+      return true;
     }
 
-    if (error) {
-      setError(input, error);
-      return false;
-    }
-
-    clearError(input);
-    return true;
+    return window.SV.validate.validateField(input, options);
   }
 
   function validateForm() {
@@ -143,15 +103,12 @@ document.addEventListener("DOMContentLoaded", function () {
       return validateField(fields[key]);
     });
 
-    if (agreeTerms && !agreeTerms.checked) {
-      setError(
-        agreeTerms,
-        "Bạn cần đồng ý với điều khoản trước khi đặt hàng."
-      );
-
-      valid = false;
-    } else if (agreeTerms) {
-      clearError(agreeTerms);
+    if (agreeTerms) {
+      valid =
+        window.SV.validate.validateField(agreeTerms, {
+          required: true,
+          requiredMessage: "Bạn cần đồng ý với điều khoản trước khi đặt hàng."
+        }) && valid;
     }
 
     if (!valid && form) {

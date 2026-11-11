@@ -23,6 +23,31 @@
     box.textContent = "";
   }
 
+  function validateField(input, options) {
+    options = options || {};
+    if (!window.SV.validate.validateField(input, options)) return false;
+
+    let message = "";
+    if (options.minLength && input.value.length < options.minLength) {
+      message = options.minLengthMessage;
+    } else if (
+      options.matches &&
+      input.value !== options.matches.value
+    ) {
+      message = options.matches.message;
+    }
+
+    if (!message) return true;
+    window.SV.validate.showFieldError(input, message);
+    return false;
+  }
+
+  function validateFields(fields) {
+    return fields.map(([input, options]) =>
+      validateField(input, options)
+    ).every(Boolean);
+  }
+
   // Đã đăng nhập thì không cần ở trang này
   if (window.Auth && Auth.current()) {
     location.replace(nextPage());
@@ -34,10 +59,13 @@
     bootstrap.Tab.getOrCreateInstance($("tab-register")).show();
   }
 
-  async function submit(form, button, alertBox, work, doneMessage) {
+  async function submit(form, button, alertBox, fields, work, doneMessage) {
     hideAlert(alertBox);
     form.classList.add("was-validated");
-    if (!form.checkValidity()) return;
+    if (!validateFields(fields)) {
+      form.querySelector(".is-invalid")?.focus();
+      return;
+    }
 
     const label = button.textContent;
     button.disabled = true;
@@ -67,6 +95,10 @@
       loginForm,
       $("login-submit"),
       $("login-alert"),
+      [
+        [$("login-email"), { required: true, type: "email" }],
+        [$("login-password"), { required: true }]
+      ],
       () => Auth.login($("login-email").value, $("login-password").value, $("login-remember").checked),
       "Đăng nhập thành công"
     );
@@ -77,19 +109,39 @@
   const pass = $("reg-password");
   const confirm = $("reg-confirm");
 
-  function checkConfirm() {
-    confirm.setCustomValidity(confirm.value === pass.value ? "" : "Mật khẩu nhập lại chưa khớp.");
+  function validateConfirm() {
+    return validateField(confirm, {
+      required: true,
+      matches: { value: pass.value, message: "Mật khẩu nhập lại chưa khớp." }
+    });
   }
-  pass.addEventListener("input", checkConfirm);
-  confirm.addEventListener("input", checkConfirm);
+  pass.addEventListener("input", () => {
+    if (confirm.classList.contains("is-invalid")) validateConfirm();
+  });
+  confirm.addEventListener("input", () => {
+    if (confirm.classList.contains("is-invalid")) validateConfirm();
+  });
 
   regForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    checkConfirm();
     submit(
       regForm,
       $("register-submit"),
       $("register-alert"),
+      [
+        [$("reg-name"), { required: true }],
+        [$("reg-email"), { required: true, type: "email" }],
+        [$("reg-phone"), { type: "phoneVN" }],
+        [$("reg-password"), {
+          required: true,
+          minLength: 6,
+          minLengthMessage: "Mật khẩu cần ít nhất 6 ký tự."
+        }],
+        [confirm, {
+          required: true,
+          matches: { value: pass.value, message: "Mật khẩu nhập lại chưa khớp." }
+        }]
+      ],
       () => Auth.register({
         name: $("reg-name").value,
         email: $("reg-email").value,
