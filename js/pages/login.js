@@ -6,7 +6,7 @@
   // Chỉ cho chuyển tới trang .html trong cùng website (chống chuyển hướng sang trang lạ)
   function nextPage() {
     const target = new URLSearchParams(location.search).get("redirect") || "";
-    return /^[a-z0-9-]+\.html(\?[^\s]*)?$/i.test(target) ? target : "account.html";
+    return window.SV.validate.isSafeRedirect(target) ? target : "account.html";
   }
 
   function toast(message, type) {
@@ -129,13 +129,15 @@
       $("register-submit"),
       $("register-alert"),
       [
-        [$("reg-name"), { required: true }],
+        [$("reg-name"), {
+          required: true,
+          type: "fullName"
+        }],
         [$("reg-email"), { required: true, type: "email" }],
         [$("reg-phone"), { type: "phoneVN" }],
         [$("reg-password"), {
           required: true,
-          minLength: 6,
-          minLengthMessage: "Mật khẩu cần ít nhất 6 ký tự."
+          type: "password"
         }],
         [confirm, {
           required: true,

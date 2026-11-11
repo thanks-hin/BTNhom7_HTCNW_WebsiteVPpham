@@ -74,12 +74,33 @@ window.SV.validate = window.SV.validate || {};
   }
 
   /**
+   * Kiểm tra họ tên có ít nhất hai từ.
+   */
+  function isFullName(value) {
+    return /^\S+(\s+\S+)+$/.test(String(value || ""));
+  }
+
+  /**
+   * Kiểm tra mật khẩu có ít nhất sáu ký tự.
+   */
+  function isPassword(value) {
+    return /^.{6,}$/.test(String(value || ""));
+  }
+
+  /**
+   * Chỉ cho phép chuyển hướng tới trang HTML nội bộ.
+   */
+  function isSafeRedirect(value) {
+    return /^[a-z0-9-]+\.html(\?[^\s]*)?$/i.test(String(value || ""));
+  }
+
+  /**
    * Kiểm tra email.
    */
   function isEmail(value) {
     var email = String(value || "").trim();
 
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    return /^[^\s@#!%$]+@[a-z]+(\.[a-z]+)+$/.test(email);
   }
 
   /**
@@ -133,6 +154,30 @@ window.SV.validate = window.SV.validate || {};
 
     if (
       valid &&
+      options.type === "fullName" &&
+      isRequired(value) &&
+      !isFullName(value)
+    ) {
+      valid = false;
+      message =
+        options.invalidMessage ||
+        "Vui lòng nhập họ tên gồm ít nhất hai từ.";
+    }
+
+    if (
+      valid &&
+      options.type === "password" &&
+      isRequired(value) &&
+      !isPassword(value)
+    ) {
+      valid = false;
+      message =
+        options.invalidMessage ||
+        "Mật khẩu cần ít nhất 6 ký tự.";
+    }
+
+    if (
+      valid &&
       options.type === "email" &&
       isRequired(value) &&
       !isEmail(value)
@@ -170,6 +215,9 @@ window.SV.validate = window.SV.validate || {};
   window.SV.validate.showFieldSuccess = showFieldSuccess;
 
   window.SV.validate.isRequired = isRequired;
+  window.SV.validate.isFullName = isFullName;
+  window.SV.validate.isPassword = isPassword;
+  window.SV.validate.isSafeRedirect = isSafeRedirect;
   window.SV.validate.isEmail = isEmail;
   window.SV.validate.isPhoneVN = isPhoneVN;
   window.SV.validate.isChecked = isChecked;
