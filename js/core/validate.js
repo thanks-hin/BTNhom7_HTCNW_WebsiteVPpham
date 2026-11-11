@@ -79,7 +79,7 @@ window.SV.validate = window.SV.validate || {};
   function isEmail(value) {
     var email = String(value || "").trim();
 
-    return /^[^\s@]+@[a-z]+\.[a-z]+$/.test(email);
+    return /^[^\s@#!%$]+@[a-z]+\.[a-z]+$/.test(email);
   }
 
   /**
